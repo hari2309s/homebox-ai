@@ -10,31 +10,11 @@ import { HOME, PEOPLE, SCENES, SECTIONS, type SceneId, type SectionId } from "./
 import { ThemeSwitcher } from "../(app)/theme-switcher";
 import { Hero } from "./hero";
 import { Capture, Places, Remind, Things, Together } from "./sections";
+import { useNight } from "./use-night";
 import { Avatar, Icon } from "./ui";
 
 // Three.js only loads on this page, after first paint, and never on the server.
 const HouseScene = dynamic(() => import("./house-scene"), { ssr: false });
-
-function useNight() {
-  const [night, setNight] = useState(false);
-  useEffect(() => {
-    const root = document.documentElement;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const read = () => {
-      const t = root.getAttribute("data-theme");
-      setNight(t === "dark" || (t !== "light" && mq.matches));
-    };
-    read();
-    mq.addEventListener("change", read);
-    const mo = new MutationObserver(read);
-    mo.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => {
-      mq.removeEventListener("change", read);
-      mo.disconnect();
-    };
-  }, []);
-  return night;
-}
 
 function useClock() {
   const [now, setNow] = useState<Date | null>(null);

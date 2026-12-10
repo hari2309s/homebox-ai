@@ -48,6 +48,13 @@ const themeInitScript = `
 (function () {
   try {
     var theme = localStorage.getItem("homebox-ai-theme");
+    // Sign-in pages with no explicit choice follow the visitor's clock (TIME_OF_DAY_PATHS,
+    // DAY_STARTS_AT / NIGHT_STARTS_AT in lib/theme.ts — keep in sync).
+    var first = location.pathname.split("/")[1];
+    if (theme !== "light" && theme !== "dark" && (first === "login" || first === "forgot-password" || first === "reset-password")) {
+      var hour = new Date().getHours();
+      theme = hour >= 7 && hour < 19 ? "light" : "dark";
+    }
     if (theme === "light" || theme === "dark") {
       document.documentElement.setAttribute("data-theme", theme);
     }

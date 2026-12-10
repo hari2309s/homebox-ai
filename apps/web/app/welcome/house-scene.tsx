@@ -138,7 +138,13 @@ function focusAt(progress: number, scene: SceneId, out: Focus) {
   return out;
 }
 
+// Sign-in and sign-up: the house sits to the left of the form and slowly turns.
+const AUTH_FOCUS: Focus = { target: [0.6, 1.3, -0.4], dist: 25.5, shift: -0.2, yaw: 0 };
+
+export type Framing = "landing" | "auth";
+
 function Rig({
+  framing,
   scene,
   progress,
   reduced,
@@ -148,11 +154,12 @@ function Rig({
   t,
   model,
 }: {
+  framing: Framing;
   scene: SceneId;
   progress: RefObject<number>;
   reduced: boolean;
   pointer: RefObject<{ x: number; y: number }>;
-  labelRef: RefObject<HTMLDivElement | null>;
+  labelRef?: RefObject<HTMLDivElement | null>;
   pinId: string;
   t: RefObject<number>;
   model: RefObject<THREE.Group | null>;
@@ -171,7 +178,7 @@ function Rig({
     const dt = Math.min(rawDt, 1 / 20);
     t.current = (t.current ?? 0) + dt;
     const narrow = size.width < 900;
-    const g = focusAt(progress.current ?? 0, scene, goal.current);
+    const g = framing === "auth" ? AUTH_FOCUS : focusAt(progress.current ?? 0, scene, goal.current);
     const goalDist = narrow ? g.dist * 1.35 : g.dist;
     const goalShift = narrow ? 0 : g.shift;
 
@@ -197,7 +204,9 @@ function Rig({
     const lk = reduced ? 0 : damp(dt, 2);
     look.current.x += ((pointer.current?.x ?? 0) - look.current.x) * lk;
     look.current.y += ((pointer.current?.y ?? 0) - look.current.y) * lk;
-    const sway = reduced ? 0 : Math.sin((t.current ?? 0) * 0.12) * 0.05;
+    const now = t.current ?? 0;
+    // The landing page barely drifts; the sign-in page turns slowly, like a model on a table.
+    const sway = reduced ? 0 : framing === "auth" ? Math.sin(now * 0.07) * 0.38 : Math.sin(now * 0.12) * 0.05;
 
     const yaw = BASE_YAW + c.yaw + sway + look.current.x * 0.09 + 0.9 * (1 - e);
     const pitch = PITCH + look.current.y * 0.035 + 0.12 * (1 - e);
@@ -218,7 +227,7 @@ function Rig({
     );
 
     // Keep the floating DOM label pinned to the active pin while the hero is in view.
-    const label = labelRef.current;
+    const label = labelRef?.current;
     const pin = PINS.find((p) => p.id === pinId);
     if (label && pin) {
       tmp.set(...pin.p).project(camera);
@@ -237,10 +246,10 @@ function Rig({
  * "capture". Each section holds its framing for the first part of its height, then hands
  * over to the next, so the house settles while you read and moves while you scroll.
  */
-function useScrollProgress(scroller: RefObject<HTMLElement | null>, onChange: () => void) {
+function useScrollProgress(scroller: RefObject<HTMLElement | null> | undefined, onChange: () => void) {
   const progress = useRef(0);
   useEffect(() => {
-    const el = scroller.current;
+    const el = scroller?.current;
     if (!el) return;
     let tops: number[] = [];
     const measure = () => {
@@ -390,12 +399,15 @@ export interface HouseSceneProps {
   scene: SceneId;
   night: boolean;
   reduced: boolean;
-  labelRef: RefObject<HTMLDivElement | null>;
-  scrollerRef: RefObject<HTMLElement | null>;
-  pinId: string;
+  /** Floating DOM label for the active pin (landing page only). */
+  labelRef?: RefObject<HTMLDivElement | null>;
+  /** The page's scroll container; the camera follows it (landing page only). */
+  scrollerRef?: RefObject<HTMLElement | null>;
+  pinId?: string;
+  framing?: Framing;
 }
 
-function Scene({ scene, night, reduced, labelRef, scrollerRef, pinId }: HouseSceneProps) {
+function Scene({ scene, night, reduced, labelRef, scrollerRef, pinId = "", framing = "landing" }: HouseSceneProps) {
   const pal = night ? PIN_NIGHT : PIN_DAY;
   const pointer = useRef({ x: 0, y: 0 });
   const t = useRef(0);
@@ -426,6 +438,7 @@ function Scene({ scene, night, reduced, labelRef, scrollerRef, pinId }: HouseSce
         </Model>
       </group>
       <Rig
+        framing={framing}
         scene={scene}
         progress={progress}
         reduced={reduced}
