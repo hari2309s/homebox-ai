@@ -31,7 +31,7 @@ interface PinDef {
 }
 
 export const PINS: PinDef[] = [
-  { id: "passport", p: [-1.82, H + 0.95, -1.1], scenes: ["ask"] },
+  { id: "washer", p: [4.4, 0.95, -2.35], scenes: ["ask"] },
   { id: "drill", p: [5.25, 1.15, -2.7], scenes: ["snap"] },
   { id: "rack", p: [5.15, 1.6, -2.7], scenes: ["scan"] },
   { id: "dishwasher", p: [-1.4, 0.95, -0.9], scenes: ["remind"], warn: true },
@@ -114,7 +114,7 @@ const FOCUS: Record<Exclude<SectionId, "home">, Focus> = {
 
 // In the hero, each scene leans the camera toward the room it's about.
 const SCENE_FOCUS: Record<SceneId, Focus> = {
-  ask: { target: [-0.8, 4.5, 0.3], dist: 28, shift: 0.04, yaw: -0.06 },
+  ask: { target: [1.2, 4.4, -0.9], dist: 27, shift: 0.04, yaw: 0.12 },
   snap: { target: [1.4, 4.4, -0.8], dist: 27, shift: 0.04, yaw: 0.14 },
   scan: { target: [2.2, 4.2, -1.2], dist: 25, shift: 0.04, yaw: 0.2 },
   remind: { target: [-0.4, 4.5, 0.2], dist: 29, shift: 0.04, yaw: -0.12 },

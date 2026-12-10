@@ -31,10 +31,10 @@ import {
 // ── Demo credentials (keep in sync with the login page) ────────────────
 export const DEMO_EMAIL = "demo@homebox.app";
 export const DEMO_PASSWORD = "TryHomebox2024!";
-const DEMO_NAME = "Sam";
+const DEMO_NAME = "Daan";
 
 const HOUSEHOLD = [
-  { email: "rosie.demo@homebox.app", name: "Rosie", relationship: "Partner" },
+  { email: "sanne.demo@homebox.app", name: "Sanne", relationship: "Partner" },
 ];
 
 // ── Helpers ─────────────────────────────────────────────────────────────
@@ -189,7 +189,7 @@ interface ItemSeed {
   notes?: string;
   archived?: boolean;
   care?: { daysAgo: number; name: string; cost?: string; description?: string }[];
-  reminder?: { inDays: number; title: string; description?: string; assignTo?: "sam" | "rosie" };
+  reminder?: { inDays: number; title: string; description?: string; assignTo?: "daan" | "sanne" };
 }
 
 const ITEMS: ItemSeed[] = [
@@ -200,7 +200,7 @@ const ITEMS: ItemSeed[] = [
     price: "599.00", currency: "EUR", boughtDaysAgo: 540, from: "MediaMarkt Antwerp",
     warrantyInDays: 190, pin: true,
     care: [{ daysAgo: 90, name: "Descaled", cost: "6.00" }],
-    reminder: { inDays: 5, title: "Descale espresso machine", description: "Run the descaling cycle.", assignTo: "rosie" },
+    reminder: { inDays: 5, title: "Descale espresso machine", description: "Run the descaling cycle.", assignTo: "sanne" },
   },
   {
     name: "Stand Mixer", place: "Kitchen", labels: ["Kitchen", "Appliances"],
@@ -219,7 +219,7 @@ const ITEMS: ItemSeed[] = [
     brand: "Siemens", model: "SN65ZX49CE", serial: "SIE-SN65-77123",
     price: "1049.00", currency: "EUR", boughtDaysAgo: 750, from: "Vanden Borre",
     warrantyInDays: -20, pin: true,
-    reminder: { inDays: 14, title: "Run dishwasher cleaning cycle", assignTo: "rosie" },
+    reminder: { inDays: 14, title: "Run dishwasher cleaning cycle", assignTo: "sanne" },
   },
   {
     name: "Knife Set", place: "Kitchen", labels: ["Kitchen"],
@@ -242,7 +242,7 @@ const ITEMS: ItemSeed[] = [
     name: "Fire Extinguisher", place: "Kitchen", labels: ["Safety"],
     quantity: 2, brand: "Gloria", model: "6kg ABC",
     price: "69.00", currency: "EUR", boughtDaysAgo: 800,
-    reminder: { inDays: 60, title: "Inspect fire extinguishers", assignTo: "rosie" },
+    reminder: { inDays: 60, title: "Inspect fire extinguishers", assignTo: "sanne" },
   },
 
   // ── Living Room ──
@@ -294,7 +294,7 @@ const ITEMS: ItemSeed[] = [
     brand: "Emma", model: "Premium King", price: "999.00", currency: "EUR",
     boughtDaysAgo: 600, from: "Emma.be", warrantyInDays: 3050, pin: true,
     notes: "10-year warranty. Rotate 180° every 3 months.",
-    reminder: { inDays: 20, title: "Rotate mattress", assignTo: "sam" },
+    reminder: { inDays: 20, title: "Rotate mattress", assignTo: "daan" },
   },
   {
     name: "Bed Frame", place: "Master Bedroom", labels: ["Furniture"],
@@ -318,7 +318,7 @@ const ITEMS: ItemSeed[] = [
     name: "Sewing Machine", place: "Guest Room", labels: ["Appliances"],
     brand: "Brother", model: "CS7000X", price: "229.00", currency: "EUR",
     boughtDaysAgo: 400, warrantyInDays: 1430,
-    notes: "Rosie's. Extra bobbins in the drawer underneath.",
+    notes: "Sanne's. Extra bobbins in the drawer underneath.",
   },
 
   // ── Home Office ──
@@ -349,12 +349,7 @@ const ITEMS: ItemSeed[] = [
     name: "Fireproof Safe", place: "Home Office", labels: ["Valuable", "Safety"],
     brand: "Burg-Wächter", model: "CL 40 E", price: "189.00", currency: "EUR",
     boughtDaysAgo: 1200, lifetimeWarranty: true, pin: true,
-    notes: "Passports, birth certificates, property deed inside.",
-  },
-  {
-    name: "Passports", place: "Home Office", labels: ["Valuable"],
-    quantity: 2, parent: "Fireproof Safe",
-    description: "Sam and Rosie's passports in blue folder.",
+    notes: "Birth certificates, property deed and appliance receipts inside.",
   },
 
   // ── Hallway ──
@@ -362,13 +357,13 @@ const ITEMS: ItemSeed[] = [
     name: "Smoke Detectors", place: "Hallway", labels: ["Safety"],
     quantity: 4, brand: "Nest", model: "Protect",
     price: "476.00", currency: "EUR", boughtDaysAgo: 800, warrantyInDays: -70,
-    reminder: { inDays: 7, title: "Test smoke detectors", assignTo: "sam" },
+    reminder: { inDays: 7, title: "Test smoke detectors", assignTo: "daan" },
   },
   {
     name: "Smart Lock", place: "Hallway", labels: ["Electronics", "Safety"],
     brand: "Nuki", model: "Smart Lock 4.0 Pro",
     price: "279.00", currency: "EUR", boughtDaysAgo: 400, warrantyInDays: 330, pin: true,
-    notes: "Master code shared with Rosie.",
+    notes: "Master code shared with Sanne.",
   },
 
   // ── Bathroom ──
@@ -380,7 +375,7 @@ const ITEMS: ItemSeed[] = [
   {
     name: "First Aid Kit", place: "Bathroom", labels: ["Safety"],
     price: "24.00", currency: "EUR", boughtDaysAgo: 365,
-    reminder: { inDays: 30, title: "Restock first aid kit", assignTo: "rosie" },
+    reminder: { inDays: 30, title: "Restock first aid kit", assignTo: "sanne" },
   },
 
   // ── Laundry ──
@@ -390,7 +385,7 @@ const ITEMS: ItemSeed[] = [
     price: "1099.00", currency: "EUR", boughtDaysAgo: 800, from: "Coolblue",
     warrantyInDays: -70, pin: true,
     care: [{ daysAgo: 60, name: "Cleaned door gasket" }],
-    reminder: { inDays: 10, title: "Run washing machine tub clean", assignTo: "sam" },
+    reminder: { inDays: 10, title: "Run washing machine tub clean", assignTo: "daan" },
   },
   {
     name: "Dryer", place: "Laundry", labels: ["Appliances"],
@@ -426,20 +421,20 @@ const ITEMS: ItemSeed[] = [
     brand: "Gazelle", model: "Chamonix C7", serial: "GAZ-C7-992017",
     price: "1299.00", currency: "EUR", boughtDaysAgo: 500, insured: true, pin: true,
     care: [{ daysAgo: 60, name: "Tuned gears and brakes", cost: "55.00" }],
-    reminder: { inDays: 45, title: "Bike annual service", assignTo: "sam" },
+    reminder: { inDays: 45, title: "Bike annual service", assignTo: "daan" },
   },
   {
     name: "E-Bike", place: "Garage", labels: ["Sports & Fitness", "Outdoor", "Valuable", "Electronics"],
     brand: "VanMoof", model: "S5", serial: "VM-S5-ASY-77142",
     price: "2498.00", currency: "EUR", boughtDaysAgo: 320, from: "VanMoof Antwerp",
     warrantyInDays: 410, insured: true, pin: true,
-    notes: "Rosie's daily commuter.",
+    notes: "Sanne's daily commuter.",
   },
   {
     name: "Winter Tyres", place: "Garage", labels: ["Seasonal"],
     quantity: 4, brand: "Michelin", model: "Alpin 6",
     price: "640.00", currency: "EUR", boughtDaysAgo: 380,
-    reminder: { inDays: -2, title: "Check winter tyre tread depth", assignTo: "sam" },
+    reminder: { inDays: -2, title: "Check winter tyre tread depth", assignTo: "daan" },
   },
   {
     name: "Jumper Cables", place: "Garage", labels: ["Tools"],
@@ -453,7 +448,7 @@ const ITEMS: ItemSeed[] = [
     brand: "Bosch", model: "Rotak 43 LI", serial: "BSH-RTK-881231",
     price: "449.00", currency: "EUR", boughtDaysAgo: 600, warrantyInDays: 1230, pin: true,
     care: [{ daysAgo: 120, name: "Sharpened blade", cost: "15.00" }],
-    reminder: { inDays: 2, title: "Mow the lawn", assignTo: "sam" },
+    reminder: { inDays: 2, title: "Mow the lawn", assignTo: "daan" },
   },
   {
     name: "Pressure Washer", place: "Shed", labels: ["Outdoor", "Tools"],
@@ -477,7 +472,7 @@ const ITEMS: ItemSeed[] = [
     brand: "Manutti", model: "Air Collection 5-Piece",
     price: "3499.00", currency: "EUR", boughtDaysAgo: 400, warrantyInDays: 3230, pin: true,
     notes: "Store cushions in the shed over winter.",
-    reminder: { inDays: 35, title: "Store patio cushions for winter", assignTo: "rosie" },
+    reminder: { inDays: 35, title: "Store patio cushions for winter", assignTo: "sanne" },
   },
   {
     name: "String Lights", place: "Terrace", labels: ["Outdoor", "Seasonal"],
@@ -505,7 +500,7 @@ const ITEMS: ItemSeed[] = [
     brand: "Oase", model: "AquaMax Eco Premium 6000",
     price: "329.00", currency: "EUR", boughtDaysAgo: 400, warrantyInDays: 1330, pin: true,
     care: [{ daysAgo: 90, name: "Cleaned filter basket" }],
-    reminder: { inDays: 14, title: "Clean pond pump filter", assignTo: "sam" },
+    reminder: { inDays: 14, title: "Clean pond pump filter", assignTo: "daan" },
   },
   {
     name: "Koi Fish Food", place: "Pond", labels: ["Outdoor", "Seasonal"],
@@ -518,7 +513,7 @@ const ITEMS: ItemSeed[] = [
     brand: "Wickey", model: "TurboFlyer", price: "329.00", currency: "EUR",
     boughtDaysAgo: 600, warrantyInDays: 3000, pin: true,
     notes: "For when friends visit with kids. Check bolts each spring.",
-    reminder: { inDays: 25, title: "Inspect swing set bolts", assignTo: "sam" },
+    reminder: { inDays: 25, title: "Inspect swing set bolts", assignTo: "daan" },
   },
   {
     name: "Hammock", place: "Garden", labels: ["Outdoor", "Furniture"],
@@ -547,34 +542,34 @@ const ITEMS: ItemSeed[] = [
 async function main() {
   // 1. Ensure demo users exist
   console.log("Ensuring demo users…");
-  const samId = await ensureUser(DEMO_EMAIL, DEMO_NAME, DEMO_PASSWORD);
+  const daanId = await ensureUser(DEMO_EMAIL, DEMO_NAME, DEMO_PASSWORD);
 
   const memberIds: string[] = [];
   for (const member of HOUSEHOLD) {
     const memberId = await ensureUser(member.email, member.name);
     memberIds.push(memberId);
   }
-  const rosieId = memberIds[0]!;
+  const sanneId = memberIds[0]!;
 
   // Map assignTo names → user IDs
-  const assigneeMap: Record<string, string> = { sam: samId, rosie: rosieId };
+  const assigneeMap: Record<string, string> = { daan: daanId, sanne: sanneId };
 
   // 2. Wipe existing demo data
-  await wipe(samId);
+  await wipe(daanId);
 
   // 3. Set up household
   const db = getDb();
   for (let i = 0; i < HOUSEHOLD.length; i++) {
     await db.execute(
       sql`INSERT INTO shared_access (member_user_id, owner_id, relationship)
-          VALUES (${memberIds[i]!}, ${samId}, ${HOUSEHOLD[i]!.relationship})
-          ON CONFLICT (member_user_id) DO UPDATE SET owner_id = ${samId}, relationship = ${HOUSEHOLD[i]!.relationship}`,
+          VALUES (${memberIds[i]!}, ${daanId}, ${HOUSEHOLD[i]!.relationship})
+          ON CONFLICT (member_user_id) DO UPDATE SET owner_id = ${daanId}, relationship = ${HOUSEHOLD[i]!.relationship}`,
     );
     console.log(`  Household: ${HOUSEHOLD[i]!.name} (${HOUSEHOLD[i]!.relationship})`);
   }
 
   // 4. Set home location (Antwerp, Belgium)
-  await homeQueries.setHomeLocation(samId, {
+  await homeQueries.setHomeLocation(daanId, {
     placeName: "Antwerp, Belgium",
     latitude: 51.2194,
     longitude: 4.4025,
@@ -589,7 +584,7 @@ async function main() {
   for (const p of PLACES) {
     rectByPlace.set(p.name, p.rect);
     const [x, y, w, h] = p.rect;
-    const [created] = await locationQueries.createLocation(samId, {
+    const [created] = await locationQueries.createLocation(daanId, {
       name: p.name,
       parentId: p.parent ? (placeIdByName.get(p.parent) ?? null) : null,
       planKind: p.kind,
@@ -603,7 +598,7 @@ async function main() {
   // 6. Create labels
   const labelIdByName = new Map<string, string>();
   for (const l of LABELS) {
-    const [created] = await labelQueries.createLabel(samId, l);
+    const [created] = await labelQueries.createLabel(daanId, l);
     if (!created) continue;
     labelIdByName.set(l.name, created.id);
   }
@@ -625,7 +620,7 @@ async function main() {
           }
         : {};
 
-    const [created] = await itemQueries.createItem(samId, {
+    const [created] = await itemQueries.createItem(daanId, {
       name: item.name,
       description: item.description,
       quantity: item.quantity,
@@ -649,18 +644,18 @@ async function main() {
     itemsCreated++;
 
     if (item.archived) {
-      await itemQueries.updateItem(samId, created.id, { archived: true });
+      await itemQueries.updateItem(daanId, created.id, { archived: true });
     }
 
-    await itemActivityQueries.recordItemActivity(samId, {
+    await itemActivityQueries.recordItemActivity(daanId, {
       itemName: created.name, action: "created", itemId: created.id,
     });
 
     const labelIds = (item.labels ?? []).flatMap((n) => labelIdByName.get(n) ?? []);
-    if (labelIds.length > 0) await itemLabelQueries.setItemLabels(samId, created.id, labelIds);
+    if (labelIds.length > 0) await itemLabelQueries.setItemLabels(daanId, created.id, labelIds);
 
     for (const entry of item.care ?? []) {
-      await maintenanceQueries.createMaintenanceEntry(samId, {
+      await maintenanceQueries.createMaintenanceEntry(daanId, {
         itemId: created.id, name: entry.name, date: dayKey(-entry.daysAgo),
         description: entry.description, cost: entry.cost,
       });
@@ -668,12 +663,12 @@ async function main() {
     }
 
     if (item.reminder) {
-      const assignee = item.reminder.assignTo ? assigneeMap[item.reminder.assignTo] : samId;
-      await reminderQueries.createReminder(samId, {
+      const assignee = item.reminder.assignTo ? assigneeMap[item.reminder.assignTo] : daanId;
+      await reminderQueries.createReminder(daanId, {
         itemId: created.id, title: item.reminder.title,
         description: item.reminder.description,
         dueDate: dayKey(item.reminder.inDays),
-        assignedToUserId: assignee ?? samId,
+        assignedToUserId: assignee ?? daanId,
       });
       remindersCreated++;
     }

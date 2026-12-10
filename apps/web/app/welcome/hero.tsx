@@ -7,7 +7,7 @@ import { DETECTIONS, SCENES, type Scene, type SceneId } from "./demo-data";
 import { Avatar, Card, Eyebrow, Icon, personByName } from "./ui";
 
 const ANSWER =
-  "They're in the study — desk drawer 2, under the road atlas. Hari filed all five in May. Want me to show the drawer on the plan?";
+  "On 14 March — about three months left. The receipt is in the blue folder in the study. Want a reminder two weeks before?";
 
 function useTyped(text: string, run: boolean) {
   const reduced = useReducedMotion();
@@ -40,7 +40,7 @@ function AskCard() {
     <div className="flex flex-col gap-3">
       <div className="flex justify-end">
         <p className="rounded-[16px] rounded-br-[6px] bg-inverse px-3.5 py-2 text-[15px] text-inverse-ink">
-          where are the passports?
+          when does the washer&rsquo;s warranty end?
         </p>
       </div>
       <div className="flex gap-2.5">
@@ -60,10 +60,10 @@ function AskCard() {
         className="flex flex-wrap gap-2 pl-9.5"
       >
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[13px] text-ink">
-          <Icon name="description" className="text-[15px] text-accent" /> Passports ×5
+          <Icon name="local_laundry_service" className="text-[15px] text-accent" /> Washing machine
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[13px] text-muted">
-          <Icon name="location_on" className="text-[15px]" /> Study › Desk › Drawer 2
+          <Icon name="verified" className="text-[15px]" /> Warranty to 14 Mar
         </span>
       </motion.div>
     </div>

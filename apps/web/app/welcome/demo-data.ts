@@ -38,14 +38,14 @@ export const SCENES: Scene[] = [
     label: "Ask",
     icon: "forum",
     eyebrow: "Ask · answered from your own list",
-    lead: "The passports are in the study.",
-    follow: "Second drawer, under the atlas.",
+    lead: "The washer's warranty ends in March.",
+    follow: "Receipt's in the blue folder.",
     body: "Ask in plain words. Homebox looks it up in what you've logged — no guessing — and shows you the shelf.",
-    pin: "passport",
-    pinLabel: "Passports · Study, desk drawer 2",
+    pin: "washer",
+    pinLabel: "Washing machine · Garage, warranty to 14 Mar",
     status: [
       { who: "Dora", what: "asked 2 min ago" },
-      { who: "Hari", what: "filed all five in May" },
+      { who: "Hari", what: "logged the receipt in 2025" },
     ],
   },
   {
@@ -224,7 +224,7 @@ export const WARRANTIES: Warranty[] = [
   { item: "Dishwasher", place: "Kitchen", from: 0, to: 24, endsSoon: true },
   { item: "Boiler", place: "Garage", from: 4, to: 28 },
   { item: "Laptop", place: "Study", from: 12, to: 24, endsSoon: true },
-  { item: "Washing machine", place: "Garage", from: 9, to: 45 },
+  { item: "Washing machine", place: "Garage", from: 2, to: 26, endsSoon: true },
   { item: "Cordless drill", place: "Garage", from: 23, to: 47 },
   { item: "Fridge", place: "Kitchen", from: 2, to: 38 },
 ];
@@ -251,7 +251,7 @@ export interface Thing {
 }
 
 export const THINGS: Thing[] = [
-  { name: "Passports ×5", place: "Study · desk drawer 2", label: "Documents", warranty: "—", added: "May" },
+  { name: "Washing machine", place: "Garage · by the boiler", label: "Appliances", warranty: "to 14 Mar", added: "Mar 2025" },
   { name: "Cordless drill", place: "Garage · rack", label: "Tools", warranty: "to Dec 2028", added: "today" },
   { name: "Dishwasher", place: "Kitchen", label: "Kitchen", warranty: "to 2 Jan", added: "2024" },
   { name: "Family tent", place: "Shed · top shelf", label: "Outdoor", warranty: "—", added: "Oct" },
