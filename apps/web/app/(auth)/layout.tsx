@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useEffect, type ReactNode } from "react";
 
 import { applyTheme, getStoredTheme, showTheme, timeOfDayTheme } from "../../lib/theme";
-import { useNight } from "../welcome/use-night";
+import { useNight } from "@homebox-ai/scene";
 
 // Three.js loads after the form is on screen, and never on the server.
 const HouseScene = dynamic(() => import("../welcome/house-scene"), { ssr: false });

@@ -10,7 +10,7 @@ import { HOME, PEOPLE, SCENES, SECTIONS, type SceneId, type SectionId } from "./
 import { ThemeSwitcher } from "../(app)/theme-switcher";
 import { Hero } from "./hero";
 import { Capture, Places, Remind, Things, Together } from "./sections";
-import { useNight } from "./use-night";
+import { useNight } from "@homebox-ai/scene";
 import { Avatar, Icon } from "./ui";
 
 // Three.js only loads on this page, after first paint, and never on the server.
