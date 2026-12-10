@@ -18,6 +18,7 @@ import { MobileHeader } from "./mobile-header";
 import { NotificationProvider } from "./notifications/notification-provider";
 import { PendingInviteBanner } from "./pending-invite-banner";
 import { Sidebar } from "./sidebar";
+import { TopBar } from "./top-bar";
 
 const MEMBER_COLORS = ["#3f6b45", "#5b7fa6", "#b0643f", "#8a7a4f"];
 const DUE_SOON_DAYS = 7;
@@ -103,16 +104,18 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       : null;
 
   return (
-    <div id="app-shell" className="mx-auto flex h-dvh w-full max-w-lg bg-surface md:max-w-[672px] lg:max-w-none">
-      <Sidebar
-        itemCount={itemCount}
-        dueCount={dueCount}
-        unreadChatCount={unreadChatCount}
-        userName={userName}
-        householdLabel={householdLabel}
-        members={members}
+    <div
+      id="app-shell"
+      className="relative mx-auto flex h-dvh w-full max-w-lg bg-surface md:max-w-[672px] lg:max-w-none lg:pl-[92px]"
+    >
+      {/* The landing page's soft wash, so the frosted rail and bars have something to frost. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_70%_80%,var(--color-surface-soft),var(--color-surface)_65%)]"
       />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <Sidebar dueCount={dueCount} unreadChatCount={unreadChatCount} />
+      <div className="relative flex min-w-0 flex-1 flex-col">
+        <TopBar householdLabel={householdLabel} itemCount={itemCount} placeCount={locations.length} members={members} />
         <MobileHeader userName={userName} />
         <div className="app-content flex-1 overflow-y-auto lg:px-[max(0px,calc((100%-1048px)/2))] lg:has-[[data-full-bleed]]:px-0">
           {children}

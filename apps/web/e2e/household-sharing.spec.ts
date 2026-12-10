@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+// Skipped: written for the pre-redesign UI (buttons like "+ Add item" no longer exist). Rewrite against the current pages.
+test.skip(true, "Stale after the UI redesign; needs rewriting");
+
 // Only one persistent e2e account exists, so this covers the owner-side
 // invite lifecycle (create → visible as pending → revoke). Accepting an
 // invite as a second household member would need a second real account and

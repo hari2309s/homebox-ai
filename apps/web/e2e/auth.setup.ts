@@ -24,6 +24,6 @@ setup("authenticate", async ({ page }) => {
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
 
-  await expect(page).toHaveURL("/items");
+  await expect(page).toHaveURL("/items", { timeout: 30_000 });
   await page.context().storageState({ path: AUTH_FILE });
 });

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { supabasePublishableKey, supabaseUrl } from "./env";
 
-const PUBLIC_PATHS = ["/login", "/signup", "/auth", "/forgot-password"];
+const PUBLIC_PATHS = ["/login", "/signup", "/auth", "/forgot-password", "/welcome"];
 
 /**
  * Refreshes the Supabase session cookie on every request and redirects
@@ -37,6 +37,14 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const isPublicPath = PUBLIC_PATHS.some((path) => request.nextUrl.pathname.startsWith(path));
+
+  // Signed-out visitors to the bare domain see the landing page, not a login form.
+  if (!user && request.nextUrl.pathname === "/") {
+    const welcomeUrl = request.nextUrl.clone();
+    welcomeUrl.pathname = "/welcome";
+    welcomeUrl.search = "";
+    return NextResponse.redirect(welcomeUrl);
+  }
 
   if (!user && !isPublicPath) {
     const loginUrl = request.nextUrl.clone();

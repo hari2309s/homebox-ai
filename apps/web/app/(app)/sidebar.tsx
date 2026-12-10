@@ -1,152 +1,128 @@
 "use client";
 
 import { AnimatedHomeboxIcon } from "@homebox-ai/ui";
+import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 import { isActive, PRIMARY_LINKS, TOOL_LINKS, type NavLink } from "./nav-links";
 import { LogoutButton } from "./logout-button";
-import { NotificationBell } from "./notifications/notification-center";
-import { ThemeSwitcher } from "./theme-switcher";
 
 // Loaded on demand so the barcode library stays out of every page's bundle.
 const ScanModal = dynamic(() => import("./scan/scan-modal"), { ssr: false });
 
-export interface SidebarMember {
-  userId: string;
-  initial: string;
-  color: string;
-}
-
 interface SidebarProps {
-  itemCount: number;
   dueCount: number;
   unreadChatCount: number;
-  userName: string;
-  householdLabel: string;
-  members: SidebarMember[];
 }
 
-export function Sidebar({ itemCount, dueCount, unreadChatCount, userName, householdLabel, members }: SidebarProps) {
+const ACTIVE_PILL = "absolute inset-0 bg-card shadow-[0_1px_3px_rgba(31,38,34,.12)]";
+const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
+
+/**
+ * Desktop navigation: a floating frosted rail, as on the landing page. The four main
+ * sections show an icon and a label; tools are icon-only, named in a hover/focus label.
+ * Search, notifications, theme and the household live in the top bar.
+ */
+export function Sidebar({ dueCount, unreadChatCount }: SidebarProps) {
   const pathname = usePathname();
-  const searchRef = useRef<HTMLInputElement>(null);
   const [scanning, setScanning] = useState(false);
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  // Things waiting for you get a dot (reminders due, unread nudges in chat).
+  const waiting: Record<string, number> = { "/calendar": dueCount, "/chat": unreadChatCount };
 
-  const badges: Record<string, string> = {
-    "/items": itemCount > 0 ? String(itemCount) : "",
-    "/calendar": dueCount > 0 ? String(dueCount) : "",
-    "/chat": unreadChatCount > 0 ? String(unreadChatCount) : "",
-  };
+  function onScanClick(event: MouseEvent) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    setScanning(true);
+  }
 
-  function row(link: NavLink, variant: "main" | "tool") {
+  function main(link: NavLink) {
     const active = isActive(pathname, link.href);
-    const main = variant === "main";
+    const count = waiting[link.href] ?? 0;
     return (
-      <Link
-        key={link.href}
-        href={link.href}
-        aria-current={active ? "page" : undefined}
-        onClick={
-          link.href === "/scan"
-            ? (event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                event.preventDefault();
-                setScanning(true);
-              }
-            : undefined
-        }
-        className={`flex items-center gap-[10px] rounded-[10px] px-[10px] no-underline transition-colors duration-150 ${
-          main ? "h-10 text-[14px] font-semibold" : "h-9 text-[13px] font-medium"
-        } ${active ? "bg-selected text-ink" : "text-body hover:bg-surface-soft"}`}
-      >
-        <span
-          className="material-symbols-rounded"
-          style={{ fontSize: main ? 20 : 18, fontVariationSettings: active ? "'FILL' 1" : undefined }}
+      <li key={link.href}>
+        <Link
+          href={link.href}
+          aria-current={active ? "page" : undefined}
+          aria-label={count > 0 ? `${link.label}, ${count} waiting` : undefined}
+          className={`relative flex w-[60px] flex-col items-center gap-1 rounded-[16px] py-2 text-[11.5px] [@media(max-height:820px)]:py-1.5 no-underline transition-colors ${
+            active ? "text-ink" : "text-muted hover:text-ink"
+          }`}
         >
-          {link.icon}
-        </span>
-        <span className="flex-1">{link.label}</span>
-        {main && badges[link.href] && (
-          <span className="font-mono text-[10px] text-danger">{badges[link.href]}</span>
-        )}
-      </Link>
+          {active && (
+            <motion.span layoutId="rail-active" className={`${ACTIVE_PILL} rounded-[16px]`} transition={SPRING} />
+          )}
+          <span className="relative">
+            <span
+              className="material-symbols-rounded text-[22px] leading-none"
+              style={{ fontVariationSettings: active ? "'FILL' 1" : undefined }}
+            >
+              {link.icon}
+            </span>
+            {count > 0 && <span className="absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-clay ring-2 ring-card" />}
+          </span>
+          <span className="relative">{link.label}</span>
+        </Link>
+      </li>
+    );
+  }
+
+  function tool(link: NavLink) {
+    const active = isActive(pathname, link.href);
+    return (
+      <li key={link.href}>
+        <Link
+          href={link.href}
+          aria-label={link.label}
+          aria-current={active ? "page" : undefined}
+          onClick={link.href === "/scan" ? onScanClick : undefined}
+          className={`group relative flex h-11 w-11 items-center justify-center rounded-[14px] no-underline [@media(max-height:820px)]:h-9 transition-colors ${
+            active ? "text-ink" : "text-muted hover:text-ink"
+          }`}
+        >
+          {active && (
+            <motion.span layoutId="rail-active" className={`${ACTIVE_PILL} rounded-[14px]`} transition={SPRING} />
+          )}
+          <span
+            className="material-symbols-rounded relative text-[20px] leading-none"
+            style={{ fontVariationSettings: active ? "'FILL' 1" : undefined }}
+          >
+            {link.icon}
+          </span>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-full z-50 ml-3 rounded-full bg-inverse px-2.5 py-1 text-[13px] whitespace-nowrap text-inverse-ink opacity-0 shadow-card transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            {link.label}
+          </span>
+        </Link>
+      </li>
     );
   }
 
   return (
-    <aside
+    <nav
       id="app-sidebar"
-      className="hidden w-[232px] flex-none flex-col gap-[2px] border-r border-border bg-rail px-3 py-5 lg:flex"
+      aria-label="Main"
+      className="glass fixed top-4 bottom-4 left-4 z-30 hidden w-[76px] flex-col items-center rounded-[26px] py-3 lg:flex [@media(max-height:700px)]:overflow-y-auto"
     >
-      <Link href="/" className="flex items-center gap-[10px] px-2 pb-4 no-underline">
-        <AnimatedHomeboxIcon size={36} />
-        <div className="min-w-0">
-          <div className="font-serif text-[18px] leading-none text-ink">Homebox</div>
-          <div className="mt-[3px] truncate font-mono text-[9px] uppercase text-muted">{householdLabel}</div>
-        </div>
+      <Link
+        href="/"
+        aria-label="Homebox home"
+        className="mb-3 flex shrink-0 no-underline [@media(max-height:820px)]:mb-1.5"
+      >
+        <AnimatedHomeboxIcon size={44} />
       </Link>
-
-      <form action="/items" method="GET" role="search" className="mx-[2px] mb-3">
-        <label className="flex h-[38px] items-center gap-2 rounded-[10px] border border-border bg-card px-[10px] text-[13px] text-muted focus-within:border-accent">
-          <span className="material-symbols-rounded text-[18px]">search</span>
-          <input
-            ref={searchRef}
-            name="q"
-            type="search"
-            placeholder="Search"
-            aria-label="Search things"
-            className="min-w-0 flex-1 border-none bg-transparent text-[13px] text-ink outline-none placeholder:text-muted"
-          />
-          <span className="rounded-[4px] bg-surface-soft px-[5px] py-[2px] font-mono text-[10px]">⌘K</span>
-        </label>
-      </form>
-
-      {PRIMARY_LINKS.map((link) => row(link, "main"))}
-
-      <div className="px-[10px] pb-[6px] pt-4 font-mono text-[9px] text-faint">TOOLS</div>
-      {TOOL_LINKS.map((link) => row(link, "tool"))}
-
-      <div className="flex-1" />
-
-      <div className="flex items-center gap-2 px-[10px] pb-2">
-        <NotificationBell />
-        <div className="flex-1" />
-        <ThemeSwitcher variant="icon" />
+      <ul className="flex flex-col gap-1">{PRIMARY_LINKS.map(main)}</ul>
+      <span aria-hidden className="my-3 h-px w-8 shrink-0 bg-border" />
+      <ul className="flex flex-col items-center gap-0.5 [@media(max-height:820px)]:gap-0">{TOOL_LINKS.map(tool)}</ul>
+      <div className="mt-auto flex shrink-0 flex-col items-center pt-3">
         <LogoutButton />
       </div>
-      <Link href="/settings/household" className="flex items-center gap-2 border-t border-border p-[10px] no-underline">
-        <span className="flex">
-          {members.slice(0, 3).map((member, i) => (
-            <span
-              key={member.userId}
-              className="flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-rail text-[11px] font-bold text-white"
-              style={{ background: member.color, marginLeft: i === 0 ? 0 : -8 }}
-            >
-              {member.initial}
-            </span>
-          ))}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[13px] font-semibold text-ink">{userName}</div>
-          <div className="truncate text-[11px] text-muted">
-            {members.length > 1 ? `${members.length} in household` : "Invite someone"}
-          </div>
-        </div>
-      </Link>
       {scanning && <ScanModal onClose={() => setScanning(false)} />}
-    </aside>
+    </nav>
   );
 }

@@ -140,28 +140,13 @@ export default async function DashboardPage() {
             {displayName ? `, ${displayName}` : ""}
           </div>
         </div>
-        <form
-          action="/items"
-          method="GET"
-          role="search"
-          className="flex w-[380px] items-center gap-[10px] rounded-xl border border-border bg-card py-[6px] pl-[14px] pr-[6px] focus-within:border-accent"
+        <Link
+          href="/capture"
+          className="flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent no-underline transition-colors hover:bg-accent-hover"
         >
-          <span className="material-symbols-rounded text-muted">search</span>
-          <input
-            name="q"
-            type="search"
-            placeholder="Find anything on your property…"
-            aria-label="Find anything on your property"
-            className="min-w-0 flex-1 border-none bg-transparent text-[14px] text-ink outline-none placeholder:text-muted"
-          />
-          <Link
-            href="/capture"
-            className="flex h-9 items-center gap-[6px] rounded-[9px] bg-accent px-3 text-[13px] font-semibold text-on-accent no-underline"
-          >
-            <span className="material-symbols-rounded text-[18px]">photo_camera</span>
-            Snap
-          </Link>
-        </form>
+          <span className="material-symbols-rounded text-[19px]">photo_camera</span>
+          Snap a thing
+        </Link>
       </div>
 
       {/* Mobile stats (title/greeting handled by the persistent MobileHeader) */}
