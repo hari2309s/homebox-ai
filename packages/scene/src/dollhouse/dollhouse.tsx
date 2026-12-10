@@ -87,7 +87,6 @@ function surfaceFor(part: Part, m: Mats): THREE.Material {
     case "pond":
       return m.water;
     case "drive":
-    case "garage":
       return m.drive;
     default:
       return m.area;
@@ -404,7 +403,7 @@ export function Dollhouse(props: DollhouseProps) {
   );
 
   return (
-    <div ref={surface} className={props.className} style={{ position: "relative", touchAction: "none" }}>
+    <div ref={surface} className={props.className} style={{ position: "absolute", inset: 0, touchAction: "none" }}>
       <Canvas
         shadows={props.quality === "full" ? "soft" : false}
         dpr={props.quality === "full" ? [1, 1.5] : 1}
