@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <main className="no-scrollbar mx-auto flex h-dvh w-full max-w-md flex-col items-center overflow-y-auto px-5 py-10">
+    <main className="no-scrollbar mx-auto flex h-full w-full max-w-md flex-col items-center overflow-y-auto px-5 py-10">
       <div className="m-auto flex w-full flex-col items-center gap-8">
         <motion.div
           initial={{ scale: 0.6, opacity: 0 }}

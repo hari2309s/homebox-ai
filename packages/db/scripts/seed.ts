@@ -798,14 +798,6 @@ const ITEMS: ItemSeed[] = [
     notes: "Combination: last four digits of our old landline. Key taped under the desk left drawer.",
   },
   {
-    name: "Passports",
-    place: "Home Office",
-    labels: ["Valuable"],
-    quantity: 2,
-    parent: "Fireproof Safe",
-    description: "Both passports in the blue document folder.",
-  },
-  {
     name: "Birth Certificates",
     place: "Home Office",
     labels: ["Valuable"],

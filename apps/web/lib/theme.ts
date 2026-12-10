@@ -65,3 +65,22 @@ export function applyTheme(theme: Theme): void {
   }
   setThemeColorMeta(resolveTheme(theme));
 }
+
+// Sign-in and sign-up pages pick day or night from the visitor's own clock when they
+// haven't chosen a theme themselves. Mirrored in the pre-paint script in app/layout.tsx.
+export const DAY_STARTS_AT = 7;
+export const NIGHT_STARTS_AT = 19;
+
+export function timeOfDayTheme(date: Date = new Date()): "light" | "dark" {
+  const hour = date.getHours();
+  return hour >= DAY_STARTS_AT && hour < NIGHT_STARTS_AT ? "light" : "dark";
+}
+
+/** Pages whose "System" theme follows the clock instead of the OS. */
+export const TIME_OF_DAY_PATHS = /^\/(login|forgot-password|reset-password)(\/|$)/;
+
+/** Shows a theme without storing it (and so without changing the user's choice). */
+export function showTheme(resolved: "light" | "dark"): void {
+  document.documentElement.setAttribute("data-theme", resolved);
+  setThemeColorMeta(resolved);
+}
