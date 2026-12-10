@@ -6,7 +6,6 @@ import {
   FormField,
   Input,
   PasswordInput,
-  ScatteredItems,
   StaggerItem,
   StaggerList,
   WalkingDots,
@@ -94,7 +93,7 @@ function ConfirmPending({
   }, []);
 
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-md flex-col px-6 pb-[34px] pt-10">
+    <main className="mx-auto flex h-full w-full max-w-md flex-col px-6 pb-[34px] pt-10">
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <AnimatedHomeboxIcon size={96} />
         <div className="font-mono text-[11px] text-accent">ONE LAST STEP</div>
@@ -312,12 +311,10 @@ function LoginForm() {
     );
   }
 
-  const hasInput = email.length > 0 || password.length > 0 || name.length > 0;
 
   return (
     <>
-      <ScatteredItems className="fixed inset-0 z-0" stage={hasInput ? "organized" : "scattered"} />
-      <main className="no-scrollbar relative z-10 mx-auto flex h-dvh w-full max-w-md flex-col items-center overflow-y-auto px-5 py-10">
+      <main className="no-scrollbar relative z-10 mx-auto flex h-full w-full max-w-md flex-col items-center overflow-y-auto px-5 py-10">
 
       <div className="m-auto flex w-full flex-col items-center gap-4">
         {/* Icon + Title */}
