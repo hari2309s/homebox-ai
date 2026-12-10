@@ -1,116 +1,68 @@
 "use client";
 
-import type { CSSProperties } from "react";
-
-const ROOM_ANIM = "hb-room 4s ease-in-out infinite";
-const DOOR_ANIM = "hb-door 5s ease-in-out infinite";
-const LEAF_ANIM = "hb-leaf 3s ease-in-out infinite";
+// The app mark: the 3D house diorama (rendered once by apps/web/scripts/generate-pwa-assets.mjs's
+// source renders, served from /icons/house-{day,night}.png) on a sunset tile, or a night tile in dark
+// mode. It bobs gently while the lit room breathes; still when the user prefers reduced motion.
+const CSS = `
+@keyframes hb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+@keyframes hb-glow{0%,100%{opacity:.25}50%{opacity:.7}}
+@keyframes hb-sky{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.hb-tile{background:linear-gradient(160deg,#f6c48f 0%,#d9826a 55%,#6b5a8c 100%);background-size:160% 160%;animation:hb-sky 12s ease-in-out infinite}
+.hb-night{display:none}
+:root[data-theme="dark"] .hb-tile{background:linear-gradient(165deg,#1d2a3f 0%,#33405e 100%);background-size:160% 160%}
+:root[data-theme="dark"] .hb-day{display:none}
+:root[data-theme="dark"] .hb-night{display:block}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .hb-tile{background:linear-gradient(165deg,#1d2a3f 0%,#33405e 100%);background-size:160% 160%}
+:root:not([data-theme="light"]) .hb-day{display:none}
+:root:not([data-theme="light"]) .hb-night{display:block}}
+.hb-house{animation:hb-bob 4.5s ease-in-out infinite}
+.hb-lamp{animation:hb-glow 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.hb-tile,.hb-house,.hb-lamp{animation:none}}`;
 
 interface AnimatedHomeboxIconProps {
   size?: number;
-  /** Kept for API compatibility — the Groundplan icon doesn't track eyes. */
+  /** Kept for API compatibility. */
   attentive?: boolean;
   className?: string;
 }
 
 export function AnimatedHomeboxIcon({ size = 96, className }: AnimatedHomeboxIconProps) {
-  const bw = Math.max(1.5, size * 0.025);
-
-  const abs = (extra: CSSProperties): CSSProperties => ({ position: "absolute", ...extra });
-
+  const img = { position: "absolute", left: "4%", top: "2%", width: "92%", height: "auto" } as const;
   return (
     <>
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-@keyframes hb-room{0%,100%{opacity:.18}15%,35%{opacity:1}50%{opacity:.18}}
-@keyframes hb-door{0%,35%{transform:scaleY(1)}50%,80%{transform:scaleY(.18)}95%,100%{transform:scaleY(1)}}
-@keyframes hb-leaf{0%,100%{transform:scale(1) translateX(0)}50%{transform:scale(1.1) translateX(4%)}}`,
-        }}
-      />
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div
-        className={className}
+        aria-hidden
+        className={`hb-tile ${className ?? ""}`}
         style={{
           width: size,
           height: size,
           borderRadius: size * 0.22,
-          background: "#dfe8d6",
           position: "relative",
           overflow: "hidden",
           flexShrink: 0,
           boxShadow: "4px 6px 14px -6px rgba(31,38,34,.4)",
         }}
       >
-        {/* Tree */}
-        <div
-          style={abs({
-            left: "58%",
-            top: "8%",
-            width: "30%",
-            height: "30%",
-            borderRadius: "50%",
-            background: "#7fa572",
-            animation: LEAF_ANIM,
-          })}
-        />
-        {/* Garden bed */}
-        <div
-          style={abs({
-            left: "12%",
-            top: "12%",
-            width: "16%",
-            height: "16%",
-            borderRadius: 3,
-            background: "#c9d9bd",
-            border: "1px solid #9fb894",
-          })}
-        />
-        {/* House shell */}
-        <div
-          style={abs({
-            left: "10%",
-            top: "40%",
-            width: "52%",
-            height: "48%",
-            background: "#fbfaf6",
-            border: `${bw}px solid #1f2622`,
-            borderRadius: "4%",
-            boxSizing: "border-box",
-          })}
-        />
-        {/* Room 1 */}
-        <div style={abs({ left: "14%", top: "44%", width: "20%", height: "18%", background: "#f2c66d", animation: `${ROOM_ANIM}`, animationDelay: "0s" })} />
-        {/* Room 2 */}
-        <div style={abs({ left: "37%", top: "44%", width: "21%", height: "18%", background: "#f2c66d", animation: `${ROOM_ANIM}`, animationDelay: "1s" })} />
-        {/* Room 3 */}
-        <div style={abs({ left: "14%", top: "65%", width: "44%", height: "19%", background: "#f2c66d", animation: `${ROOM_ANIM}`, animationDelay: "2s" })} />
-        {/* Internal wall */}
-        <div style={abs({ left: "35.5%", top: "42%", width: "1.5%", height: "44%", background: "#1f2622", opacity: 0.5 })} />
-        {/* Garage */}
-        <div
-          style={abs({
-            left: "66%",
-            top: "48%",
-            width: "26%",
-            height: "40%",
-            background: "#ecdccd",
-            border: `${bw}px solid #7a3f22`,
-            borderRadius: "4%",
-            boxSizing: "border-box",
-          })}
-        />
-        {/* Garage door */}
-        <div
-          style={abs({
-            left: "70%",
-            top: "74%",
-            width: "18%",
-            height: "14%",
-            background: "#b0643f",
-            transformOrigin: "top",
-            animation: DOOR_ANIM,
-          })}
-        />
+        <div className="hb-house" style={{ position: "absolute", inset: 0 }}>
+          <img className="hb-day" src="/icons/house-day.png" alt="" draggable={false} style={img} />
+          <img className="hb-night" src="/icons/house-night.png" alt="" draggable={false} style={img} />
+          {/* Warm light breathing in the cut-away room. */}
+          <div
+            className="hb-lamp"
+            style={{
+              position: "absolute",
+              left: "38%",
+              top: "28%",
+              width: "36%",
+              height: "36%",
+              borderRadius: "50%",
+              background: "radial-gradient(circle, rgba(255,200,110,.9) 0%, rgba(255,180,80,0) 70%)",
+              mixBlendMode: "screen",
+            }}
+          />
+        </div>
       </div>
     </>
   );
