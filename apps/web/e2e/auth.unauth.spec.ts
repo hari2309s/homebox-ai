@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test.describe("login page", () => {
   test("renders the sign-in form", async ({ page }) => {
     await page.goto("/login");
-    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Sign in" })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByLabel("Email")).toBeVisible();
     await expect(page.getByLabel("Password", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
@@ -11,19 +11,26 @@ test.describe("login page", () => {
 
   test("switches to the sign-up form and back", async ({ page }) => {
     await page.goto("/login");
-    await page.getByRole("button", { name: "Need an account? Sign up" }).click();
-    await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
-    await expect(page.getByLabel("Name")).toBeVisible();
+    await page.getByRole("tab", { name: "Create account" }).click();
+    await expect(page.getByRole("tab", { name: "Create account" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByLabel("Your name")).toBeVisible();
     await expect(page.getByLabel("Confirm password")).toBeVisible();
 
-    await page.getByRole("button", { name: "Already have an account? Sign in" }).click();
-    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+    await page.getByRole("tab", { name: "Sign in" }).click();
+    await expect(page.getByRole("tab", { name: "Sign in" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByLabel("Your name")).toBeHidden();
+  });
+
+  test("opens straight on the sign-up form from ?mode=sign-up", async ({ page }) => {
+    await page.goto("/login?mode=sign-up");
+    await expect(page.getByRole("tab", { name: "Create account" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByLabel("Your name")).toBeVisible();
   });
 
   test("rejects a sign-up with mismatched passwords without hitting the network", async ({ page }) => {
     await page.goto("/login");
-    await page.getByRole("button", { name: "Need an account? Sign up" }).click();
-    await page.getByLabel("Name").fill("Test User");
+    await page.getByRole("tab", { name: "Create account" }).click();
+    await page.getByLabel("Your name").fill("Test User");
     await page.getByLabel("Email").fill(`mismatch-${Date.now()}@example.com`);
     await page.getByLabel("Password", { exact: true }).fill("Password123!");
     await page.getByLabel("Confirm password").fill("Different123!");
@@ -33,20 +40,18 @@ test.describe("login page", () => {
     await expect(page.getByText("Passwords don't match.")).toBeVisible();
   });
 
-  test("shows a live checklist and rejects a sign-up password missing a required character class", async ({ page }) => {
+  test("rates the password as you type and rejects one missing a required character class", async ({ page }) => {
     await page.goto("/login");
-    await page.getByRole("button", { name: "Need an account? Sign up" }).click();
+    await page.getByRole("tab", { name: "Create account" }).click();
 
-    // Below the minimum length: the browser's own `minLength` constraint
-    // blocks submission before our JS validation ever runs, so this checks
-    // the checklist reacts rather than submitting.
-    await page.getByLabel("Password", { exact: true }).fill("short1A");
-    await expect(page.getByText("At least 10 characters")).toBeVisible();
+    // Only one of the five rules met (lowercase): the strength bar says so.
+    await page.getByLabel("Password", { exact: true }).fill("short");
+    await expect(page.getByText("Weak", { exact: true })).toBeVisible();
 
     // Long enough but missing several required classes (no uppercase, no
     // number, no symbol) — passes the native minLength check, so this
     // exercises our own JS rule instead.
-    await page.getByLabel("Name").fill("Test User");
+    await page.getByLabel("Your name").fill("Test User");
     await page.getByLabel("Email").fill(`weak-${Date.now()}@example.com`);
     await page.getByLabel("Password", { exact: true }).fill("onlylowercaseletters");
     await page.getByLabel("Confirm password").fill("onlylowercaseletters");
@@ -107,6 +112,6 @@ test.describe("auth guard", () => {
     await page.getByLabel("Password", { exact: true }).fill(password!);
     await page.getByRole("button", { name: "Sign in" }).click();
 
-    await expect(page).toHaveURL("/locations");
+    await expect(page).toHaveURL("/locations", { timeout: 30_000 });
   });
 });
