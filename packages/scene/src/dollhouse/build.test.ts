@@ -103,6 +103,13 @@ describe("floors", () => {
     expect(all.walls!.height).toBeGreaterThan(ground.walls!.height + STOREY * 0.9);
   });
 
+  it("stands a pin on its own place's floor where storeys overlap", () => {
+    const things = [{ id: "pc", name: "PC", locationId: "study", planX: 330, planY: 200 }];
+    const kitchenBelow = { ...kitchen, rect: { x: 300, y: 130, w: 150, h: 120 }, floor: 0 };
+    const d = buildDollhouse([house, kitchenBelow, upstairs], things);
+    expect(d.pins[0]!.placeId).toBe("study");
+  });
+
   it("lifts off everything above the chosen floor, pins included", () => {
     const things = [{ id: "lamp", name: "Lamp", locationId: "study", planX: 330, planY: 200 }];
     const d = buildDollhouse(plan, things, { floor: 0 });

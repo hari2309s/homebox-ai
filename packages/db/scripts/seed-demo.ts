@@ -119,28 +119,33 @@ interface PlaceSeed {
   kind: string;
   parent?: string;
   rect: [x: number, y: number, w: number, h: number];
+  /** Storey inside its building (0 ground, 1 first). */
+  floor?: number;
 }
 
 const PLACES: PlaceSeed[] = [
   // Main building
   { name: "House",           kind: "house",  rect: [30,  260, 580, 430] },
-  { name: "Kitchen",         kind: "room",   parent: "House", rect: [42,  290, 170, 130] },
-  { name: "Living Room",     kind: "room",   parent: "House", rect: [220, 290, 150, 130] },
-  { name: "Master Bedroom",  kind: "room",   parent: "House", rect: [378, 290, 220, 130] },
-  { name: "Guest Room",      kind: "room",   parent: "House", rect: [42,  430, 190, 140] },
-  { name: "Bathroom",        kind: "room",   parent: "House", rect: [240, 430, 160, 140] },
-  { name: "Hallway",         kind: "room",   parent: "House", rect: [408, 430, 190, 140] },
-  { name: "Home Office",     kind: "room",   parent: "House", rect: [42,  580, 280, 100] },
-  { name: "Laundry",         kind: "room",   parent: "House", rect: [330, 580, 268, 100] },
+  // Ground floor
+  { name: "Kitchen",         kind: "room",   parent: "House", rect: [42,  290, 250, 180] },
+  { name: "Living Room",     kind: "room",   parent: "House", rect: [300, 290, 298, 180] },
+  { name: "Hallway",         kind: "room",   parent: "House", rect: [42,  480, 200, 198] },
+  { name: "Laundry",         kind: "room",   parent: "House", rect: [250, 480, 348, 198] },
+  // First floor (same footprint, one storey up)
+  { name: "Master Bedroom",  kind: "room",   parent: "House", rect: [42,  290, 300, 190], floor: 1 },
+  { name: "Guest Room",      kind: "room",   parent: "House", rect: [350, 290, 248, 190], floor: 1 },
+  { name: "Bathroom",        kind: "room",   parent: "House", rect: [42,  490, 200, 188], floor: 1 },
+  { name: "Home Office",     kind: "room",   parent: "House", rect: [250, 490, 348, 188], floor: 1 },
 
   // Garden
   { name: "Garden",          kind: "garden", rect: [30,  40,  560, 190] },
-  { name: "Vegetable Patch", kind: "bed",    parent: "Garden", rect: [42,  70,  160, 120] },
-  { name: "Flower Bed",      kind: "bed",    parent: "Garden", rect: [220, 70,  140, 120] },
-  { name: "Pond",            kind: "pond",   parent: "Garden", rect: [380, 70,  100, 100] },
-  { name: "Swing",           kind: "area",   parent: "Garden", rect: [500, 70,  80,  80]  },
+  { name: "Vegetable Patch", kind: "bed",    parent: "Garden", rect: [42,  70,  130, 120] },
+  { name: "Flower Bed",      kind: "bed",    parent: "Garden", rect: [185, 70,  110, 120] },
+  { name: "Apple Tree",      kind: "tree",   parent: "Garden", rect: [305, 80,  70,  70]  },
+  { name: "Pond",            kind: "pond",   parent: "Garden", rect: [385, 70,  100, 100] },
+  { name: "Swing",           kind: "area",   parent: "Garden", rect: [500, 70,  80,  110] },
 
-  // Garage
+  // Outbuildings
   { name: "Garage",          kind: "garage", rect: [650, 260, 220, 280] },
   { name: "Workbench",       kind: "area",   parent: "Garage", rect: [662, 292, 196, 100] },
   { name: "Tool Wall",       kind: "area",   parent: "Garage", rect: [662, 400, 196, 60]  },
@@ -588,6 +593,7 @@ async function main() {
       name: p.name,
       parentId: p.parent ? (placeIdByName.get(p.parent) ?? null) : null,
       planKind: p.kind,
+      planFloor: p.floor ?? null,
       planX: x, planY: y, planW: w, planH: h,
     });
     if (!created) continue;

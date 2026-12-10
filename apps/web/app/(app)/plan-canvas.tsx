@@ -948,12 +948,14 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
           </>
         )}
 
-        <div data-plan-ui className="absolute right-3 top-3 z-[80]">
-          {viewSwitch}
-        </div>
+        {planView === "plan" && (
+          <div data-plan-ui className="absolute right-3 top-3 z-[80]">
+            {viewSwitch}
+          </div>
+        )}
 
         {/* Floors */}
-        {hasBuilding && (
+        {hasBuilding && planView === "plan" && (
           <div
             data-plan-ui
             role="radiogroup"

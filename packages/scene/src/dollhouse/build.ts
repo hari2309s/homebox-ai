@@ -211,7 +211,10 @@ export function buildDollhouse(places: ScenePlace[], things: SceneThing[], optio
   for (const t of things) {
     if (t.planX == null || t.planY == null) continue;
     let host: Part | undefined;
+    // Storeys overlap on the plan, so only look on the floor of the thing's own place.
+    const own = t.locationId ? byId.get(t.locationId) : undefined;
     for (const part of all) {
+      if (own && part.floor !== own.floor) continue;
       const lx = toX(t.planX) - part.x;
       const lz = toZ(t.planY) - part.z;
       if (Math.abs(lx) > part.w / 2 || Math.abs(lz) > part.d / 2 || !insideOutline(part.outline, lx, lz)) continue;
