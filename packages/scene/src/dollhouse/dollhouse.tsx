@@ -29,6 +29,8 @@ export interface DollhouseProps {
   reduced: boolean;
   /** "light" drops shadows and ambient occlusion and only redraws on change — for phones. */
   quality: "full" | "light";
+  /** Show this storey and below; null or undefined shows every floor. */
+  floor?: number | null;
   controls?: Ref<DollhouseControls>;
   /** Selection outline and pin colour. */
   accent?: string;
@@ -379,7 +381,10 @@ function Scene({
  * pinned things become pins, and lamps come on at night. Read-only — selection only.
  */
 export function Dollhouse(props: DollhouseProps) {
-  const d = useMemo(() => buildDollhouse(props.places, props.things), [props.places, props.things]);
+  const d = useMemo(
+    () => buildDollhouse(props.places, props.things, { floor: props.floor ?? null }),
+    [props.places, props.things, props.floor],
+  );
   const rig = useRef<OrbitHandle>(null);
   const surface = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);

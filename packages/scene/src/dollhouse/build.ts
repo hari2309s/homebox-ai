@@ -20,6 +20,8 @@ export interface ScenePlace {
   shape: string;
   rect: PlanRect;
   depth: number;
+  /** Storey: 0 ground, 1 first, −1 basement (resolved, so already inherited from the parent). */
+  floor?: number;
 }
 
 /** A thing, pinned when planX/planY are set. */
@@ -42,6 +44,7 @@ export interface Part {
   kind: string;
   shape: Shape;
   depth: number;
+  floor: number;
   /** Plan-space outline, in world units relative to the part's centre (x right, z towards the viewer). */
   outline: Point[];
   /** World centre on the ground plane. */
@@ -79,7 +82,18 @@ export interface Dollhouse {
   lamps: LampSpot[];
   /** Radius of a circle around the origin that holds everything, for framing the camera. */
   radius: number;
+  /** Every storey used in the plan, lowest first. */
+  floors: number[];
 }
+
+export interface BuildOptions {
+  /** Show this storey and everything below it (the dollhouse with upper floors lifted off). Null: all. */
+  floor?: number | null;
+}
+
+/** Height of one storey, in world units. */
+export const STOREY = 1.1;
+const BUILDINGS = new Set(["house", "garage", "shed"]);
 
 /** World units per plan unit: the 1200×760 plot becomes 24 × 15.2. */
 export const SCALE = 0.02;
@@ -111,8 +125,8 @@ function hash(id: string) {
   return Math.abs(h);
 }
 
-export function buildDollhouse(places: ScenePlace[], things: SceneThing[]): Dollhouse {
-  if (places.length === 0) return { parts: [], pins: [], lamps: [], radius: 6 };
+export function buildDollhouse(places: ScenePlace[], things: SceneThing[], options: BuildOptions = {}): Dollhouse {
+  if (places.length === 0) return { parts: [], pins: [], lamps: [], radius: 6, floors: [0] };
 
   // Centre the drawing on the origin.
   let x0 = Infinity;
@@ -133,11 +147,15 @@ export function buildDollhouse(places: ScenePlace[], things: SceneThing[]): Doll
   // Parents first, so every child can sit on its parent's surface.
   const ordered = [...places].sort((a, b) => a.depth - b.depth);
   const byId = new Map<string, Part>();
-  const parts: Part[] = [];
+  const all: Part[] = [];
   for (const p of ordered) {
     const s = spec(p.kind);
     const parent = p.parentId ? byId.get(p.parentId) : undefined;
-    const base = parent ? parent.top : 0;
+    const floor = p.floor ?? parent?.floor ?? 0;
+    // A place on another storey than its parent stands that many storeys up (or down), on a floor plate.
+    const storeys = parent ? floor - parent.floor : floor;
+    const base = (parent ? parent.top : 0) + storeys * STOREY;
+    const thickness = storeys !== 0 ? Math.max(s.thickness, 0.1) : s.thickness;
     const w = p.rect.w * SCALE;
     const d = p.rect.h * SCALE;
     const shape: Shape = isShape(p.shape) ? p.shape : "rect";
@@ -147,19 +165,45 @@ export function buildDollhouse(places: ScenePlace[], things: SceneThing[]): Doll
       kind: p.kind,
       shape,
       depth: p.depth,
+      floor,
       outline: shapeOutline(shape, w, d).map(([x, y]) => [x - w / 2, y - d / 2] as Point),
       x: toX(p.rect.x + p.rect.w / 2),
       z: toZ(p.rect.y + p.rect.h / 2),
       w,
       d,
       base,
-      top: base + s.thickness,
+      top: base + thickness,
       // Walls never taller than the part is wide, so a tiny room doesn't become a chimney.
       walls: s.walls ? { ...s.walls, height: Math.min(s.walls.height, Math.max(0.25, Math.min(w, d) * 0.6)) } : null,
       tone: hash(p.id) % 3,
     };
     byId.set(p.id, part);
-    parts.push(part);
+    all.push(part);
+  }
+
+  const floors = [...new Set(all.map((p) => p.floor))].sort((a, b) => a - b);
+  const view = options.floor ?? null;
+  const parts = view === null ? all : all.filter((p) => p.floor <= view);
+
+  // A building's walls rise to the highest storey still shown inside it.
+  const parentOf = new Map(places.map((p) => [p.id, p.parentId]));
+  const buildingOf = (id: string): Part | undefined => {
+    let cur = parentOf.get(id) ?? null;
+    for (let guard = 0; cur && guard < 20; guard++) {
+      const part = byId.get(cur);
+      if (part && BUILDINGS.has(part.kind)) return part;
+      cur = parentOf.get(cur) ?? null;
+    }
+    return undefined;
+  };
+  const topFloor = new Map<string, number>();
+  for (const part of parts) {
+    const b = buildingOf(part.id);
+    if (b) topFloor.set(b.id, Math.max(topFloor.get(b.id) ?? b.floor, part.floor));
+  }
+  for (const part of parts) {
+    const up = (topFloor.get(part.id) ?? part.floor) - part.floor;
+    if (part.walls && up > 0) part.walls = { ...part.walls, height: up * STOREY + part.walls.height };
   }
 
   // A pin stands on the deepest place under it; failing that, on its own place's surface.
@@ -167,7 +211,7 @@ export function buildDollhouse(places: ScenePlace[], things: SceneThing[]): Doll
   for (const t of things) {
     if (t.planX == null || t.planY == null) continue;
     let host: Part | undefined;
-    for (const part of parts) {
+    for (const part of all) {
       const lx = toX(t.planX) - part.x;
       const lz = toZ(t.planY) - part.z;
       if (Math.abs(lx) > part.w / 2 || Math.abs(lz) > part.d / 2 || !insideOutline(part.outline, lx, lz)) continue;
@@ -175,6 +219,8 @@ export function buildDollhouse(places: ScenePlace[], things: SceneThing[]): Doll
         host = part;
     }
     host ??= t.locationId ? byId.get(t.locationId) : undefined;
+    // Its storey is lifted off: the thing goes with it.
+    if (host && view !== null && host.floor > view) continue;
     pins.push({
       id: t.id,
       name: t.name,
@@ -190,5 +236,5 @@ export function buildDollhouse(places: ScenePlace[], things: SceneThing[]): Doll
     .map((p) => ({ placeId: p.id, x: p.x, y: p.top + (p.walls?.height ?? 0.7) * 0.9, z: p.z }));
 
   const radius = Math.max(4, Math.hypot((x1 - x0) * SCALE, (y1 - y0) * SCALE) / 2);
-  return { parts, pins, lamps, radius };
+  return { parts, pins, lamps, radius, floors };
 }

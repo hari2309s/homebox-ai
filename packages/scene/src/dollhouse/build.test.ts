@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildDollhouse, SCALE, type ScenePlace } from "./build";
+import { buildDollhouse, SCALE, STOREY, type ScenePlace } from "./build";
 import { insideOutline, SHAPES, shapeOutline } from "./outline";
 
 const place = (id: string, rect: ScenePlace["rect"], extra: Partial<ScenePlace> = {}): ScenePlace => ({
@@ -78,6 +78,38 @@ describe("buildDollhouse", () => {
     const d = buildDollhouse([house, closet], []);
     const c = d.parts.find((p) => p.id === "closet")!;
     expect(c.walls!.height).toBeLessThanOrEqual(Math.max(0.25, c.w * 0.6) + 1e-9);
+  });
+});
+
+describe("floors", () => {
+  const upstairs = place("study", { x: 300, y: 130, w: 150, h: 120 }, { kind: "room", parentId: "house", depth: 1, floor: 1 });
+  const desk = place("desk", { x: 320, y: 150, w: 40, h: 30 }, { kind: "area", parentId: "study", depth: 2, floor: 1 });
+  const cellar = place("cellar", { x: 120, y: 300, w: 100, h: 80 }, { kind: "room", parentId: "house", depth: 2, floor: -1 });
+  const plan = [house, { ...kitchen, floor: 0 }, upstairs, desk, cellar];
+
+  it("raises upper floors a storey up and sinks basements a storey down", () => {
+    const d = buildDollhouse(plan, []);
+    const byId = new Map(d.parts.map((p) => [p.id, p]));
+    const h = byId.get("house")!;
+    expect(byId.get("study")!.base).toBeCloseTo(h.top + STOREY);
+    expect(byId.get("desk")!.base).toBeCloseTo(byId.get("study")!.top);
+    expect(byId.get("cellar")!.base).toBeCloseTo(h.top - STOREY);
+    expect(d.floors).toEqual([-1, 0, 1]);
+  });
+
+  it("grows the building's walls to the highest floor shown", () => {
+    const all = buildDollhouse(plan, []).parts.find((p) => p.id === "house")!;
+    const ground = buildDollhouse(plan, [], { floor: 0 }).parts.find((p) => p.id === "house")!;
+    expect(all.walls!.height).toBeGreaterThan(ground.walls!.height + STOREY * 0.9);
+  });
+
+  it("lifts off everything above the chosen floor, pins included", () => {
+    const things = [{ id: "lamp", name: "Lamp", locationId: "study", planX: 330, planY: 200 }];
+    const d = buildDollhouse(plan, things, { floor: 0 });
+    expect(d.parts.map((p) => p.id)).not.toContain("study");
+    expect(d.parts.map((p) => p.id)).not.toContain("desk");
+    expect(d.pins).toHaveLength(0);
+    expect(buildDollhouse(plan, things).pins[0]!.placeId).toBe("study");
   });
 });
 

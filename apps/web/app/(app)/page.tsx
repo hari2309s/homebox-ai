@@ -90,6 +90,7 @@ export default async function DashboardPage() {
     parentId: l.parentId,
     planKind: l.planKind,
     planShape: l.planShape,
+    planFloor: l.planFloor,
     planX: l.planX,
     planY: l.planY,
     planW: l.planW,

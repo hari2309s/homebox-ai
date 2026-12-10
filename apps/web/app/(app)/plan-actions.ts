@@ -98,12 +98,18 @@ export async function reparentPlaceAction(id: string, parentId: string | null) {
   afterPlaceChange(user.id);
 }
 
+/** Basement (−1) up to a fifth floor; anything else is treated as "follow the parent". */
+function validFloor(floor: number | null | undefined): number | null {
+  return typeof floor === "number" && Number.isInteger(floor) && floor >= -1 && floor <= 5 ? floor : null;
+}
+
 export async function createPlaceAction(input: {
   name: string;
   parentId: string | null;
   kind: string;
   shape?: string;
   rect: Rect;
+  floor?: number | null;
 }) {
   const user = await requireSessionUser();
   const r = validRect(input.rect);
@@ -112,6 +118,7 @@ export async function createPlaceAction(input: {
     parentId: input.parentId || null,
     planKind: isPlanKind(input.kind) ? input.kind : null,
     planShape: isPlanShape(input.shape) ? input.shape : null,
+    planFloor: validFloor(input.floor),
     planX: r.x,
     planY: r.y,
     planW: r.w,
@@ -128,6 +135,7 @@ export async function updatePlaceAction(input: {
   parentId: string | null;
   kind: string;
   shape?: string;
+  floor?: number | null;
 }) {
   const user = await requireSessionUser();
   await locationQueries.updateLocation(user.id, input.id, {
@@ -139,6 +147,7 @@ export async function updatePlaceAction(input: {
       id: input.id,
       planKind: isPlanKind(input.kind) ? input.kind : null,
       ...(input.shape !== undefined ? { planShape: isPlanShape(input.shape) ? input.shape : null } : {}),
+      ...(input.floor !== undefined ? { planFloor: validFloor(input.floor) } : {}),
     },
   ]);
   afterPlaceChange(user.id);

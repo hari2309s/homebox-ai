@@ -143,6 +143,7 @@ export interface PlanLocationInput {
   planY: number | null;
   planW: number | null;
   planH: number | null;
+  planFloor?: number | null;
 }
 
 export interface PlacedPlace {
@@ -155,6 +156,10 @@ export interface PlacedPlace {
   /** False when the rect is a suggestion the user hasn't saved yet (drawn with dashed walls). */
   stored: boolean;
   depth: number;
+  /** Storey: 0 ground, 1 first, −1 basement. Its own setting, else its parent's, else ground. */
+  floor: number;
+  /** True when the floor was set on this place itself (not inherited). */
+  ownFloor: boolean;
 }
 
 const has = (name: string, words: string[]) => words.some((w) => new RegExp(`\\b${w}`, "i").test(name));
@@ -263,6 +268,8 @@ export function layoutPlan(locations: PlanLocationInput[]): PlacedPlace[] {
       rect,
       stored,
       depth: parent ? parent.depth + 1 : 0,
+      floor: l.planFloor ?? parent?.floor ?? 0,
+      ownFloor: l.planFloor != null,
     };
     placed.set(l.id, p);
     result.push(p);
@@ -462,4 +469,39 @@ export function fitSubtreeInto(places: PlacedPlace[], id: string, parentRect: Re
     rects.set(p.id, { x: topLeft.x, y: topLeft.y, w: p.rect.w * scale, h: p.rect.h * scale });
   }
   return { rects, movePoint };
+}
+
+/** Places that hold storeys: rooms inside them can sit on different floors. */
+export const BUILDING_KINDS: ReadonlySet<PlanKind> = new Set<PlanKind>(["house", "garage", "shed"]);
+
+/** True when some ancestor of `place` is a building — only those places have floors. */
+export function insideBuilding(places: PlacedPlace[], place: PlacedPlace): boolean {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  let current = place.parentId ? byId.get(place.parentId) : undefined;
+  for (let guard = 0; current && guard < 20; guard++) {
+    if (BUILDING_KINDS.has(current.kind)) return true;
+    current = current.parentId ? byId.get(current.parentId) : undefined;
+  }
+  return false;
+}
+
+/** Re-derives inherited floors after a place's floor or parent changes (own floors are kept). */
+export function withFloors(places: PlacedPlace[]): PlacedPlace[] {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const out = new Map<string, PlacedPlace>();
+  const resolve = (p: PlacedPlace, guard = 0): number => {
+    if (p.ownFloor) return p.floor;
+    const parent = p.parentId ? byId.get(p.parentId) : undefined;
+    return parent && guard < 20 ? resolve(parent, guard + 1) : 0;
+  };
+  for (const p of places) out.set(p.id, { ...p, floor: resolve(p) });
+  return places.map((p) => out.get(p.id)!);
+}
+
+/** "Basement", "Ground", "1st", "2nd", "3rd", "4th"… */
+export function floorLabel(floor: number): string {
+  if (floor < 0) return "Basement";
+  if (floor === 0) return "Ground";
+  const suffix = floor === 1 ? "st" : floor === 2 ? "nd" : floor === 3 ? "rd" : "th";
+  return `${floor}${suffix}`;
 }

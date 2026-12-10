@@ -34,6 +34,10 @@ import {
   type PlanShape,
   type Rect,
   type View,
+  BUILDING_KINDS,
+  floorLabel,
+  insideBuilding,
+  withFloors,
 } from "../../lib/plan-layout";
 import { PlaceShape, ShapeIcon } from "../../lib/plan-shape";
 import { KIND_STYLE, LABEL_INK } from "../../lib/plan-styles";
@@ -105,7 +109,7 @@ function withDepths(list: PlacedPlace[]): PlacedPlace[] {
     }
     return depth;
   };
-  return list.map((p) => ({ ...p, depth: depthOf(p) }));
+  return withFloors(list.map((p) => ({ ...p, depth: depthOf(p) })));
 }
 
 interface PlanCanvasProps {
@@ -120,11 +124,11 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
   const [things, setThings] = useState<PlanThing[]>(initialThings);
   const [tool, setTool] = useState<Tool>("select");
   const [selection, setSelection] = useState<PlanSelection>(null);
-  // "Plan" edits; "3D" looks around. The choice is remembered on this device.
-  const [planView, setPlanViewState] = useState<"plan" | "3d">("plan");
+  // "3D" looks around (the default); "Plan" edits. The choice is remembered on this device.
+  const [planView, setPlanViewState] = useState<"plan" | "3d">("3d");
   const dollControls = useRef<DollhouseControls>(null);
   useEffect(() => {
-    if (localStorage.getItem("homebox:plan-view") === "3d") setPlanViewState("3d");
+    if (localStorage.getItem("homebox:plan-view") === "plan") setPlanViewState("plan");
   }, []);
   const setPlanView = (next: "plan" | "3d") => {
     setPlanViewState(next);
@@ -159,6 +163,22 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
 
   const alertIds = useMemo(() => new Set(alertPlaceIds), [alertPlaceIds]);
   const placeById = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
+
+  // Floors: rooms inside a building can sit on different storeys, which overlap on a flat plan, so
+  // the plan shows one floor at a time. Everything outside buildings shows on every floor.
+  const [floor, setFloor] = useState(0);
+  const [extraFloors, setExtraFloors] = useState<number[]>([]);
+  const housed = useMemo(() => new Set(places.filter((p) => insideBuilding(places, p)).map((p) => p.id)), [places]);
+  const floors = useMemo(
+    () =>
+      [...new Set([0, ...extraFloors, ...places.filter((p) => housed.has(p.id)).map((p) => p.floor)])].sort(
+        (a, b) => a - b,
+      ),
+    [places, housed, extraFloors],
+  );
+  const hasBuilding = places.some((p) => BUILDING_KINDS.has(p.kind));
+  const onShownFloor = useCallback((p: PlacedPlace) => !housed.has(p.id) || p.floor === floor, [housed, floor]);
+  const shownPlaces = useMemo(() => places.filter(onShownFloor), [places, onShownFloor]);
 
   const counts = useMemo(() => {
     const direct = new Map<string, number>();
@@ -487,7 +507,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
       );
       // Dropping a place inside another one nests it there (and dropping it out on the plot un-nests it),
       // so the inventory's place hierarchy always matches what the plan shows.
-      const container = clampedRoot ? containerFor(places, clampedRoot, g.ids) : null;
+      const container = clampedRoot ? containerFor(shownPlaces, clampedRoot, g.ids) : null;
       const newParentId = container?.id ?? null;
       const reparent = root && newParentId !== root.parentId ? { id: root.id, parentId: newParentId } : undefined;
       setPlaces((prev) =>
@@ -520,7 +540,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
       if (!g.moved) return;
       const rect = clampToPlot(g.current);
       if (rect.w < 16 || rect.h < 16) return;
-      const parent = containerFor(places, rect);
+      const parent = containerFor(shownPlaces, rect);
       const kind = suggestedKinds(parent?.kind ?? null)[0]!;
       setDraft({ type: "place", rect, parentId: parent?.id ?? null, kind, shape: drawShape ?? defaultShape(kind) });
       setDraftName("");
@@ -529,7 +549,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
       if (!thing || thing.planX == null || thing.planY == null) return;
       const x = Math.max(0, Math.min(PLOT_W, thing.planX));
       const y = Math.max(0, Math.min(PLOT_H, thing.planY));
-      const target = innermostAt(places, x, y);
+      const target = innermostAt(shownPlaces, x, y);
       const locationId = target?.id ?? null;
       setThings((prev) => prev.map((t) => (t.id === thing.id ? { ...t, planX: x, planY: y, locationId } : t)));
       void run(() => moveThingAction({ id: thing.id, locationId, x, y }).then(() => toastItemMoved(thing.name, target?.name)), "Couldn't move that thing");
@@ -539,7 +559,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
   function openThingDraft(rawX: number, rawY: number) {
     const x = Math.max(0, Math.min(PLOT_W, rawX));
     const y = Math.max(0, Math.min(PLOT_H, rawY));
-    setDraft({ type: "thing", x, y, locationId: innermostAt(places, x, y)?.id ?? null });
+    setDraft({ type: "thing", x, y, locationId: innermostAt(shownPlaces, x, y)?.id ?? null });
     setDraftName("");
   }
 
@@ -554,14 +574,24 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
     }
     setBusy(true);
     if (draft.type === "place") {
+      const parent = draft.parentId ? placeById.get(draft.parentId) : undefined;
+      // Drawn inside a building while looking at another floor: the new place belongs to that floor.
+      const housedHere = !!parent && (BUILDING_KINDS.has(parent.kind) || housed.has(parent.id));
+      const ownFloor = housedHere && floor !== parent.floor ? floor : undefined;
       const created = await run(
         () =>
-          createPlaceAction({ name, parentId: draft.parentId, kind: draft.kind, shape: draft.shape, rect: draft.rect }),
+          createPlaceAction({
+            name,
+            parentId: draft.parentId,
+            kind: draft.kind,
+            shape: draft.shape,
+            rect: draft.rect,
+            floor: ownFloor,
+          }),
         "Couldn't add that place",
       );
       if (created.ok) {
         const id = created.value.id;
-        const parent = draft.parentId ? placeById.get(draft.parentId) : undefined;
         setPlaces((prev) => [
           ...prev,
           {
@@ -573,6 +603,8 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
             rect: draft.rect,
             stored: true,
             depth: parent ? parent.depth + 1 : 0,
+            floor: ownFloor ?? parent?.floor ?? 0,
+            ownFloor: ownFloor !== undefined,
           },
         ]);
         setSelection({ type: "place", id });
@@ -604,12 +636,23 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
     );
   }
 
-  async function renamePlace(id: string, name: string, kind: PlanKind, shape: PlanShape) {
+  async function renamePlace(id: string, name: string, kind: PlanKind, shape: PlanShape, nextFloor?: number) {
     const place = placeById.get(id);
     if (!place) return;
-    setPlaces((prev) => prev.map((p) => (p.id === id ? { ...p, name, kind, shape } : p)));
+    const floorChange = nextFloor !== undefined && nextFloor !== place.floor;
+    setPlaces((prev) =>
+      withFloors(
+        prev.map((p) =>
+          p.id === id
+            ? { ...p, name, kind, shape, ...(floorChange ? { floor: nextFloor, ownFloor: true } : {}) }
+            : p,
+        ),
+      ),
+    );
+    if (floorChange) setFloor(nextFloor);
     await run(
-      () => updatePlaceAction({ id, name, parentId: place.parentId, kind, shape }),
+      () =>
+        updatePlaceAction({ id, name, parentId: place.parentId, kind, shape, ...(floorChange ? { floor: nextFloor } : {}) }),
       "Couldn't rename that place",
     );
   }
@@ -658,7 +701,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
   // ── Rendering ───────────────────────────────────────────────────────
 
   const unsavedCount = places.filter((p) => !p.stored).length;
-  const sorted = [...places].sort((a, b) => a.depth - b.depth);
+  const sorted = [...shownPlaces].sort((a, b) => a.depth - b.depth);
   const s = view?.scale ?? 1;
   const screen = (r: Rect) => ({
     left: r.x * s + (view?.tx ?? 0),
@@ -844,6 +887,10 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
 
             {things
               .filter((t) => t.planX != null && t.planY != null)
+              .filter((t) => {
+                const host = t.locationId ? placeById.get(t.locationId) : undefined;
+                return !host || onShownFloor(host);
+              })
               .map((thing) => {
                 const left = thing.planX! * s + view.tx;
                 const top = thing.planY! * s + view.ty;
@@ -904,6 +951,46 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
         <div data-plan-ui className="absolute right-3 top-3 z-[80]">
           {viewSwitch}
         </div>
+
+        {/* Floors */}
+        {hasBuilding && (
+          <div
+            data-plan-ui
+            role="radiogroup"
+            aria-label="Floor"
+            className="absolute bottom-3 left-3 z-[80] flex items-center rounded-[10px] border border-border bg-card p-[3px] shadow-[0_1px_3px_rgba(31,38,34,.12)]"
+          >
+            {[...floors].reverse().map((f) => (
+              <button
+                key={f}
+                type="button"
+                role="radio"
+                aria-checked={floor === f}
+                onClick={() => setFloor(f)}
+                className={`cursor-pointer rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+                  floor === f ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
+                }`}
+              >
+                {floorLabel(f)}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                const next = Math.max(...floors) + 1;
+                setExtraFloors((prev) => [...prev, next]);
+                setFloor(next);
+              }}
+              title="Add a floor, then draw its rooms inside the building"
+              className="flex cursor-pointer items-center gap-[2px] rounded-[8px] border-none bg-transparent px-[8px] py-[5px] text-[12px] font-semibold text-muted hover:text-ink"
+            >
+              <span aria-hidden className="material-symbols-rounded text-[16px]">
+                add
+              </span>
+              Floor
+            </button>
+          </div>
+        )}
 
         {/* 3D look-around view, over the plan (which stays mounted so its view is kept) */}
         {planView === "3d" && (

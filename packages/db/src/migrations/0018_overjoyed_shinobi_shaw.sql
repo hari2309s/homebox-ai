@@ -1,0 +1,1 @@
+ALTER TABLE "locations" ADD COLUMN "plan_floor" integer;
