@@ -3,9 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-
-import { boards, bricks, grain, grass, klinkers, planks, tiles } from "./textures";
+import { Ball, Box, Cyl, RBox, boards, bricks, grain, grass, klinkers, planks, std, tiles, withRepeat, type Vec3 } from "@homebox-ai/scene";
 
 // The demo family's house in Amsterdam-Noord, cut open at the front and right so every
 // room reads from the camera's corner. Built from primitives and painted canvases only.
@@ -16,25 +14,12 @@ import { boards, bricks, grain, grass, klinkers, planks, tiles } from "./texture
 //   Garage   back-right corner of the plot (see GARAGE_AT), modelled around x = −4.3.
 //   Garden   lawn and tulips in front, shed front-left, hedge behind.
 
-type Vec3 = [number, number, number];
-
 export const H = 1.3; // storey height
 const T = 0.12; // wall thickness
 const FLOOR = 0.12; // top of the ground-floor boards
 const WALL_TOP = 2 * H + 0.1;
 
 /* ── Materials ──────────────────────────────────────────────────────────── */
-
-function std(color: string, opts: THREE.MeshStandardMaterialParameters = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...opts });
-}
-
-function withRepeat(map: THREE.Texture, rx: number, ry: number) {
-  const t = map.clone();
-  t.repeat.set(rx, ry);
-  t.needsUpdate = true;
-  return t;
-}
 
 function useKit() {
   return useMemo(() => {
@@ -95,64 +80,6 @@ function useKit() {
 }
 
 type Kit = ReturnType<typeof useKit>;
-
-/* ── Primitives ─────────────────────────────────────────────────────────── */
-
-function Box({ p, s, m, r, shadow = true }: { p: Vec3; s: Vec3; m: THREE.Material; r?: Vec3; shadow?: boolean }) {
-  return (
-    <mesh position={p} rotation={r} material={m} castShadow={shadow} receiveShadow>
-      <boxGeometry args={s} />
-    </mesh>
-  );
-}
-
-const roundCache = new Map<string, RoundedBoxGeometry>();
-function roundGeo(s: Vec3, radius: number) {
-  const key = `${s.join(",")}:${radius}`;
-  let g = roundCache.get(key);
-  if (!g) {
-    g = new RoundedBoxGeometry(s[0], s[1], s[2], 3, Math.min(radius, ...s.map((v) => v / 2 - 0.001)));
-    roundCache.set(key, g);
-  }
-  return g;
-}
-
-/** Rounded box, for anything soft or moulded: cushions, appliances, furniture. */
-function RBox({ p, s, m, radius = 0.04, r }: { p: Vec3; s: Vec3; m: THREE.Material; radius?: number; r?: Vec3 }) {
-  return <mesh position={p} rotation={r} geometry={roundGeo(s, radius)} material={m} castShadow receiveShadow />;
-}
-
-function Cyl({
-  p,
-  r,
-  h,
-  m,
-  rot,
-  top,
-  seg = 24,
-}: {
-  p: Vec3;
-  r: number;
-  h: number;
-  m: THREE.Material;
-  rot?: Vec3;
-  top?: number;
-  seg?: number;
-}) {
-  return (
-    <mesh position={p} rotation={rot} material={m} castShadow receiveShadow>
-      <cylinderGeometry args={[top ?? r, r, h, seg]} />
-    </mesh>
-  );
-}
-
-function Ball({ p, r, m, s }: { p: Vec3; r: number; m: THREE.Material; s?: Vec3 }) {
-  return (
-    <mesh position={p} scale={s} material={m} castShadow receiveShadow>
-      <icosahedronGeometry args={[r, 2]} />
-    </mesh>
-  );
-}
 
 /* ── Walls with real openings ───────────────────────────────────────────── */
 

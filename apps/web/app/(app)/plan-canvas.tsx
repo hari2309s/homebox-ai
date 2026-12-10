@@ -48,6 +48,8 @@ import {
   updatePlaceAction,
 } from "./plan-actions";
 import { PlanPanel } from "./plan-panel";
+import { DollhouseView } from "./dollhouse/dollhouse-view";
+import type { DollhouseControls } from "@homebox-ai/scene";
 
 export interface PlanThing {
   id: string;
@@ -118,6 +120,16 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
   const [things, setThings] = useState<PlanThing[]>(initialThings);
   const [tool, setTool] = useState<Tool>("select");
   const [selection, setSelection] = useState<PlanSelection>(null);
+  // "Plan" edits; "3D" looks around. The choice is remembered on this device.
+  const [planView, setPlanViewState] = useState<"plan" | "3d">("plan");
+  const dollControls = useRef<DollhouseControls>(null);
+  useEffect(() => {
+    if (localStorage.getItem("homebox:plan-view") === "3d") setPlanViewState("3d");
+  }, []);
+  const setPlanView = (next: "plan" | "3d") => {
+    setPlanViewState(next);
+    localStorage.setItem("homebox:plan-view", next);
+  };
   const [draft, setDraft] = useState<Draft | null>(null);
   const [draftName, setDraftName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -230,6 +242,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
     const el = containerRef.current;
     if (!el) return;
     function onWheel(event: WheelEvent) {
+      if ((event.target as HTMLElement).closest("[data-plan-ui]")) return;
       event.preventDefault();
       const box = el!.getBoundingClientRect();
       const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
@@ -672,6 +685,37 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
           : undefined
         : undefined;
 
+  const viewSwitch = (
+    <div
+      role="radiogroup"
+      aria-label="View"
+      className="flex rounded-[10px] border border-border bg-card p-[3px] shadow-[0_1px_3px_rgba(31,38,34,.12)]"
+    >
+      {(
+        [
+          ["plan", "map", "Plan"],
+          ["3d", "view_in_ar", "3D"],
+        ] as const
+      ).map(([value, icon, label]) => (
+        <button
+          key={value}
+          type="button"
+          role="radio"
+          aria-checked={planView === value}
+          onClick={() => setPlanView(value)}
+          className={`flex cursor-pointer items-center gap-1 rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+            planView === value ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
+          }`}
+        >
+          <span aria-hidden className="material-symbols-rounded text-[18px]">
+            {icon}
+          </span>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-[14px] lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-5">
       <div
@@ -855,6 +899,25 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
               />
             )}
           </>
+        )}
+
+        <div data-plan-ui className="absolute right-3 top-3 z-[80]">
+          {viewSwitch}
+        </div>
+
+        {/* 3D look-around view, over the plan (which stays mounted so its view is kept) */}
+        {planView === "3d" && (
+          <div data-plan-ui className="absolute inset-0 z-[95]" onKeyDown={(event) => event.stopPropagation()}>
+            <DollhouseView
+              places={places}
+              things={things}
+              selection={selection}
+              onSelect={setSelection}
+              onBack={() => setPlanView("plan")}
+              controls={dollControls}
+              viewSwitch={viewSwitch}
+            />
+          </div>
         )}
 
         {/* Toolbar */}
@@ -1129,14 +1192,18 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
             things={things}
             counts={counts}
             onClose={() => setSelection(null)}
-            onZoom={(rect) => zoomTo(rect)}
+            onZoom={(rect) =>
+              planView === "3d" && selectedPlace ? dollControls.current?.focusPlace(selectedPlace.id) : zoomTo(rect)
+            }
             onRename={renamePlace}
             onDelete={deletePlace}
             onAddThingHere={() => {
+              setPlanView("plan");
               setTool("thing");
               setSelection(null);
             }}
             onAddPlaceInside={() => {
+              setPlanView("plan");
               setTool("place");
               setSelection(null);
             }}

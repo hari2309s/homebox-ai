@@ -71,6 +71,9 @@ importers:
       '@homebox-ai/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@homebox-ai/scene':
+        specifier: workspace:*
+        version: link:../../packages/scene
       '@homebox-ai/supabase':
         specifier: workspace:*
         version: link:../../packages/supabase
@@ -259,6 +262,37 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/scene:
+    dependencies:
+      react:
+        specifier: ^19.0.0
+        version: 19.2.8
+    devDependencies:
+      '@homebox-ai/config':
+        specifier: workspace:*
+        version: link:../config
+      '@react-three/fiber':
+        specifier: ^9.8.2
+        version: 9.8.2(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.187.0)
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.2.4(@types/react@19.2.18)
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.8(react@19.2.8)
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
