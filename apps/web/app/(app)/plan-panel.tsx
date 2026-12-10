@@ -5,7 +5,16 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { locationPath } from "./items/item-summary";
-import { PLAN_KINDS, PLAN_SHAPES, type PlacedPlace, type PlanKind, type PlanShape, type Rect } from "../../lib/plan-layout";
+import {
+  floorLabel,
+  insideBuilding,
+  PLAN_KINDS,
+  PLAN_SHAPES,
+  type PlacedPlace,
+  type PlanKind,
+  type PlanShape,
+  type Rect,
+} from "../../lib/plan-layout";
 import { ShapeIcon } from "../../lib/plan-shape";
 import type { PlanThing } from "./plan-canvas";
 
@@ -17,7 +26,7 @@ interface PlanPanelProps {
   counts: Map<string, number>;
   onClose: () => void;
   onZoom: (rect: Rect) => void;
-  onRename: (id: string, name: string, kind: PlanKind, shape: PlanShape) => Promise<void>;
+  onRename: (id: string, name: string, kind: PlanKind, shape: PlanShape, floor?: number) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onAddThingHere: () => void;
   onAddPlaceInside: () => void;
@@ -84,6 +93,7 @@ function PlacePanel({
   const [name, setName] = useState(place.name);
   const [kind, setKind] = useState<PlanKind>(place.kind);
   const [shape, setShape] = useState<PlanShape>(place.shape);
+  const [floor, setFloor] = useState(place.floor);
   const [saving, setSaving] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -92,9 +102,11 @@ function PlacePanel({
     setName(place.name);
     setKind(place.kind);
     setShape(place.shape);
-  }, [place.id, place.name, place.kind, place.shape]);
+    setFloor(place.floor);
+  }, [place.id, place.name, place.kind, place.shape, place.floor]);
 
-  const dirty = name.trim() !== place.name || kind !== place.kind || shape !== place.shape;
+  const housed = insideBuilding(places, place);
+  const dirty = name.trim() !== place.name || kind !== place.kind || shape !== place.shape || floor !== place.floor;
   const subPlaces = places.filter((p) => p.parentId === place.id);
   const here = things.filter((t) => t.locationId === place.id);
   const total = counts.get(place.id) ?? 0;
@@ -103,7 +115,7 @@ function PlacePanel({
   async function save() {
     if (!name.trim()) return;
     setSaving(true);
-    await onRename(place.id, name.trim(), kind, shape);
+    await onRename(place.id, name.trim(), kind, shape, housed ? floor : undefined);
     setSaving(false);
   }
 
@@ -174,6 +186,22 @@ function PlacePanel({
               </button>
             ))}
           </div>
+          {housed && (
+            <label className="flex items-center justify-between gap-2 text-[12px] font-semibold text-muted">
+              Floor
+              <select
+                value={floor}
+                onChange={(event) => setFloor(Number(event.target.value))}
+                className="cursor-pointer rounded-[8px] border border-border bg-card px-2 py-[6px] text-[13px] text-ink"
+              >
+                {[-1, 0, 1, 2, 3, 4, 5].map((f) => (
+                  <option key={f} value={f}>
+                    {f === 0 ? "Ground floor" : f < 0 ? "Basement" : `${floorLabel(f)} floor`}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {dirty && (
             <button
               type="submit"

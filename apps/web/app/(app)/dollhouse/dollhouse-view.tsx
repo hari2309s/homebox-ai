@@ -6,7 +6,7 @@ import { useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
-import type { PlacedPlace } from "../../../lib/plan-layout";
+import { floorLabel, insideBuilding, type PlacedPlace } from "../../../lib/plan-layout";
 import type { PlanThing } from "../plan-canvas";
 
 // Three.js only loads once the 3D view is actually shown (and, on phones, once it's been asked for).
@@ -77,6 +77,10 @@ export function DollhouseView({
   const night = useNight();
   const reduced = useReducedMotion() ?? false;
   const [listOpen, setListOpen] = useState(false);
+  const [floor, setFloor] = useState<number | null>(null);
+  const floors = [...new Set(places.filter((p) => insideBuilding(places, p)).map((p) => p.floor).concat(0))].sort(
+    (a, b) => a - b,
+  );
   const [accent, setAccent] = useState("#3f6b45");
   const [phone, setPhone] = useState(false);
   const surface = useRef<HTMLDivElement>(null);
@@ -134,6 +138,7 @@ export function DollhouseView({
           night={night}
           reduced={reduced}
           quality={phone ? "light" : "full"}
+          floor={floor}
           controls={controls}
           accent={accent}
         />
@@ -203,6 +208,31 @@ export function DollhouseView({
       <div data-scene-ui className="absolute right-3 top-3 z-[80]">
         {viewSwitch}
       </div>
+
+      {/* Floors: lift off the storeys above the one you want to look into */}
+      {gate === "ready" && floors.length > 1 && (
+        <div
+          data-scene-ui
+          role="radiogroup"
+          aria-label="Floors shown"
+          className="absolute bottom-3 left-3 z-[80] flex rounded-[10px] border border-border bg-card p-[3px] shadow-[0_1px_3px_rgba(31,38,34,.12)]"
+        >
+          {[null, ...[...floors].reverse()].map((f) => (
+            <button
+              key={f ?? "all"}
+              type="button"
+              role="radio"
+              aria-checked={floor === f}
+              onClick={() => setFloor(f)}
+              className={`cursor-pointer rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+                floor === f ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
+              }`}
+            >
+              {f === null ? "All" : floorLabel(f)}
+            </button>
+          ))}
+        </div>
+      )}
 
       {gate === "ready" && places.length > 0 && (
         <div

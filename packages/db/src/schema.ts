@@ -79,6 +79,8 @@ export const locations = pgTable(
     planY: doublePrecision("plan_y"),
     planW: doublePrecision("plan_w"),
     planH: doublePrecision("plan_h"),
+    /** Storey inside its building: 0 ground, 1 first, −1 basement. Null follows the parent place (ground at the top level). */
+    planFloor: integer("plan_floor"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("locations_owner_id_idx").on(table.ownerId)],

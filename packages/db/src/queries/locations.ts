@@ -19,6 +19,7 @@ export interface LocationPlan {
   planY?: number | null;
   planW?: number | null;
   planH?: number | null;
+  planFloor?: number | null;
 }
 
 export function createLocation(userId: string, data: { name: string; parentId?: string | null } & LocationPlan) {
