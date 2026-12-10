@@ -21,6 +21,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "dot" : "list",
+  // Sign-in waits on the real Supabase project, and a local dev server compiles each route on its
+  // first visit, so a navigation can take well over the default 5 s.
+  expect: { timeout: 15_000 },
   use: {
     baseURL: BASE_URL,
     trace: "on-first-retry",
@@ -30,10 +33,13 @@ export default defineConfig({
     // suite can run its own server instance (against the same real Supabase
     // project) without colliding with a dev server you might already have
     // running locally.
-    command: `pnpm dev --port ${PORT}`,
+    //
+    // In CI it runs a production build instead: dev mode compiles each page on its first visit,
+    // which there takes longer than a test is willing to wait (sign-in → /items took 15 s+).
+    command: process.env.CI ? `pnpm build && pnpm start --port ${PORT}` : `pnpm dev --port ${PORT}`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    timeout: process.env.CI ? 300_000 : 120_000,
   },
   projects: [
     { name: "setup", testMatch: /auth\.setup\.ts/ },
