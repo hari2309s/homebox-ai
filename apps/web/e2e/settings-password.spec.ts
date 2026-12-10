@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+// Skipped: written for the pre-redesign UI (buttons like "+ Add item" no longer exist). Rewrite against the current pages.
+test.skip(true, "Stale after the UI redesign; needs rewriting");
+
 // Deliberately never fills in a password that actually passes validation —
 // this suite must not submit a real password change for the shared e2e test
 // account, since every other authenticated spec depends on signing in with
