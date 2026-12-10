@@ -196,7 +196,9 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [mode, setMode] = useState<"sign-in" | "sign-up">(() =>
+    searchParams.get("mode") === "sign-up" ? "sign-up" : "sign-in",
+  );
   const [error, setError] = useState<string | null>(() => AUTH_ERRORS[searchParams.get("error") ?? ""] ?? null);
   const [info, setInfo] = useState<string | null>(() => AUTH_NOTICES[searchParams.get("notice") ?? ""] ?? null);
   const [pending, setPending] = useState(false);
