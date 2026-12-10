@@ -5,7 +5,7 @@ export { useNight } from "./kit/use-night";
 export {
   buildDollhouse,
   SCALE,
-  type Dollhouse,
+  type Dollhouse as DollhouseDescription,
   type LampSpot,
   type Part,
   type Pin,
@@ -13,3 +13,4 @@ export {
   type SceneThing,
 } from "./dollhouse/build";
 export { insideOutline, shapeOutline, type Point, type Shape } from "./dollhouse/outline";
+export { Dollhouse, type DollhouseControls, type DollhouseProps, type DollhouseSelection } from "./dollhouse/dollhouse";
