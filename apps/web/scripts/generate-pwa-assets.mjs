@@ -1,4 +1,4 @@
-// Renders the Groundplan app mark into every PWA asset: app icons, the maskable icon, the Apple touch icon,
+// Renders the 3D house app mark into every PWA asset: app icons, the maskable icon, the Apple touch icon,
 // the favicon and iOS launch screens (light + dark). Run from apps/web: `node scripts/generate-pwa-assets.mjs`.
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -43,20 +43,20 @@ const PALETTE = {
   },
 };
 
-/** The J4/J7 plan mark: garden tile, tree, house with lit rooms, garage with its door, a raised bed. */
+// The 3D house mark: a little diorama (cut-away room with a lamp on, tree, path) rendered once with
+// Three.js and saved as scripts/assets/house-{day,night}.png, set on a sunset tile (day) or a night tile.
+const HOUSE = {
+  light: `data:image/png;base64,${(await readFile(path.join(root, "scripts/assets/house-day.png"))).toString("base64")}`,
+  dark: `data:image/png;base64,${(await readFile(path.join(root, "scripts/assets/house-night.png"))).toString("base64")}`,
+};
+const TILE = {
+  light: "linear-gradient(160deg,#f6c48f 0%,#d9826a 55%,#6b5a8c 100%)",
+  dark: "linear-gradient(165deg,#1d2a3f 0%,#33405e 100%)",
+};
+
 function mark(theme, { radius = "22%", shadow = true } = {}) {
-  const c = PALETTE[theme];
-  const a = (style) => `<div style="position:absolute;${style}"></div>`;
-  return `<div style="position:relative;width:100%;height:100%;border-radius:${radius};background:${c.tile};overflow:hidden;${shadow ? "box-shadow:0 6% 14% -6% rgba(31,38,34,.4);" : ""}">
-    ${a(`left:58%;top:8%;width:30%;height:30%;border-radius:50%;background:${c.tree}`)}
-    ${a(`left:12%;top:12%;width:16%;height:16%;border-radius:12%;background:${c.bed};border:1px solid ${c.bedLine};box-sizing:border-box`)}
-    ${a(`left:10%;top:40%;width:52%;height:48%;background:${c.house};border:max(1.5px,2.5cqw) solid ${c.line};border-radius:4%;box-sizing:border-box`)}
-    ${a(`left:14%;top:44%;width:20%;height:18%;background:${c.room}`)}
-    ${a(`left:37%;top:44%;width:21%;height:18%;background:${c.roomDim}`)}
-    ${a(`left:14%;top:65%;width:44%;height:19%;background:${c.room}`)}
-    ${a(`left:35.5%;top:42%;width:1.5%;height:44%;background:${c.line};opacity:.5`)}
-    ${a(`left:66%;top:48%;width:26%;height:40%;background:${c.garage};border:max(1.5px,2.5cqw) solid ${c.garageLine};border-radius:4%;box-sizing:border-box`)}
-    ${a(`left:70%;top:74%;width:18%;height:14%;background:${c.door}`)}
+  return `<div style="position:relative;width:100%;height:100%;border-radius:${radius};background:${TILE[theme]};overflow:hidden;${shadow ? "box-shadow:0 6% 14% -6% rgba(31,38,34,.4);" : ""}">
+    <img src="${HOUSE[theme]}" style="position:absolute;left:4%;top:2%;width:92%">
   </div>`;
 }
 
@@ -82,15 +82,14 @@ const icons = [
     "public/icons/maskable-512.png",
     512,
     page(
-      `<div class="box" style="inset:10%">${mark("light", { radius: "0", shadow: false })}</div>`,
-      PALETTE.light.tile,
+      `<div style="position:absolute;inset:0;background:${TILE.light}"></div><img src="${HOUSE.light}" style="position:absolute;left:12%;top:10%;width:76%">`,
     ),
   ],
   // iOS rounds the corners itself and needs an opaque square.
   [
     "app/apple-icon.png",
     180,
-    page(`<div class="box" style="inset:0">${mark("light", { radius: "0", shadow: false })}</div>`, PALETTE.light.tile),
+    page(`<div class="box" style="inset:0">${mark("light", { radius: "0", shadow: false })}</div>`, "#d9826a"),
   ],
   [
     "app/icon.png",
