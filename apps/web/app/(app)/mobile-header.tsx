@@ -52,7 +52,7 @@ export function MobileHeader({ userName }: MobileHeaderProps) {
   const isHome = pathname === "/";
 
   return (
-    <header className="flex shrink-0 items-center gap-3 px-4 pb-1 pt-3 lg:hidden">
+    <header className="relative z-20 flex shrink-0 items-center gap-3 px-4 pb-1 pt-3 lg:hidden">
       <AnimatedHomeboxIcon size={36} />
       <div className="min-w-0 flex-1">
         {isHome ? (
@@ -71,7 +71,7 @@ export function MobileHeader({ userName }: MobileHeaderProps) {
         type="button"
         aria-label={`Notifications${unread ? ` (${unread} unread)` : ""}`}
         onClick={() => setOpen(true)}
-        className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-border bg-card shadow-card"
+        className="glass relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full"
       >
         <motion.span
           key={unread}

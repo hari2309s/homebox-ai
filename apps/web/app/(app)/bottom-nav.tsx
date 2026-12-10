@@ -60,13 +60,14 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
       <Link
         key={href}
         href={href}
-        className="relative flex min-w-16 flex-1 flex-col items-center gap-[3px] pt-[10px] pb-[10px]"
+        aria-current={active ? "page" : undefined}
+        className="relative flex min-w-16 flex-1 flex-col items-center gap-[3px] pt-[9px] pb-[9px]"
       >
         {active && (
           <motion.span
-            layoutId="bottom-nav-bar"
-            className="absolute top-0 h-[3px] w-[22px] rounded-b-[3px] bg-accent"
-            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            layoutId="bottom-nav-pill"
+            className="absolute inset-x-1 inset-y-1.5 rounded-[18px] bg-card shadow-[0_1px_3px_rgba(31,38,34,.12)]"
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
           />
         )}
         <motion.span
@@ -74,13 +75,13 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
           whileTap={{ scale: 0.94 }}
           transition={{ type: "spring", stiffness: 400, damping: 17 }}
         >
-          <NavIcon name={icon} filled={active} className={active ? "text-accent" : "text-muted"} />
+          <NavIcon name={icon} filled={active} className={active ? "text-ink" : "text-muted"} />
           {href === "/chat" && unreadChatCount > 0 && (
             <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-accent" />
           )}
         </motion.span>
         <span
-          className={`relative text-[11px] font-semibold transition-colors duration-150 ${active ? "text-accent" : "text-muted"}`}
+          className={`relative text-[11.5px] font-semibold transition-colors duration-150 ${active ? "text-ink" : "text-muted"}`}
         >
           {label}
         </span>
@@ -89,7 +90,11 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
   }
 
   return (
-    <nav id="app-bottom-nav" className="relative shrink-0 border-t border-border bg-card lg:hidden">
+    <nav
+      id="app-bottom-nav"
+      aria-label="Main"
+      className="glass relative z-30 mx-3 mt-1 mb-[max(12px,env(safe-area-inset-bottom))] shrink-0 rounded-[26px] lg:hidden"
+    >
       <AnimatePresence>
         {expanded && (
           <>
@@ -107,7 +112,7 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
-              className="absolute inset-x-0 bottom-full z-50 flex flex-col gap-[14px] rounded-t-3xl bg-surface p-4 pb-[18px]"
+              className="absolute inset-x-0 bottom-full z-50 mb-2 flex flex-col gap-[14px] rounded-[26px] bg-surface p-4 pb-[18px] shadow-[0_18px_40px_-22px_rgba(31,38,34,.45)]"
             >
               {/* Household card */}
               {userName && (
@@ -168,16 +173,16 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
           onClick={() => setExpanded((current) => !current)}
           aria-label={expanded ? "Close menu" : "Show more tabs"}
           aria-expanded={expanded}
-          className="relative flex min-w-16 flex-1 cursor-pointer flex-col items-center gap-[3px] border-none bg-transparent pt-[10px] pb-[10px]"
+          className="relative flex min-w-16 flex-1 cursor-pointer flex-col items-center gap-[3px] border-none bg-transparent pt-[9px] pb-[9px]"
         >
           <motion.span
             whileTap={{ scale: 0.94 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            <NavIcon name={expanded ? "close" : "more_horiz"} className={expanded ? "text-accent" : "text-muted"} />
+            <NavIcon name={expanded ? "close" : "more_horiz"} className={expanded ? "text-ink" : "text-muted"} />
           </motion.span>
           <span
-            className={`text-[11px] font-semibold transition-colors duration-150 ${expanded ? "text-accent" : "text-muted"}`}
+            className={`text-[11.5px] font-semibold transition-colors duration-150 ${expanded ? "text-ink" : "text-muted"}`}
           >
             {expanded ? "Close" : "More"}
           </span>

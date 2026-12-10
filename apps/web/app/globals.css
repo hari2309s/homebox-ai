@@ -297,6 +297,7 @@ body {
     height: auto;
   }
   #app-sidebar,
+  #app-topbar,
   #app-bottom-nav {
     display: none;
   }

@@ -69,7 +69,8 @@ function NotificationRow({ n, onClose }: { n: AppNotification; onClose: () => vo
 }
 
 /** Desktop sidebar bell button — opens a dropdown. */
-export function NotificationBell() {
+/** `up` opens the panel above the bell (sidebar foot); `down` below and right-aligned (top bar). */
+export function NotificationBell({ placement = "up" }: { placement?: "up" | "down" } = {}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -132,7 +133,7 @@ export function NotificationBell() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 28 }}
-            className="absolute bottom-full left-0 z-[95] mb-2 w-[340px] overflow-hidden rounded-[14px] border border-border bg-card shadow-[8px_12px_24px_-10px_rgba(31,38,34,.35)]"
+            className={`absolute z-[95] w-[340px] ${placement === "down" ? "top-full right-0 mt-2" : "bottom-full left-0 mb-2"} overflow-hidden rounded-[14px] border border-border bg-card shadow-[8px_12px_24px_-10px_rgba(31,38,34,.35)]`}
           >
             <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
               <span className="text-[14px] font-semibold text-ink">Notifications</span>
