@@ -119,7 +119,7 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
                 <Link
                   href="/settings/household"
                   onClick={() => setExpanded(false)}
-                  className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-[10px_12px] no-underline"
+                  className="panel rounded-[22px] flex items-center gap-3 p-[10px_12px] no-underline"
                 >
                   <span
                     className="flex h-9 w-9 flex-none items-center justify-center rounded-full font-serif text-[16px] font-normal text-[#2c4d31]"
@@ -128,8 +128,8 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
                     {members[0]?.initial ?? userName.charAt(0).toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[14px] font-semibold text-ink">{householdLabel}</span>
-                    <span className="block truncate text-[12px] text-muted">
+                    <span className="block text-[15px] font-semibold text-ink">{householdLabel}</span>
+                    <span className="block truncate text-[13.5px] text-muted">
                       {members.length > 1
                         ? members.map((m) => m.name.split(" ")[0]).join(", ")
                         : "Invite someone"}
@@ -148,7 +148,7 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
                       key={link.href}
                       href={link.href}
                       onClick={() => setExpanded(false)}
-                      className="flex min-h-[72px] flex-col items-center gap-[6px] rounded-[14px] border border-border bg-card px-2 py-3 no-underline"
+                      className="panel rounded-[22px] flex min-h-[72px] flex-col items-center gap-[6px] px-2 py-3 no-underline"
                     >
                       <span
                         className="material-symbols-rounded flex h-[38px] w-[38px] items-center justify-center rounded-[10px]"
@@ -156,7 +156,7 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
                       >
                         {link.icon}
                       </span>
-                      <span className="text-[13px] font-semibold text-ink">{link.label}</span>
+                      <span className="text-[14.5px] font-semibold text-ink">{link.label}</span>
                     </Link>
                   );
                 })}

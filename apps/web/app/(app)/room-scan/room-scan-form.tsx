@@ -57,7 +57,7 @@ function StepBar({ step }: { step: Step }) {
         </span>
         <span className="flex-1 font-serif text-[22px] text-ink">Scan a room</span>
       </div>
-      <span className="font-mono text-[11px] font-semibold text-muted">
+      <span className="font-mono text-[12.5px] font-semibold text-muted">
         STEP {idx + 1} OF 4 · {STEP_LABELS[step]}
       </span>
       <div className="grid grid-cols-4 gap-1">
@@ -76,7 +76,7 @@ function StepBar({ step }: { step: Step }) {
 function Pin({ num, unsure, className }: { num: number; unsure?: boolean; className?: string }) {
   return (
     <span
-      className={`flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full font-mono text-[10px] text-on-accent ${className ?? ""}`}
+      className={`flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full font-mono text-[11.5px] text-on-accent ${className ?? ""}`}
       style={{ background: unsure ? "var(--color-warn)" : "var(--color-accent)" }}
     >
       {num}
@@ -92,10 +92,10 @@ function ConfidenceBadge({ confidence }: { confidence: "high" | "medium" | "unsu
   }[confidence];
   return (
     <span
-      className="mt-[2px] inline-flex items-center gap-1 self-start rounded-full px-2 py-[2px] font-mono text-[10px] font-semibold"
+      className="mt-[2px] inline-flex items-center gap-1 self-start rounded-full px-2 py-[2px] font-mono text-[11.5px] font-semibold"
       style={{ background: config.bg, color: config.ink }}
     >
-      <span aria-hidden className="material-symbols-rounded text-[12px]">{config.icon}</span>
+      <span aria-hidden className="material-symbols-rounded text-[13.5px]">{config.icon}</span>
       {config.label}
     </span>
   );
@@ -150,7 +150,7 @@ function PhotoOverlay({
             onMouseLeave={() => onHover(null)}
           >
             <span
-              className="absolute -left-[7px] -top-[7px] flex h-4 w-4 items-center justify-center rounded-full font-mono text-[8px] text-on-accent shadow-[0_0_0_2px_var(--color-card)]"
+              className="absolute -left-[7px] -top-[7px] flex h-4 w-4 items-center justify-center rounded-full font-mono text-[11px] text-on-accent shadow-[0_0_0_2px_var(--color-card)]"
               style={{ background: row.confidence === "unsure" ? "var(--color-warn)" : row.included ? "var(--color-accent)" : "var(--color-muted)" }}
             >
               {row.index + 1}
@@ -237,7 +237,7 @@ function ItemCard({
           >
             {row.name}
           </span>
-          <span className="text-[13px] text-muted">{row.description} · ×{row.quantity}</span>
+          <span className="text-[14.5px] text-muted">{row.description} · ×{row.quantity}</span>
           <ConfidenceBadge confidence={row.confidence} />
         </div>
 
@@ -265,9 +265,9 @@ function ItemCard({
           >
             <div className="mt-[10px] flex flex-col gap-[10px] border-t border-border/40 pt-3">
               <label className="flex flex-col gap-[6px]">
-                <span className="flex items-center gap-1 text-[12px] font-semibold text-body">
+                <span className="flex items-center gap-1 text-[13.5px] font-semibold text-body">
                   Name
-                  <span className="material-symbols-rounded text-[13px] text-accent">auto_awesome</span>
+                  <span className="material-symbols-rounded text-[14.5px] text-accent">auto_awesome</span>
                 </span>
                 <input
                   value={row.name}
@@ -276,20 +276,20 @@ function ItemCard({
                 />
               </label>
               <label className="flex flex-col gap-[6px]">
-                <span className="flex items-center gap-1 text-[12px] font-semibold text-body">
+                <span className="flex items-center gap-1 text-[13.5px] font-semibold text-body">
                   Description
-                  <span className="material-symbols-rounded text-[13px] text-accent">auto_awesome</span>
+                  <span className="material-symbols-rounded text-[14.5px] text-accent">auto_awesome</span>
                 </span>
                 <input
                   value={row.description}
                   onChange={(e) => onUpdate({ description: e.target.value })}
-                  className="rounded-[14px] border border-border bg-card px-3 py-[11px] text-[14px] leading-[1.4] text-ink outline-none focus:border-accent"
+                  className="panel rounded-[22px] px-3 py-[11px] text-[15px] leading-[1.4] text-ink outline-none focus:border-accent"
                 />
               </label>
               <div className="grid grid-cols-[132px_minmax(0,1fr)] gap-[10px]">
                 <label className="flex flex-col gap-[6px]">
-                  <span className="text-[12px] font-semibold text-body">Quantity</span>
-                  <div className="flex items-center rounded-[14px] border border-border bg-card">
+                  <span className="text-[13.5px] font-semibold text-body">Quantity</span>
+                  <div className="panel rounded-[22px] flex items-center">
                     <button
                       type="button"
                       onClick={() => onUpdate({ quantity: Math.max(1, row.quantity - 1) })}
@@ -308,22 +308,22 @@ function ItemCard({
                   </div>
                 </label>
                 <label className="flex flex-col gap-[6px]">
-                  <span className="text-[12px] font-semibold text-body">Category</span>
+                  <span className="text-[13.5px] font-semibold text-body">Category</span>
                   <input
                     value={row.suggestedLabel}
                     onChange={(e) => onUpdate({ suggestedLabel: e.target.value })}
-                    className="h-11 box-border rounded-[14px] border border-border bg-card px-3 text-[14px] text-ink outline-none focus:border-accent"
+                    className="panel rounded-[22px] h-11 box-border px-3 text-[15px] text-ink outline-none focus:border-accent"
                   />
                 </label>
               </div>
               <label className="flex flex-col gap-[6px]">
-                <span className="text-[12px] font-semibold text-body">
+                <span className="text-[13.5px] font-semibold text-body">
                   Location <span className="font-normal text-muted">· overrides &quot;Put everything in&quot;</span>
                 </span>
                 <select
                   value={row.locationId}
                   onChange={(e) => onUpdate({ locationId: e.target.value })}
-                  className="h-11 rounded-[14px] border border-border bg-card px-3 text-[14px] text-ink outline-none focus:border-accent"
+                  className="panel rounded-[22px] h-11 px-3 text-[15px] text-ink outline-none focus:border-accent"
                 >
                   <option value="">Use default</option>
                   {locations.map((l) => (
@@ -335,7 +335,7 @@ function ItemCard({
                 <button
                   type="button"
                   onClick={onExpand}
-                  className="h-10 cursor-pointer rounded-[10px] border border-border bg-card px-4 text-[14px] font-semibold text-ink"
+                  className="h-10 cursor-pointer rounded-[10px] border border-border bg-card px-4 text-[15px] font-semibold text-ink"
                 >
                   Done
                 </button>
@@ -393,7 +393,7 @@ function DoneScreen({
         <br />
         to your things
       </div>
-      <div className="text-[14px] leading-[1.5] text-body">
+      <div className="text-[15px] leading-[1.5] text-body">
         {locationName ? `All in ${locationName}.` : `Found in ${spaceName || "your space"}.`}
       </div>
       <div className="mt-4 flex w-full flex-col gap-[10px]">
@@ -408,7 +408,7 @@ function DoneScreen({
         <button
           type="button"
           onClick={onViewItems}
-          className="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-border bg-card text-[15px] font-semibold text-ink"
+          className="panel rounded-[22px] flex h-12 w-full cursor-pointer items-center justify-center text-[15px] font-semibold text-ink"
         >
           View items
         </button>
@@ -591,7 +591,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
           <div className="flex flex-col items-center gap-[14px] mt-5">
             <HoppingSquares />
             <div className="font-serif text-[22px] text-ink">Scanning your space…</div>
-            <div className="text-[14px] text-muted">
+            <div className="text-[15px] text-muted">
               {slowScan ? "Still looking. Big rooms take a moment." : "Finding things in the photo"}
             </div>
           </div>
@@ -622,13 +622,13 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
             onHover={setHoveredIndex}
           />
           <div className="flex items-center gap-2">
-            <span className="flex-1 font-mono text-[11px] font-semibold text-muted">
+            <span className="flex-1 font-mono text-[12.5px] font-semibold text-muted">
               FOUND {rows.length} ITEMS · {selectedCount} SELECTED
             </span>
             <button
               type="button"
               onClick={toggleAll}
-              className="cursor-pointer border-none bg-transparent px-1 py-2 text-[13px] font-semibold text-accent"
+              className="cursor-pointer border-none bg-transparent px-1 py-2 text-[14.5px] font-semibold text-accent"
             >
               {selectedCount === rows.length ? "Deselect all" : "Select all"}
             </button>
@@ -650,7 +650,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
           {rows.length >= 20 && (
             <div className="flex items-start gap-[10px] rounded-[14px] bg-surface-soft p-3">
               <span aria-hidden className="material-symbols-rounded text-body">filter_list</span>
-              <span className="flex-1 text-[13px] leading-[1.45] text-body">
+              <span className="flex-1 text-[14.5px] leading-[1.45] text-body">
                 Showing the 20 most prominent items. Scan again to catch anything we missed.
               </span>
             </div>
@@ -660,7 +660,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
         {/* Footer bar */}
         <div className="flex flex-col gap-[10px] border-t border-border bg-surface px-5 pb-[34px] pt-[10px]">
           {selectedCount === 0 && (
-            <div className="flex items-center gap-[6px] text-[13px]" style={{ color: "var(--color-warn)" }}>
+            <div className="flex items-center gap-[6px] text-[14.5px]" style={{ color: "var(--color-warn)" }}>
               <span aria-hidden className="material-symbols-rounded text-[18px]">info</span>
               Select at least one item to continue.
             </div>
@@ -669,7 +669,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
             <select
               value={locationId}
               onChange={(e) => setLocationId(e.target.value)}
-              className="h-11 min-w-0 flex-[1.4] rounded-xl border border-border bg-card px-[10px] text-[13px] text-ink outline-none"
+              className="panel rounded-[22px] h-11 min-w-0 flex-[1.4] px-[10px] text-[14.5px] text-ink outline-none"
             >
               <option value="">Put all in…</option>
               {locations.map((l) => (
@@ -679,7 +679,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
             <select
               value={currency}
               onChange={(e) => setCurrency(normalizeCurrency(e.target.value))}
-              className="h-11 w-[60px] rounded-xl border border-border bg-card px-2 text-center font-mono text-[13px] text-ink outline-none"
+              className="panel rounded-[22px] h-11 w-[60px] px-2 text-center font-mono text-[14.5px] text-ink outline-none"
             >
               {SUPPORTED_CURRENCIES.map((code) => (
                 <option key={code} value={code}>{code}</option>
@@ -690,7 +690,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
             <button
               type="button"
               onClick={reset}
-              className="h-12 flex-1 cursor-pointer rounded-xl border border-border bg-card text-[15px] font-semibold text-ink"
+              className="panel rounded-[22px] h-12 flex-1 cursor-pointer text-[15px] font-semibold text-ink"
             >
               Start over
             </button>
@@ -722,20 +722,20 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
             <span className="material-symbols-rounded text-[34px] text-accent">view_in_ar</span>
           </span>
           <div className="font-serif text-[22px] leading-[1.2] text-ink">Snap the whole space</div>
-          <div className="max-w-[260px] text-[14px] leading-[1.5] text-body">
+          <div className="max-w-[260px] text-[15px] leading-[1.5] text-body">
             Take a photo of a room, shelf, drawer or any space and we&apos;ll find the things in it.
           </div>
           <div className="flex flex-wrap justify-center gap-[6px]">
             {["Garage wall", "Shed", "Pantry", "Drawer"].map((t) => (
-              <span key={t} className="rounded-full bg-surface-soft px-[11px] py-[5px] text-[12px] font-semibold text-body">
+              <span key={t} className="rounded-full bg-surface-soft px-[11px] py-[5px] text-[13.5px] font-semibold text-body">
                 {t}
               </span>
             ))}
           </div>
         </div>
-        <div className="flex items-start gap-[10px] rounded-[14px] border border-border bg-card p-3">
+        <div className="panel rounded-[22px] flex items-start gap-[10px] p-3">
           <span aria-hidden className="material-symbols-rounded text-accent">wb_sunny</span>
-          <span className="flex-1 text-[13px] leading-[1.45] text-body">
+          <span className="flex-1 text-[14.5px] leading-[1.45] text-body">
             Wide shots work best. Stand in a doorway and switch the light on.
           </span>
         </div>
@@ -760,7 +760,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
             onChange={handleFileChange}
           />
         </label>
-        <label className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-card text-[15px] font-semibold text-ink">
+        <label className="panel rounded-[22px] flex h-12 cursor-pointer items-center justify-center gap-2 text-[15px] font-semibold text-ink">
           <span className="material-symbols-rounded text-[20px]">photo_library</span>
           Choose from library
           <input

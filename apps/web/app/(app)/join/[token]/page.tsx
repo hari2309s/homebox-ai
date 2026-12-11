@@ -43,11 +43,11 @@ function ErrorCard({
           {icon}
         </span>
       </div>
-      <div className="font-mono text-[10px]" style={{ color: tagColor }}>
+      <div className="font-mono text-[11.5px]" style={{ color: tagColor }}>
         {tag}
       </div>
       <div className="font-serif text-[24px] leading-tight text-ink">{title}</div>
-      <div className="text-[14px] leading-relaxed text-muted">{description}</div>
+      <div className="text-[15px] leading-relaxed text-muted">{description}</div>
       <Link
         href={href}
         className={`w-full rounded-xl py-[13px] text-center text-[15px] font-semibold no-underline ${
@@ -150,10 +150,10 @@ export default async function JoinPage({
     <div className="flex h-full flex-col items-center justify-center gap-5 p-6 text-center">
       <AnimatedHomeboxIcon size={96} />
       <div className="flex flex-col gap-[10px]">
-        <div className="font-mono text-[11px] text-accent">
+        <div className="font-mono text-[12.5px] text-accent">
           YOU&apos;RE INVITED{invite.relationship ? ` AS ${invite.relationship.toUpperCase()}` : ""}
         </div>
-        <h1 className="m-0 font-serif text-[32px] font-normal leading-tight text-ink">
+        <h1 className="m-0 text-[32px] font-semibold tracking-[-0.025em] leading-tight text-ink">
           Join {invite.ownerName?.split(" ")[0] ?? invite.ownerEmail ?? "this"}&apos;s household
         </h1>
         <p className="mx-auto max-w-sm text-[15px] leading-relaxed text-muted">
@@ -163,7 +163,7 @@ export default async function JoinPage({
           invited you{invite.relationship ? ` as their ${invite.relationship.toLowerCase()}` : ""}. You&apos;ll see
           everything in the house, garden, garage and shed, and can add your own things.
         </p>
-        <p className="mx-auto max-w-sm text-[12px] leading-relaxed text-muted">
+        <p className="mx-auto max-w-sm text-[13.5px] leading-relaxed text-muted">
           While you&apos;re in their household you see their things instead of your own. You can leave any time from
           Settings.
         </p>
@@ -179,7 +179,7 @@ export default async function JoinPage({
           <input type="hidden" name="token" value={token} />
           <SubmitButton className="w-full">Accept and join</SubmitButton>
         </form>
-        <Link href="/items" className="mt-3 block text-[14px] font-semibold text-muted no-underline">
+        <Link href="/items" className="mt-3 block text-[15px] font-semibold text-muted no-underline">
           Not now
         </Link>
       </div>

@@ -94,7 +94,7 @@ export function Sidebar({ dueCount, unreadChatCount }: SidebarProps) {
           </span>
           <span
             aria-hidden
-            className="pointer-events-none absolute left-full z-50 ml-3 rounded-full bg-inverse px-2.5 py-1 text-[13px] whitespace-nowrap text-inverse-ink opacity-0 shadow-card transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="pointer-events-none absolute left-full z-50 ml-3 rounded-full bg-inverse px-2.5 py-1 text-[14.5px] whitespace-nowrap text-inverse-ink opacity-0 shadow-card transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
             {link.label}
           </span>

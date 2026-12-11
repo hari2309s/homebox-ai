@@ -39,8 +39,8 @@ const ItemCard = memo(function ItemCard({
       onClick={(event) => onSelect(item.id, event)}
       aria-current={selected ? "true" : undefined}
       data-item-id={item.id}
-      className={`flex flex-col gap-2 rounded-[14px] border border-border bg-card p-[6px] no-underline shadow-card transition-transform hover:-translate-y-0.5 ${
-        selected ? "lg:shadow-[0_0_0_2px_var(--color-accent)]" : ""
+      className={`panel rounded-[22px] flex flex-col gap-2 p-[6px] no-underline transition-transform hover:-translate-y-0.5 ${
+ selected ?"lg:shadow-[0_0_0_2px_var(--color-accent)]" : ""
       }`}
     >
       <div className="relative overflow-hidden rounded-[10px] bg-surface-soft">
@@ -57,7 +57,7 @@ const ItemCard = memo(function ItemCard({
           </div>
         )}
         {item.archived && (
-          <span className="absolute left-1.5 top-1.5 rounded-full bg-muted/70 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+          <span className="absolute left-1.5 top-1.5 rounded-full bg-muted/70 px-2 py-0.5 text-[11.5px] font-semibold text-white backdrop-blur-sm">
             Archived
           </span>
         )}
@@ -65,7 +65,7 @@ const ItemCard = memo(function ItemCard({
       <div className="flex flex-col gap-0.5 px-[6px] pb-[6px]">
         <span className="truncate text-sm font-semibold text-ink">{item.name}</span>
         {locationName && (
-          <span className="truncate font-mono text-[10px] text-muted">{locationName.toUpperCase()}</span>
+          <span className="truncate font-mono text-[11.5px] text-muted">{locationName.toUpperCase()}</span>
         )}
       </div>
     </Link>

@@ -27,7 +27,7 @@ export function MaintenanceSection({
   return (
     <div className="flex flex-col gap-3 pb-3">
       {entries.length === 0 ? (
-        <p className="m-0 text-[13px] text-muted">No care logged yet.</p>
+        <p className="m-0 text-[14.5px] text-muted">No care logged yet.</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {entries.map((entry) => (
@@ -134,12 +134,12 @@ function MaintenanceRow({
 
   return (
     <li className="flex flex-col border-b border-border/40 py-2 last:border-b-0">
-      <div className="grid grid-cols-[64px_minmax(0,1fr)_auto_auto] items-center gap-2 text-[13px]">
-        <span className="font-mono text-[10px] text-muted">{shortDate(entry.date)}</span>
+      <div className="grid grid-cols-[64px_minmax(0,1fr)_auto_auto] items-center gap-2 text-[14.5px]">
+        <span className="font-mono text-[11.5px] text-muted">{shortDate(entry.date)}</span>
         <span className="min-w-0 truncate text-ink" title={entry.description ?? entry.name}>
           {entry.name}
         </span>
-        <span className="font-mono text-[12px] text-body">{cost ?? ""}</span>
+        <span className="font-mono text-[13.5px] text-body">{cost ?? ""}</span>
         <span className="flex gap-1">
           <TapButton
             type="button"

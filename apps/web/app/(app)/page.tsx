@@ -132,7 +132,7 @@ export default async function DashboardPage() {
       {/* Desktop header */}
       <div className="hidden items-end gap-4 lg:flex">
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[11px] text-muted">
+          <div className="font-mono text-[12.5px] text-muted">
             {dateLine} · {totalItems} {totalItems === 1 ? "THING" : "THINGS"} · {zones.length}{" "}
             {zones.length === 1 ? "ZONE" : "ZONES"}
           </div>
@@ -143,7 +143,7 @@ export default async function DashboardPage() {
         </div>
         <Link
           href="/capture"
-          className="flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent no-underline transition-colors hover:bg-accent-hover"
+          className="flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-on-accent no-underline transition-colors hover:bg-accent-hover"
         >
           <span className="material-symbols-rounded text-[19px]">photo_camera</span>
           Snap a thing
@@ -152,7 +152,7 @@ export default async function DashboardPage() {
 
       {/* Mobile stats (title/greeting handled by the persistent MobileHeader) */}
       <div className="px-1 lg:hidden">
-        <div className="font-mono text-[10px] tracking-[0.06em] text-muted">
+        <div className="font-mono text-[11.5px] tracking-[0.06em] text-muted">
           {totalItems} ITEMS · {locations.length} LOCATIONS
         </div>
       </div>
@@ -163,12 +163,12 @@ export default async function DashboardPage() {
         alertPlaceIds={alertPlaceIds}
         defaultAside={
           <>
-            <div className="flex flex-col gap-[10px] rounded-[14px] border border-border bg-card p-4 shadow-[8px_12px_24px_-14px_rgba(31,38,34,.25)]">
+            <div className="panel rounded-[22px] flex flex-col gap-[10px] p-4 shadow-[8px_12px_24px_-14px_rgba(31,38,34,.25)]">
               <div className="flex items-center gap-[10px]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-selected">
                   <span className="material-symbols-rounded text-[18px] text-accent">psychiatry</span>
                 </span>
-                <span className="font-mono text-[10px] text-accent">FROM THE HOUSE</span>
+                <span className="font-mono text-[11.5px] text-accent">FROM THE HOUSE</span>
               </div>
               <p className="m-0 text-[15px] leading-normal text-body">
                 {firstWarranty || firstDue ? (
@@ -195,26 +195,26 @@ export default async function DashboardPage() {
               <div className="flex gap-[6px]">
                 <Link
                   href="/calendar"
-                  className="rounded-full bg-selected px-3 py-[6px] text-[13px] font-semibold text-(--plan-ink) no-underline"
+                  className="rounded-full bg-selected px-3 py-[6px] text-[14.5px] font-semibold text-(--plan-ink) no-underline"
                 >
                   Open seasons
                 </Link>
                 <Link
                   href="/chat"
-                  className="rounded-full border border-border bg-card px-3 py-[5px] text-[13px] font-semibold text-ink no-underline"
+                  className="rounded-full border border-border bg-card px-3 py-[5px] text-[14.5px] font-semibold text-ink no-underline"
                 >
                   Ask the house
                 </Link>
               </div>
             </div>
 
-            <div className="rounded-[14px] border border-border bg-card">
-              <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[10px] text-muted">
+            <div className="panel rounded-[22px] ">
+              <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[11.5px] text-muted">
                 <span>DUE SOON</span>
                 <span>{dueSoon.length}</span>
               </div>
               {dueSoon.length === 0 ? (
-                <p className="m-0 px-[14px] py-3 text-[13px] text-muted">Nothing due. Enjoy the garden.</p>
+                <p className="m-0 px-[14px] py-3 text-[14.5px] text-muted">Nothing due. Enjoy the garden.</p>
               ) : (
                 dueSoon.map((reminder, i) => (
                   <Link
@@ -226,9 +226,9 @@ export default async function DashboardPage() {
                       className="h-2 w-2 shrink-0 rounded-[2px]"
                       style={{ background: DUE_DOT_COLORS[i % DUE_DOT_COLORS.length] }}
                     />
-                    <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{reminder.title}</span>
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{reminder.title}</span>
                     <span
-                      className={`font-mono text-[10px] ${reminder.dueDate < todayKey ? "text-clay" : "text-muted"}`}
+                      className={`font-mono text-[11.5px] ${reminder.dueDate < todayKey ? "text-clay" : "text-muted"}`}
                     >
                       {dueLabel(reminder.dueDate, todayKey)}
                     </span>
@@ -246,32 +246,32 @@ export default async function DashboardPage() {
                 <Link
                   key={action.href}
                   href={action.href}
-                  className="flex flex-col items-center gap-[6px] rounded-xl border border-border bg-card px-[6px] py-3 no-underline transition-shadow hover:shadow-card"
+                  className="panel rounded-[22px] flex flex-col items-center gap-[6px] px-[6px] py-3 no-underline transition-shadow hover:shadow-card"
                 >
                   <span className="material-symbols-rounded" style={{ color: action.color }}>
                     {action.icon}
                   </span>
-                  <span className="text-[12px] font-semibold text-ink">{action.label}</span>
+                  <span className="text-[13.5px] font-semibold text-ink">{action.label}</span>
                 </Link>
               ))}
             </div>
 
-            <div className="grid grid-cols-3 rounded-[14px] border border-border bg-card px-1 py-3 text-center">
+            <div className="panel rounded-[22px] grid grid-cols-3 px-1 py-3 text-center">
               <div>
                 <div className="font-mono text-[18px] text-ink">{totalItems}</div>
-                <div className="text-[11px] text-muted">things</div>
+                <div className="text-[12.5px] text-muted">things</div>
               </div>
               <div className="border-l border-border/60">
                 <div className="font-mono text-[18px] text-ink">
                   {topValue ? formatCompactMoney(topValue.total, topValue.currency) : "—"}
                 </div>
-                <div className="text-[11px] text-muted">worth</div>
+                <div className="text-[12.5px] text-muted">worth</div>
               </div>
               <div className="border-l border-border/60">
                 <div className="font-mono text-[18px] text-warn">
                   {expiringWarranties.length}
                 </div>
-                <div className="text-[11px] text-muted">warranties</div>
+                <div className="text-[12.5px] text-muted">warranties</div>
               </div>
             </div>
           </>
@@ -285,7 +285,7 @@ export default async function DashboardPage() {
             <Link
               key={item.id}
               href={`/items/${item.id}`}
-              className="flex items-start gap-3 rounded-[14px] border border-border bg-card p-[14px] no-underline shadow-card"
+              className="panel rounded-[22px] flex items-start gap-3 p-[14px] no-underline"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-danger-soft">
                 <span className="material-symbols-rounded text-[18px] text-clay">shield</span>
@@ -300,7 +300,7 @@ export default async function DashboardPage() {
             <Link
               key={entry.id}
               href={`/items/${entry.itemId}`}
-              className="flex items-start gap-3 rounded-[14px] border border-border bg-card p-[14px] no-underline shadow-card"
+              className="panel rounded-[22px] flex items-start gap-3 p-[14px] no-underline"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-selected">
                 <span className="material-symbols-rounded text-[18px] text-accent">build</span>
@@ -321,7 +321,7 @@ export default async function DashboardPage() {
       )}
 
       {/* Search + capture bar */}
-      <div className="relative flex items-center gap-[10px] rounded-[14px] border border-border bg-card py-[6px] pl-4 pr-[6px] shadow-card lg:hidden">
+      <div className="panel rounded-[22px] relative flex items-center gap-[10px] py-[6px] pl-4 pr-[6px] lg:hidden">
         <Link
           href="/chat"
           className="flex-1 text-[15px] text-muted no-underline after:absolute after:inset-0 after:content-['']"
@@ -341,21 +341,21 @@ export default async function DashboardPage() {
       <div className="flex flex-wrap gap-2 lg:hidden">
         <Link
           href="/capture"
-          className="flex items-center gap-1.5 rounded-full bg-selected px-3 py-[7px] text-[13px] font-semibold text-moss-ink no-underline"
+          className="flex items-center gap-1.5 rounded-full bg-selected px-3 py-[7px] text-[14.5px] font-semibold text-moss-ink no-underline"
         >
           <span className="material-symbols-rounded text-[16px]">photo_camera</span>
           Capture
         </Link>
         <Link
           href="/receipts"
-          className="flex items-center gap-1.5 rounded-full bg-danger-soft px-3 py-[7px] text-[13px] font-semibold text-danger no-underline"
+          className="flex items-center gap-1.5 rounded-full bg-danger-soft px-3 py-[7px] text-[14.5px] font-semibold text-danger no-underline"
         >
           <span className="material-symbols-rounded text-[16px]">receipt_long</span>
           Receipt
         </Link>
         <Link
           href="/scan"
-          className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-[6px] text-[13px] font-semibold text-ink no-underline"
+          className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-[6px] text-[14.5px] font-semibold text-ink no-underline"
         >
           <span className="material-symbols-rounded text-[16px]">qr_code_scanner</span>
           Scan

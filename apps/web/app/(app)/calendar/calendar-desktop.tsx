@@ -24,7 +24,7 @@ const DOW = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 const MAX_CHIPS = 3;
 
 const NAV_BUTTON =
-  "flex h-[34px] cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-[13px] font-semibold text-ink";
+  "flex h-[34px] cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-[14.5px] font-semibold text-ink";
 
 export function CalendarDesktop({
   reminders,
@@ -107,12 +107,12 @@ export function CalendarDesktop({
       <div className="flex min-w-0 flex-1 flex-col gap-[14px] px-7 py-6">
         <div className="flex items-center gap-[10px]">
           <div className="min-w-0 flex-1">
-            <div className="font-mono text-[10px] text-muted">{seasonLabel(visibleMonth.getMonth())}</div>
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">
+            <div className="font-mono text-[11.5px] text-muted">{seasonLabel(visibleMonth.getMonth())}</div>
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">
               {visibleMonth.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
             </h1>
           </div>
-          <div className="flex rounded-[9px] bg-surface-soft p-[3px] text-[13px] font-semibold">
+          <div className="flex rounded-[9px] bg-surface-soft p-[3px] text-[14.5px] font-semibold">
             <span
               aria-current="page"
               className="rounded-[7px] bg-card px-3 py-[6px] text-ink shadow-[0_1px_2px_rgba(0,0,0,.08)]"
@@ -148,8 +148,8 @@ export function CalendarDesktop({
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-border bg-card">
-          <div className="grid grid-cols-7 border-b border-border/60 font-mono text-[10px] text-muted">
+        <div className="panel rounded-[22px] flex min-h-0 flex-1 flex-col overflow-hidden">
+          <div className="grid grid-cols-7 border-b border-border/60 font-mono text-[11.5px] text-muted">
             {DOW.map((d) => (
               <span key={d} className="px-[10px] py-2">
                 {d}
@@ -186,7 +186,7 @@ export function CalendarDesktop({
                   }`}
                 >
                   <span
-                    className={`self-start rounded-full px-[6px] py-px text-[12px] ${
+                    className={`self-start rounded-full px-[6px] py-px text-[13.5px] ${
                       selected
                         ? "bg-accent font-bold text-on-accent"
                         : isToday
@@ -204,7 +204,7 @@ export function CalendarDesktop({
                       <span
                         key={r.id}
                         title={r.title}
-                        className={`truncate rounded-[3px] border-l-[3px] px-[5px] py-[2px] text-[11px] leading-[1.2] text-ink ${
+                        className={`truncate rounded-[3px] border-l-[3px] px-[5px] py-[2px] text-[12.5px] leading-[1.2] text-ink ${
                           r.status === "done" ? "line-through opacity-60" : ""
                         }`}
                         style={{ borderLeftColor: color, background: `color-mix(in srgb, ${color} 16%, transparent)` }}
@@ -213,7 +213,7 @@ export function CalendarDesktop({
                       </span>
                     );
                   })}
-                  {hidden > 0 && <span className="px-[5px] text-[10px] font-semibold text-muted">+{hidden} more</span>}
+                  {hidden > 0 && <span className="px-[5px] text-[11.5px] font-semibold text-muted">+{hidden} more</span>}
                   <button
                     type="button"
                     aria-label={`Add a reminder on ${date.toLocaleDateString(undefined, { day: "numeric", month: "long" })}`}
@@ -237,7 +237,7 @@ export function CalendarDesktop({
 
       <aside className="flex w-[300px] flex-none flex-col gap-[14px] overflow-y-auto border-l border-border bg-rail px-[18px] py-6">
         <div>
-          <div className="font-mono text-[10px] text-muted">
+          <div className="font-mono text-[11.5px] text-muted">
             {selectedDate.toLocaleDateString(undefined, { weekday: "long" }).toUpperCase()}
             {selectedKey === todayKey ? " · TODAY" : ""}
           </div>
@@ -253,9 +253,9 @@ export function CalendarDesktop({
         )}
 
         {selectedReminders.length === 0 ? (
-          <p className="m-0 text-[13px] text-muted">Nothing on this day.</p>
+          <p className="m-0 text-[14.5px] text-muted">Nothing on this day.</p>
         ) : (
-          <div className="rounded-[14px] border border-border bg-card px-3 py-[2px]">
+          <div className="panel rounded-[22px] px-3 py-[2px]">
             {selectedReminders.map((reminder) => (
               <ReminderRow
                 key={reminder.id}
@@ -275,7 +275,7 @@ export function CalendarDesktop({
           <form
             key={selectedKey}
             action={handleCreate}
-            className="flex flex-col gap-[10px] rounded-[14px] border border-border bg-card p-[14px]"
+            className="panel rounded-[22px] flex flex-col gap-[10px] p-[14px]"
           >
             <div className="font-serif text-[18px] text-ink">New reminder</div>
             <Input name="title" placeholder="What needs doing" aria-label="Title" required autoFocus />
@@ -312,7 +312,7 @@ export function CalendarDesktop({
           <button
             type="button"
             onClick={() => setFormOpen(true)}
-            className="flex cursor-pointer items-center justify-center gap-[6px] rounded-[9px] border border-accent bg-accent py-3 text-[13px] font-semibold text-on-accent"
+            className="flex cursor-pointer items-center justify-center gap-[6px] rounded-[9px] border border-accent bg-accent py-3 text-[14.5px] font-semibold text-on-accent"
           >
             <span aria-hidden className="material-symbols-rounded text-[18px]">
               add_alarm
@@ -322,21 +322,21 @@ export function CalendarDesktop({
         )}
 
         <div className="mt-auto flex flex-col gap-2">
-          <div className="font-mono text-[10px] text-muted">WHO · THIS MONTH</div>
+          <div className="font-mono text-[11.5px] text-muted">WHO · THIS MONTH</div>
           {householdUsers.map((person) => (
-            <div key={person.userId} className="flex items-center gap-2 text-[13px] text-ink">
+            <div key={person.userId} className="flex items-center gap-2 text-[14.5px] text-ink">
               <span
                 className="h-[10px] w-[10px] rounded-full"
                 style={{ background: colorForAssignee(person.userId) }}
               />
               <span className="min-w-0 flex-1 truncate">{householdUserLabel(person)}</span>
-              <span className="font-mono text-[10px] text-muted">{monthCountByUser.get(person.userId) ?? 0}</span>
+              <span className="font-mono text-[11.5px] text-muted">{monthCountByUser.get(person.userId) ?? 0}</span>
             </div>
           ))}
-          <div className="flex items-center gap-2 text-[13px] text-ink">
+          <div className="flex items-center gap-2 text-[14.5px] text-ink">
             <span className="h-[10px] w-[10px] rounded-full" style={{ background: UNASSIGNED_COLOR }} />
             <span className="flex-1">Unassigned</span>
-            <span className="font-mono text-[10px] text-muted">{monthCountByUser.get(null) ?? 0}</span>
+            <span className="font-mono text-[11.5px] text-muted">{monthCountByUser.get(null) ?? 0}</span>
           </div>
         </div>
       </aside>

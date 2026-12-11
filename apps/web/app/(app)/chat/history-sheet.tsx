@@ -107,7 +107,7 @@ export function HistorySheet({ open, sessions, activeSessionId, loadingSessionId
               <TapButton
                 type="button"
                 onClick={onNewChat}
-                className="flex cursor-pointer items-center gap-1 rounded-[10px] border-none bg-accent px-3 py-2 text-[13px] font-semibold text-on-accent"
+                className="flex cursor-pointer items-center gap-1 rounded-[10px] border-none bg-accent px-3 py-2 text-[14.5px] font-semibold text-on-accent"
               >
                 <span className="material-symbols-rounded text-[18px]">edit_square</span>
                 New
@@ -122,7 +122,7 @@ export function HistorySheet({ open, sessions, activeSessionId, loadingSessionId
                     <span className="material-symbols-rounded text-[36px] text-accent">forum</span>
                   </div>
                   <div className="font-serif text-[22px] text-ink">No past conversations yet</div>
-                  <div className="max-w-[260px] text-[14px] leading-relaxed text-muted">
+                  <div className="max-w-[260px] text-[15px] leading-relaxed text-muted">
                     Everything you ask is kept here, so you can come back to &ldquo;where did we put the pump?&rdquo;
                   </div>
                   <button
@@ -137,8 +137,8 @@ export function HistorySheet({ open, sessions, activeSessionId, loadingSessionId
                 <div className="flex flex-col gap-[14px]">
                   {groups.map((group) => (
                     <div key={group.label} className="flex flex-col gap-[6px]">
-                      <div className="px-1 font-mono text-[10px] text-muted">{group.label}</div>
-                      <div className="overflow-hidden rounded-[14px] border border-border bg-card">
+                      <div className="px-1 font-mono text-[11.5px] text-muted">{group.label}</div>
+                      <div className="panel rounded-[22px] overflow-hidden">
                         {group.items.map((session, i) => {
                           const active = session.sessionId === activeSessionId;
                           const dot = RAIL_DOTS[dotIndex++ % RAIL_DOTS.length];
@@ -157,17 +157,17 @@ export function HistorySheet({ open, sessions, activeSessionId, loadingSessionId
                                 style={{ background: dot }}
                               />
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-[14px] font-semibold text-ink">
+                                <span className="block truncate text-[15px] font-semibold text-ink">
                                   {session.title}
                                 </span>
-                                <span className="block truncate text-[12px] text-muted">
+                                <span className="block truncate text-[13.5px] text-muted">
                                   {session.hasUnread ? "New reply from the house" : timeAgo(session.lastMessageAt)}
                                 </span>
                               </span>
                               {loadingSessionId === session.sessionId ? (
                                 <WalkingDots size={5} className="flex-none" />
                               ) : (
-                                <span className="flex-none font-mono text-[10px] text-muted">
+                                <span className="flex-none font-mono text-[11.5px] text-muted">
                                   {shortAgo(session.lastMessageAt)}
                                 </span>
                               )}

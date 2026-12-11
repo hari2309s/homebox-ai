@@ -40,12 +40,12 @@ function Row({ n, onClose }: { n: AppNotification; onClose: () => void }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
-          <span className={`text-[13px] leading-snug ${n.read ? "text-body" : "font-semibold text-ink"}`}>
+          <span className={`text-[14.5px] leading-snug ${n.read ? "text-body" : "font-semibold text-ink"}`}>
             {n.title}
           </span>
-          <span className="flex-none font-mono text-[10px] text-muted">{timeAgo(n.timestamp)}</span>
+          <span className="flex-none font-mono text-[11.5px] text-muted">{timeAgo(n.timestamp)}</span>
         </span>
-        {n.body && <span className="mt-[1px] block text-[12px] leading-snug text-muted">{n.body}</span>}
+        {n.body && <span className="mt-[1px] block text-[13.5px] leading-snug text-muted">{n.body}</span>}
       </span>
       {!n.read && <span className="mt-[6px] h-2 w-2 flex-none rounded-full bg-accent" />}
     </motion.div>
@@ -99,7 +99,7 @@ export function NotificationSheet({ open, onClose }: { open: boolean; onClose: (
                   <button
                     type="button"
                     onClick={markAllRead}
-                    className="cursor-pointer border-none bg-transparent font-mono text-[10px] text-accent"
+                    className="cursor-pointer border-none bg-transparent font-mono text-[11.5px] text-accent"
                   >
                     MARK ALL READ
                   </button>
@@ -108,7 +108,7 @@ export function NotificationSheet({ open, onClose }: { open: boolean; onClose: (
                   <button
                     type="button"
                     onClick={clearAll}
-                    className="cursor-pointer border-none bg-transparent font-mono text-[10px] text-muted"
+                    className="cursor-pointer border-none bg-transparent font-mono text-[11.5px] text-muted"
                   >
                     CLEAR
                   </button>
@@ -133,7 +133,7 @@ export function NotificationSheet({ open, onClose }: { open: boolean; onClose: (
                   <span aria-hidden className="material-symbols-rounded text-[32px] text-muted">
                     notifications_off
                   </span>
-                  <span className="text-[13px] text-muted">Nothing here yet</span>
+                  <span className="text-[14.5px] text-muted">Nothing here yet</span>
                 </div>
               ) : (
                 <AnimatePresence mode="popLayout">

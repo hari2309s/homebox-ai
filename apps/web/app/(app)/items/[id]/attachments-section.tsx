@@ -52,7 +52,7 @@ export function AttachmentsSection({ itemId, attachments }: { itemId: string; at
         </p>
       )}
       {attachments.length === 0 ? (
-        <p className="m-0 text-[13px] text-muted">No photos, receipts or manuals yet.</p>
+        <p className="m-0 text-[14.5px] text-muted">No photos, receipts or manuals yet.</p>
       ) : (
         <div className="grid grid-cols-2 gap-[6px]">
           {attachments.map((attachment) => {
@@ -75,12 +75,12 @@ export function AttachmentsSection({ itemId, attachments }: { itemId: string; at
                     href={attachment.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-w-0 flex-1 truncate text-[12px] font-medium text-ink no-underline hover:underline"
+                    className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink no-underline hover:underline"
                   >
                     {title}
                   </a>
                 ) : (
-                  <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-muted" title="Preview unavailable">
+                  <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-muted" title="Preview unavailable">
                     {title}
                   </span>
                 )}
@@ -127,7 +127,7 @@ export function AttachmentsSection({ itemId, attachments }: { itemId: string; at
           name="file"
           required
           aria-label="File to attach"
-          className="min-w-0 text-[12px] text-body file:mr-2 file:cursor-pointer file:rounded-lg file:border file:border-solid file:border-border file:bg-card file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-ink"
+          className="min-w-0 text-[13.5px] text-body file:mr-2 file:cursor-pointer file:rounded-lg file:border file:border-solid file:border-border file:bg-card file:px-3 file:py-1.5 file:text-[13.5px] file:font-semibold file:text-ink"
         />
         <div className="flex gap-2">
           <Select name="type" defaultValue="photo" aria-label="Attachment type" className="flex-1">

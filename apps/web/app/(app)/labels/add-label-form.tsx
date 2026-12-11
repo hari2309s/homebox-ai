@@ -23,7 +23,7 @@ export function AddLabelForm({ nextColor }: { nextColor: string }) {
 
   return (
     <form action={createLabelAction} className="flex flex-col gap-2">
-      <div className="font-mono text-[10px] text-muted">NEW LABEL</div>
+      <div className="font-mono text-[11.5px] text-muted">NEW LABEL</div>
       <div className="grid grid-cols-[1fr_44px] gap-[6px]">
         <Input name="name" placeholder="e.g. Outdoor" required />
         <input type="hidden" name="color" value={color} />

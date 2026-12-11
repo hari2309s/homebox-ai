@@ -77,7 +77,7 @@ export function ScannerPanel({ onClose }: { onClose?: () => void }) {
           Scan a barcode
         </h2>
         {devices.length > 0 && (
-          <label className="relative flex h-[34px] items-center gap-[6px] rounded-[9px] bg-[rgba(244,243,238,.12)] px-3 text-[13px]">
+          <label className="relative flex h-[34px] items-center gap-[6px] rounded-[9px] bg-[rgba(244,243,238,.12)] px-3 text-[14.5px]">
             <span aria-hidden className="material-symbols-rounded text-[16px]">
               videocam
             </span>
@@ -123,7 +123,7 @@ export function ScannerPanel({ onClose }: { onClose?: () => void }) {
               <span className="scan-line absolute left-[6%] right-[6%] h-[2px] bg-[#9cc68f] shadow-[0_0_10px_#9cc68f]" />
             )}
           </div>
-          <div className="absolute bottom-[22px] left-0 right-0 text-center text-[14px]">
+          <div className="absolute bottom-[22px] left-0 right-0 text-center text-[15px]">
             {camera === "on" ? "Hold the box up to the camera. It scans on its own." : "Starting the camera…"}
           </div>
         </div>
@@ -151,12 +151,12 @@ export function ScannerPanel({ onClose }: { onClose?: () => void }) {
             camera === "none" ? "No camera found. Type or use a USB scanner…" : "Or type / use a USB scanner…"
           }
           aria-label="Barcode or item code"
-          className="min-w-0 flex-1 rounded-[10px] border border-[#3a423d] bg-[#1d241f] px-3 py-[9px] font-mono text-[14px] text-[#f4f3ee] outline-none placeholder:text-[#9aa49c] focus:border-[#9cc68f]"
+          className="min-w-0 flex-1 rounded-[10px] border border-[#3a423d] bg-[#1d241f] px-3 py-[9px] font-mono text-[15px] text-[#f4f3ee] outline-none placeholder:text-[#9aa49c] focus:border-[#9cc68f]"
         />
         <button
           type="submit"
           disabled={!code.trim()}
-          className="h-[34px] cursor-pointer rounded-[9px] border-none bg-[#9cc68f] px-[14px] text-[13px] font-semibold text-[#1f2622] disabled:opacity-60"
+          className="h-[34px] cursor-pointer rounded-[9px] border-none bg-[#9cc68f] px-[14px] text-[14.5px] font-semibold text-[#1f2622] disabled:opacity-60"
         >
           Look it up
         </button>

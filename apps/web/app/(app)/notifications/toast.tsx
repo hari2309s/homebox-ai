@@ -61,8 +61,8 @@ export function notify({ title, body, kind = "info", href, duration = 5000 }: No
           {NOTIFICATION_ICON[kind]}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-semibold leading-snug text-ink">{title}</span>
-          {body && <span className="mt-[2px] block text-[13px] leading-snug text-body">{body}</span>}
+          <span className="block text-[15px] font-semibold leading-snug text-ink">{title}</span>
+          {body && <span className="mt-[2px] block text-[14.5px] leading-snug text-body">{body}</span>}
         </span>
         <button
           type="button"

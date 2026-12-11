@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const FIELD =
-  "w-full rounded-[10px] border border-border bg-card px-3 py-[9px] text-[14px] text-ink outline-none focus:border-2 focus:border-accent focus:px-[11px] focus:py-2 focus:shadow-[0_0_0_3px_var(--color-selected)]";
+  "w-full rounded-[10px] border border-border bg-card px-3 py-[9px] text-[15px] text-ink outline-none focus:border-2 focus:border-accent focus:px-[11px] focus:py-2 focus:shadow-[0_0_0_3px_var(--color-selected)]";
 
 export const BAR_BUTTON =
-  "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] border border-border bg-card px-3 text-[13px] font-semibold text-ink";
+  "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] border border-border bg-card px-3 text-[14.5px] font-semibold text-ink";
 export const BAR_PRIMARY =
-  "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] border-none bg-accent px-[14px] text-[13px] font-semibold text-on-accent disabled:opacity-60";
+  "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] border-none bg-accent px-[14px] text-[14.5px] font-semibold text-on-accent disabled:opacity-60";
 
 export function StepPills({ steps, current }: { steps: string[]; current: number }) {
   return (
@@ -20,7 +20,7 @@ export function StepPills({ steps, current }: { steps: string[]; current: number
           <li
             key={label}
             aria-current={active ? "step" : undefined}
-            className={`flex h-[34px] items-center gap-[6px] rounded-full border px-3 text-[13px] font-semibold ${
+            className={`flex h-[34px] items-center gap-[6px] rounded-full border px-3 text-[14.5px] font-semibold ${
               active
                 ? "border-ink bg-ink text-surface"
                 : done
@@ -51,7 +51,7 @@ export function HoppingSquares({ label }: { label?: string }) {
           />
         ))}
       </span>
-      {label && <span className="text-[14px] text-body">{label}</span>}
+      {label && <span className="text-[15px] text-body">{label}</span>}
     </span>
   );
 }
@@ -104,7 +104,7 @@ export function DropZone({
         <span className="material-symbols-rounded text-[32px] leading-none">add_a_photo</span>
       </span>
       <div className="font-serif text-[24px] text-ink">{title}</div>
-      <p className="m-0 max-w-md text-[14px] leading-normal text-muted">{hint}</p>
+      <p className="m-0 max-w-md text-[15px] leading-normal text-muted">{hint}</p>
       <button type="button" onClick={() => inputRef.current?.click()} className={BAR_PRIMARY}>
         <span aria-hidden className="material-symbols-rounded text-[16px]">
           upload
@@ -142,13 +142,13 @@ export function FieldLabel({
   return (
     <label className={`flex flex-col gap-1 ${span ? "col-span-2" : ""}`}>
       <span className="flex justify-between">
-        <span className="text-[12px] font-semibold text-body">{label}</span>
+        <span className="text-[13.5px] font-semibold text-body">{label}</span>
         {ai && (
           <span
-            className="flex items-center gap-[2px] font-mono text-[10px] text-accent"
+            className="flex items-center gap-[2px] font-mono text-[11.5px] text-accent"
             title="Filled in from the photo"
           >
-            <span aria-hidden className="material-symbols-rounded text-[13px]">
+            <span aria-hidden className="material-symbols-rounded text-[14.5px]">
               auto_awesome
             </span>
             AI

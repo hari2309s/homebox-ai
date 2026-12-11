@@ -29,7 +29,7 @@ export function DesktopSettingsShell({ sections, initialSlug, content }: Props) 
         aria-label="Settings sections"
         className="hidden w-[240px] flex-none flex-col gap-1 border-r border-border px-4 py-7 lg:flex"
       >
-        <h1 className="m-0 px-[10px] pb-[14px] font-serif text-[28px] font-normal text-ink">Settings</h1>
+        <h1 className="m-0 px-[10px] pb-[14px] text-[28px] font-semibold tracking-[-0.025em] text-ink">Settings</h1>
         {sections.map((s) => {
           const isCurrent = s.slug === active;
           return (
@@ -38,7 +38,7 @@ export function DesktopSettingsShell({ sections, initialSlug, content }: Props) 
               type="button"
               onClick={() => handleClick(s.slug)}
               aria-current={isCurrent ? "page" : undefined}
-              className={`flex h-10 cursor-pointer items-center gap-[10px] rounded-[10px] border-none px-[10px] text-left text-[14px] font-semibold ${
+              className={`flex h-10 cursor-pointer items-center gap-[10px] rounded-[10px] border-none px-[10px] text-left text-[15px] font-semibold ${
                 isCurrent ? "bg-selected" : "bg-transparent hover:bg-surface-soft"
               } ${s.danger ? "text-clay" : "text-ink"}`}
             >

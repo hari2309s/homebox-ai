@@ -17,7 +17,7 @@ interface CaptureFormProps {
 function StepHeader({ step, total, label }: { step: number; total: number; label: string }) {
   return (
     <div className="flex flex-col gap-3 px-4 pb-3 pt-1">
-      <div className="text-center font-mono text-[10px] text-muted">
+      <div className="text-center font-mono text-[11.5px] text-muted">
         STEP {step} OF {total} · {label.toUpperCase()}
       </div>
       <div className="grid grid-cols-3 gap-1">
@@ -117,10 +117,10 @@ export function CaptureForm({ locations, labels }: CaptureFormProps) {
 
       <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4">
         {previewUrl && (
-          <div className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-2">
+          <div className="panel rounded-[22px] flex items-center gap-3 p-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- locally-selected blob URL */}
             <img src={previewUrl} alt="Preview" className="h-16 w-16 rounded-[10px] object-cover" />
-            <div className="flex-1 text-[13px] leading-relaxed text-body">
+            <div className="flex-1 text-[14.5px] leading-relaxed text-body">
               Here&apos;s what I found. Fields marked{" "}
               <span className="material-symbols-rounded align-middle text-sm text-accent">auto_awesome</span>{" "}
               are my guesses.
@@ -167,7 +167,7 @@ export function CaptureForm({ locations, labels }: CaptureFormProps) {
               {labels.map((label) => (
                 <label
                   key={label.id}
-                  className="flex items-center gap-2 rounded-[10px] border border-border bg-card px-[10px] py-[7px] text-[13px] font-medium text-ink"
+                  className="flex items-center gap-2 rounded-[10px] border border-border bg-card px-[10px] py-[7px] text-[14.5px] font-medium text-ink"
                 >
                   <input
                     type="checkbox"

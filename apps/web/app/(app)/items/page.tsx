@@ -63,10 +63,10 @@ export default async function ItemsPage({ searchParams }: ItemsPageProps) {
             <>
               <div className="flex items-end justify-between px-1 lg:px-0">
                 <div>
-                  <h1 className="m-0 hidden font-serif text-[30px] font-normal leading-none text-ink lg:block">
+                  <h1 className="m-0 hidden text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink lg:block">
                     Things
                   </h1>
-                  <div className="mt-1 font-mono text-[11px] tracking-wide text-muted lg:text-[10px]">
+                  <div className="mt-1 font-mono text-[12.5px] tracking-wide text-muted lg:text-[11.5px]">
                     {totalItems} ACROSS {topLocations.length} {topLocations.length === 1 ? "ZONE" : "ZONES"}
                   </div>
                 </div>
@@ -81,9 +81,9 @@ export default async function ItemsPage({ searchParams }: ItemsPageProps) {
                     defaultValue={q ?? ""}
                     placeholder="Filter things"
                     aria-label="Filter things"
-                    className="h-[40px] min-w-0 flex-1 border-none bg-transparent text-[14px] text-ink outline-none placeholder:text-muted"
+                    className="h-[40px] min-w-0 flex-1 border-none bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
                   />
-                  <span className="flex shrink-0 items-center gap-1 text-[12px] font-semibold text-body">
+                  <span className="flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-body">
                     <input
                       type="checkbox"
                       name="archived"

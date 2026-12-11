@@ -103,7 +103,7 @@ function ChatErrorCard({
     return (
       <div role="status" className="mt-1 flex items-center gap-2.5 self-start text-sm text-muted">
         <WalkingDots size={5} />
-        <span className="font-mono text-[10px] tracking-wide">
+        <span className="font-mono text-[11.5px] tracking-wide">
           RETRYING · ATTEMPT {error.attempt} OF {MAX_RETRIES}
         </span>
       </div>
@@ -117,7 +117,7 @@ function ChatErrorCard({
     >
       <div className="flex items-start gap-[10px]">
         <span className="material-symbols-rounded text-clay">{icon}</span>
-        <div className="flex-1 text-[14px] leading-relaxed text-danger-ink">
+        <div className="flex-1 text-[15px] leading-relaxed text-danger-ink">
           <strong>{title}</strong> {description}
         </div>
       </div>
@@ -125,7 +125,7 @@ function ChatErrorCard({
         <TapButton
           type="button"
           onClick={onRetry}
-          className="flex cursor-pointer items-center gap-1 rounded-lg bg-clay px-3 py-[7px] text-[13px] font-semibold text-on-accent"
+          className="flex cursor-pointer items-center gap-1 rounded-lg bg-clay px-3 py-[7px] text-[14.5px] font-semibold text-on-accent"
         >
           <span className="material-symbols-rounded text-[16px]">refresh</span>
           Try again
@@ -133,7 +133,7 @@ function ChatErrorCard({
         <TapButton
           type="button"
           onClick={onEditQuestion}
-          className="cursor-pointer rounded-lg border border-border bg-card px-3 py-[6px] text-[13px] font-semibold text-ink"
+          className="cursor-pointer rounded-lg border border-border bg-card px-3 py-[6px] text-[14.5px] font-semibold text-ink"
         >
           Edit question
         </TapButton>
@@ -413,7 +413,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
       {/* Desktop conversations rail */}
       <aside className="hidden w-[clamp(440px,34vw,560px)] flex-none flex-col gap-3 overflow-y-auto border-r border-border px-4 py-[22px] lg:flex">
         <div className="flex items-center justify-between">
-          <h1 className="m-0 font-serif text-[22px] font-normal text-ink">Conversations</h1>
+          <h1 className="m-0 text-[22px] font-semibold tracking-[-0.025em] text-ink">Conversations</h1>
           <TapButton
             type="button"
             onClick={startNewChat}
@@ -424,7 +424,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
           </TapButton>
         </div>
         {sessions.length === 0 ? (
-          <p className="m-0 px-[10px] text-[13px] text-muted">No past conversations yet.</p>
+          <p className="m-0 px-[10px] text-[14.5px] text-muted">No past conversations yet.</p>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-[2px] p-0">
             {sessions.map((session, i) => {
@@ -446,15 +446,15 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
                     />
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`block truncate text-[13px] text-ink ${session.hasUnread ? "font-bold" : "font-semibold"}`}
+                        className={`block truncate text-[14.5px] text-ink ${session.hasUnread ? "font-bold" : "font-semibold"}`}
                       >
                         {session.title}
                       </span>
-                      <span className="block truncate text-[12px] text-muted">
+                      <span className="block truncate text-[13.5px] text-muted">
                         {session.hasUnread ? "New reply from the house" : timeAgo(session.lastMessageAt)}
                       </span>
                     </span>
-                    <span className="font-mono text-[10px] text-muted">{shortAgo(session.lastMessageAt)}</span>
+                    <span className="font-mono text-[11.5px] text-muted">{shortAgo(session.lastMessageAt)}</span>
                   </button>
                 </li>
               );
@@ -466,7 +466,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile sub-header — stats + history (title handled by MobileHeader) */}
         <div className="flex items-center gap-3 border-b border-border px-5 py-2 lg:hidden">
-          <div className="flex-1 font-mono text-[10px] tracking-wide text-accent">
+          <div className="flex-1 font-mono text-[11.5px] tracking-wide text-accent">
             KNOWS {itemCount} {itemCount === 1 ? "THING" : "THINGS"} · {zoneCount} {zoneCount === 1 ? "ZONE" : "ZONES"}
           </div>
           <TapButton
@@ -485,7 +485,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
             <h2 className="m-0 truncate font-serif text-[20px] font-normal text-ink">
               {activeSession?.title ?? (messages[0]?.role === "user" ? messages[0].content : "New conversation")}
             </h2>
-            <div className="font-mono text-[10px] text-accent">
+            <div className="font-mono text-[11.5px] text-accent">
               KNOWS {itemCount} {itemCount === 1 ? "THING" : "THINGS"} · {zoneCount}{" "}
               {zoneCount === 1 ? "ZONE" : "ZONES"}
             </div>
@@ -501,7 +501,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
                   <div className="font-serif text-[30px] leading-tight text-ink lg:text-[32px]">
                     What are you looking for, {userName.split(" ")[0]}?
                   </div>
-                  <div className="text-[14px] leading-relaxed text-muted lg:max-w-[400px]">
+                  <div className="text-[15px] leading-relaxed text-muted lg:max-w-[400px]">
                     Ask about anything in the house, garden, garage or shed. I can also move things and set reminders.
                   </div>
                 </div>
@@ -511,7 +511,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
                       key={s.q}
                       type="button"
                       onClick={() => sendMessage(s.q)}
-                      className="flex cursor-pointer items-center gap-3 rounded-[14px] border border-border bg-card px-[14px] py-3 text-left lg:px-4"
+                      className="panel rounded-[22px] flex cursor-pointer items-center gap-3 px-[14px] py-3 text-left lg:px-4"
                     >
                       <span className="h-[10px] w-[10px] flex-none rounded-[3px]" style={{ background: s.c }} />
                       <span className="flex-1 text-[15px] text-ink">{s.q}</span>
@@ -554,7 +554,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
                           <MessageContent content={message.content} />
                         </div>
                         {message.referencedItems && message.referencedItems.length > 0 && (
-                          <div className="overflow-hidden rounded-[14px] border border-border bg-card shadow-card">
+                          <div className="panel rounded-[22px] overflow-hidden">
                             {message.referencedItems.map((item) => (
                               <Link
                                 key={item.id}
@@ -630,7 +630,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
               className="max-h-32 w-full resize-none border-none bg-transparent py-3 text-[15px] leading-snug text-body outline-none [field-sizing:content] placeholder:text-muted lg:py-2"
             />
             {!input && (
-              <span className="hidden shrink-0 font-mono text-[10px] text-muted lg:inline">⏎ SEND · ⇧⏎ NEW LINE</span>
+              <span className="hidden shrink-0 font-mono text-[11.5px] text-muted lg:inline">⏎ SEND · ⇧⏎ NEW LINE</span>
             )}
           </div>
           <button

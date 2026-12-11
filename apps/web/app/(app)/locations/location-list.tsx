@@ -51,7 +51,7 @@ export function LocationList({ locations, pathById, countsById }: LocationListPr
   }
 
   return (
-    <div className="rounded-[14px] border border-border bg-card shadow-card">
+    <div className="panel rounded-[22px] ">
       {topLocations.map((location, i) => (
         <LocationNode
           key={location.id}
@@ -204,7 +204,7 @@ function LocationNode({
         >
           {location.name}
         </span>
-        <span className="font-mono text-[11px] text-muted">{count}</span>
+        <span className="font-mono text-[12.5px] text-muted">{count}</span>
         <button
           type="button"
           onClick={() => setEditing(true)}
@@ -218,7 +218,7 @@ function LocationNode({
       {confirmOpen && (
         <div className="border-b border-border/40 bg-danger-faint px-4 py-3" style={{ paddingLeft }}>
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] leading-snug text-danger">
+            <p className="text-[14.5px] leading-snug text-danger">
               <b>Delete &ldquo;{location.name}&rdquo;?</b>
               {" "}Items inside will become unassigned.
             </p>
@@ -227,14 +227,14 @@ function LocationNode({
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="cursor-pointer rounded-lg bg-[#b0643f] px-3 py-1.5 text-[13px] font-semibold text-white border-none"
+                className="cursor-pointer rounded-lg bg-[#b0643f] px-3 py-1.5 text-[14.5px] font-semibold text-white border-none"
               >
                 Delete
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="cursor-pointer rounded-lg border border-border bg-card px-3 py-1.5 text-[13px] font-semibold text-ink"
+                className="cursor-pointer rounded-lg border border-border bg-card px-3 py-1.5 text-[14.5px] font-semibold text-ink"
               >
                 Keep
               </button>

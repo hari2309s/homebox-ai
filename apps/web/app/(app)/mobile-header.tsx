@@ -57,12 +57,12 @@ export function MobileHeader({ userName }: MobileHeaderProps) {
       <div className="min-w-0 flex-1">
         {isHome ? (
           <>
-            <div className="text-[13px] text-muted">{getGreeting()},</div>
+            <div className="text-[14.5px] text-muted">{getGreeting()},</div>
             <div className="truncate font-serif text-[18px] leading-tight text-ink">{firstName}</div>
           </>
         ) : (
           <>
-            <div className="text-[11px] font-medium text-muted">{getGreeting()}, {firstName}</div>
+            <div className="text-[12.5px] font-medium text-muted">{getGreeting()}, {firstName}</div>
             <div className="truncate font-serif text-[18px] leading-tight text-ink">{title}</div>
           </>
         )}
@@ -89,7 +89,7 @@ export function MobileHeader({ userName }: MobileHeaderProps) {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 500, damping: 20 }}
-            className="absolute -right-[2px] -top-[2px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-danger px-[4px] font-mono text-[10px] font-bold text-white"
+            className="absolute -right-[2px] -top-[2px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-danger px-[4px] font-mono text-[11.5px] font-bold text-white"
           >
             {unread > 9 ? "9+" : unread}
           </motion.span>

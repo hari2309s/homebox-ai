@@ -20,14 +20,14 @@ import { MaintenanceSection } from "./maintenance-section";
 
 function Card({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-6 rounded-[14px] border border-border bg-card px-[14px] pt-1">
+    <section id={id} className="panel rounded-[22px] scroll-mt-6 px-[14px] pt-1">
       <h2 className="m-0 py-[10px] font-serif text-[18px] font-normal text-ink">{title}</h2>
       {children}
     </section>
   );
 }
 
-const BAR_BASE = "flex h-9 items-center gap-[6px] rounded-[10px] px-[14px] text-[13px] font-semibold no-underline";
+const BAR_BASE = "flex h-9 items-center gap-[6px] rounded-[10px] px-[14px] text-[14.5px] font-semibold no-underline";
 const BAR_BUTTON = `${BAR_BASE} border border-border bg-card text-ink`;
 const BAR_PRIMARY = `${BAR_BASE} bg-accent text-on-accent`;
 
@@ -84,7 +84,7 @@ export default async function ItemDetailPage({
     <div className="flex h-full flex-col overflow-y-auto lg:gap-[18px] lg:px-8 lg:py-6">
       {/* Desktop action bar */}
       <div className="hidden items-center gap-[10px] lg:flex">
-        <Link href="/items" className="flex items-center gap-1 text-[14px] font-semibold text-accent no-underline">
+        <Link href="/items" className="flex items-center gap-1 text-[15px] font-semibold text-accent no-underline">
           <span className="material-symbols-rounded text-[18px]">arrow_back</span>
           Things
         </Link>
@@ -164,8 +164,8 @@ export default async function ItemDetailPage({
         {/* Content */}
         <div className="-mt-[22px] flex min-w-0 flex-col gap-[14px] rounded-t-[22px] bg-surface px-4 pb-6 pt-5 lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0">
           <div className="px-1 lg:px-0">
-            <div className="truncate font-mono text-[10px] tracking-wide text-accent">{crumb}</div>
-            <h1 className="m-0 mt-1 font-serif text-[28px] font-normal leading-tight text-ink lg:text-[34px] lg:leading-[1.1]">
+            <div className="truncate font-mono text-[11.5px] tracking-wide text-accent">{crumb}</div>
+            <h1 className="m-0 mt-1 text-[28px] font-semibold tracking-[-0.025em] leading-tight text-ink lg:text-[34px] lg:leading-[1.1]">
               {item.name}
             </h1>
             {item.archived && (
@@ -179,7 +179,7 @@ export default async function ItemDetailPage({
           <div className="flex gap-2 lg:hidden">
             <Link
               href={`/items/${item.id}/label`}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-[15px] text-[15px] font-semibold text-ink no-underline"
+              className="panel rounded-[22px] flex flex-1 items-center justify-center gap-2 px-4 py-[15px] text-[15px] font-semibold text-ink no-underline"
             >
               <span className="material-symbols-rounded text-lg">print</span>
               Print label
@@ -210,7 +210,7 @@ export default async function ItemDetailPage({
               <ul className="m-0 flex list-none flex-col p-0 pb-2">
                 {childItems.map((child) => (
                   <li key={child.id} className="border-b border-border/40 last:border-b-0">
-                    <Link href={`/items/${child.id}`} className="block py-2 text-[13px] font-medium text-ink no-underline hover:text-accent">
+                    <Link href={`/items/${child.id}`} className="block py-2 text-[14.5px] font-medium text-ink no-underline hover:text-accent">
                       {child.name}
                     </Link>
                   </li>

@@ -185,7 +185,7 @@ export function ItemViewClient({
             <button
               type="button"
               onClick={() => filterByLocation(null)}
-              className={`flex-none cursor-pointer rounded-full px-3 py-[7px] text-[13px] font-semibold ${
+              className={`flex-none cursor-pointer rounded-full px-3 py-[7px] text-[14.5px] font-semibold ${
                 !activeLocationId
                   ? "border-none bg-inverse text-inverse-ink"
                   : "border border-border bg-rail text-ink"
@@ -201,7 +201,7 @@ export function ItemViewClient({
                   key={loc.id}
                   type="button"
                   onClick={() => filterByLocation(loc.id)}
-                  className={`flex flex-none cursor-pointer items-center gap-[6px] rounded-full px-3 py-[7px] text-[13px] font-semibold ${
+                  className={`flex flex-none cursor-pointer items-center gap-[6px] rounded-full px-3 py-[7px] text-[14.5px] font-semibold ${
                     isActive ? "border-none" : "border border-border"
                   }`}
                   style={isActive ? { background: colors.bg, color: colors.text } : undefined}

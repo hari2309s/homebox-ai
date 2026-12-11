@@ -38,7 +38,7 @@ interface PlanPanelProps {
 
 const CARD = "rounded-[14px] border border-border bg-card";
 const SMALL_BASE =
-  "flex cursor-pointer items-center justify-center gap-1 rounded-[9px] px-[10px] py-[7px] text-[12px] font-semibold no-underline";
+  "flex cursor-pointer items-center justify-center gap-1 rounded-[9px] px-[10px] py-[7px] text-[13.5px] font-semibold no-underline";
 const SMALL_BUTTON = `${SMALL_BASE} border border-border bg-card text-ink`;
 const SMALL_PRIMARY = `${SMALL_BASE} border-none bg-accent text-on-accent`;
 
@@ -60,7 +60,7 @@ export function PlanPanel(props: PlanPanelProps) {
 function PanelHeader({ eyebrow, onClose }: { eyebrow: string; onClose: () => void }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-accent">{eyebrow}</span>
+      <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-accent">{eyebrow}</span>
       <button
         type="button"
         onClick={onClose}
@@ -156,7 +156,7 @@ function PlacePanel({
                 role="radio"
                 aria-checked={kind === k.kind}
                 onClick={() => setKind(k.kind)}
-                className={`cursor-pointer rounded-full px-[9px] py-[3px] text-[11px] font-semibold ${
+                className={`cursor-pointer rounded-full px-[9px] py-[3px] text-[12.5px] font-semibold ${
                   kind === k.kind
                     ? "border border-transparent bg-selected text-ink"
                     : "border border-border bg-transparent text-muted hover:text-ink"
@@ -187,12 +187,12 @@ function PlacePanel({
             ))}
           </div>
           {housed && (
-            <label className="flex items-center justify-between gap-2 text-[12px] font-semibold text-muted">
+            <label className="flex items-center justify-between gap-2 text-[13.5px] font-semibold text-muted">
               Floor
               <select
                 value={floor}
                 onChange={(event) => setFloor(Number(event.target.value))}
-                className="cursor-pointer rounded-[8px] border border-border bg-card px-2 py-[6px] text-[13px] text-ink"
+                className="cursor-pointer rounded-[8px] border border-border bg-card px-2 py-[6px] text-[14.5px] text-ink"
               >
                 {[-1, 0, 1, 2, 3, 4, 5].map((f) => (
                   <option key={f} value={f}>
@@ -206,7 +206,7 @@ function PlacePanel({
             <button
               type="submit"
               disabled={saving}
-              className="self-start cursor-pointer rounded-[9px] border-none bg-accent px-3 py-[7px] text-[12px] font-semibold text-on-accent disabled:opacity-60"
+              className="self-start cursor-pointer rounded-[9px] border-none bg-accent px-3 py-[7px] text-[13.5px] font-semibold text-on-accent disabled:opacity-60"
             >
               {saving ? "Saving…" : "Save changes"}
             </button>
@@ -215,11 +215,11 @@ function PlacePanel({
         <div className="grid grid-cols-2 rounded-xl border border-border/70 py-[10px] text-center">
           <div>
             <div className="font-mono text-[16px] text-ink">{total}</div>
-            <div className="text-[11px] text-muted">{total === 1 ? "thing" : "things"}</div>
+            <div className="text-[12.5px] text-muted">{total === 1 ? "thing" : "things"}</div>
           </div>
           <div className="border-l border-border/60">
             <div className="font-mono text-[16px] text-ink">{subPlaces.length}</div>
-            <div className="text-[11px] text-muted">{subPlaces.length === 1 ? "spot inside" : "spots inside"}</div>
+            <div className="text-[12.5px] text-muted">{subPlaces.length === 1 ? "spot inside" : "spots inside"}</div>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-[6px]">
@@ -249,13 +249,13 @@ function PlacePanel({
           </Link>
         </div>
         {!place.stored && (
-          <p className="m-0 text-[12px] text-muted">This spot is a suggestion. Drag or resize it to save it.</p>
+          <p className="m-0 text-[13.5px] text-muted">This spot is a suggestion. Drag or resize it to save it.</p>
         )}
       </div>
 
       {subPlaces.length > 0 && (
         <div className={CARD}>
-          <div className="border-b border-border/60 px-[14px] py-3 font-mono text-[10px] text-muted">SPOTS INSIDE</div>
+          <div className="border-b border-border/60 px-[14px] py-3 font-mono text-[11.5px] text-muted">SPOTS INSIDE</div>
           {subPlaces.map((sub) => (
             <button
               key={sub.id}
@@ -266,20 +266,20 @@ function PlacePanel({
               <span aria-hidden className="material-symbols-rounded text-[16px] text-muted">
                 {kindMeta(sub.kind).icon}
               </span>
-              <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{sub.name}</span>
-              <span className="font-mono text-[10px] text-muted">{counts.get(sub.id) ?? 0}</span>
+              <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{sub.name}</span>
+              <span className="font-mono text-[11.5px] text-muted">{counts.get(sub.id) ?? 0}</span>
             </button>
           ))}
         </div>
       )}
 
       <div className={CARD}>
-        <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[10px] text-muted">
+        <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[11.5px] text-muted">
           <span>THINGS HERE</span>
           <span>{here.length}</span>
         </div>
         {here.length === 0 ? (
-          <p className="m-0 px-[14px] py-3 text-[13px] text-muted">
+          <p className="m-0 px-[14px] py-3 text-[14.5px] text-muted">
             Nothing logged here yet. Pick Thing and click inside it to add one.
           </p>
         ) : (
@@ -292,7 +292,7 @@ function PlacePanel({
               >
                 <Link
                   href={`/items/${thing.id}`}
-                  className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink no-underline hover:text-accent"
+                  className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink no-underline hover:text-accent"
                 >
                   {thing.name}
                 </Link>
@@ -330,13 +330,13 @@ function PlacePanel({
       </div>
 
       <div className="flex flex-col gap-2 rounded-[14px] border-[1.5px] border-danger-line bg-danger-faint p-[14px]">
-        <p className="m-0 text-[12px] leading-snug text-danger">
+        <p className="m-0 text-[13.5px] leading-snug text-danger">
           Deleting a place keeps its things; they become unassigned. Spots inside it move up to the plot.
         </p>
         <button
           type="button"
           onClick={() => setConfirmOpen(true)}
-          className="self-start cursor-pointer rounded-[9px] border-none bg-[#b0643f] px-3 py-[7px] text-[12px] font-semibold text-white"
+          className="self-start cursor-pointer rounded-[9px] border-none bg-[#b0643f] px-3 py-[7px] text-[13.5px] font-semibold text-white"
         >
           Delete place
         </button>
@@ -365,7 +365,7 @@ function ThingPanel({ thing, places, onClose, onUnpin, onSelectPlace }: PlanPane
     <div className={`${CARD} flex flex-col gap-3 p-4 shadow-[8px_12px_24px_-14px_rgba(31,38,34,.25)]`}>
       <PanelHeader eyebrow={pathLabel(places, thing.locationId)} onClose={onClose} />
       <div className="font-serif text-[22px] leading-tight text-ink">{thing.name}</div>
-      <p className="m-0 text-[13px] leading-snug text-muted">
+      <p className="m-0 text-[14.5px] leading-snug text-muted">
         Drag the pin into another place to move it there. Your inventory updates when you drop it.
       </p>
       <div className="grid grid-cols-2 gap-[6px]">

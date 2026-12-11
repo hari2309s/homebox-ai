@@ -61,12 +61,12 @@ export function LogoutButton({ variant = "icon" }: { variant?: "icon" | "row" })
           type="button"
           onClick={openConfirm}
           disabled={pending}
-          className="flex w-full cursor-pointer items-center gap-3 rounded-[14px] border border-border bg-card px-3 py-3 disabled:opacity-50"
+          className="panel rounded-[22px] flex w-full cursor-pointer items-center gap-3 px-3 py-3 disabled:opacity-50"
         >
           <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[9px] bg-[#f3e0d0]">
             <span className="material-symbols-rounded text-[18px] text-clay">logout</span>
           </span>
-          <span className="text-[14px] font-semibold text-clay">Sign out</span>
+          <span className="text-[15px] font-semibold text-clay">Sign out</span>
         </button>
       ) : (
         <TapButton

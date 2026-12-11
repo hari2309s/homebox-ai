@@ -8,7 +8,7 @@ import { reparentPlaceAction } from "../plan-actions";
 import { deleteLocationAction, updateLocationAction } from "./actions";
 
 const BAR =
-  "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] border border-border bg-card px-3 text-[13px] font-semibold";
+  "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] border border-border bg-card px-3 text-[14.5px] font-semibold";
 
 export function PlaceHeader({
   id,
@@ -62,7 +62,7 @@ export function PlaceHeader({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-accent">{breadcrumb}</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-accent">{breadcrumb}</span>
         <label className={`${BAR} relative text-ink`}>
           <span aria-hidden className="material-symbols-rounded text-[16px]">
             drive_file_move
@@ -130,14 +130,14 @@ export function PlaceHeader({
           />
           <button
             type="submit"
-            className="h-[40px] cursor-pointer rounded-[10px] border-none bg-accent px-4 text-[13px] font-semibold text-on-accent"
+            className="h-[40px] cursor-pointer rounded-[10px] border-none bg-accent px-4 text-[14.5px] font-semibold text-on-accent"
           >
             Save
           </button>
           <button
             type="button"
             onClick={() => setMode("view")}
-            className="h-[40px] cursor-pointer rounded-[10px] border border-border bg-card px-3 text-[13px] font-semibold text-ink"
+            className="h-[40px] cursor-pointer rounded-[10px] border border-border bg-card px-3 text-[14.5px] font-semibold text-ink"
           >
             Cancel
           </button>
@@ -148,7 +148,7 @@ export function PlaceHeader({
 
       {mode === "delete" && (
         <div className="flex flex-col gap-2 rounded-[12px] bg-danger-faint px-[14px] py-3">
-          <p className="m-0 text-[13px] leading-snug text-danger">
+          <p className="m-0 text-[14.5px] leading-snug text-danger">
             <b>Delete &ldquo;{name}&rdquo;?</b>{" "}
             {thingCount > 0
               ? `Its ${thingCount} ${thingCount === 1 ? "thing becomes" : "things become"} unassigned. `
@@ -162,14 +162,14 @@ export function PlaceHeader({
               type="button"
               onClick={remove}
               disabled={busy}
-              className="cursor-pointer rounded-lg border-none bg-[#b0643f] px-3 py-1.5 text-[13px] font-semibold text-white disabled:opacity-60"
+              className="cursor-pointer rounded-lg border-none bg-[#b0643f] px-3 py-1.5 text-[14.5px] font-semibold text-white disabled:opacity-60"
             >
               {busy ? "Deleting…" : "Delete"}
             </button>
             <button
               type="button"
               onClick={() => setMode("view")}
-              className="cursor-pointer rounded-lg border border-border bg-card px-3 py-1.5 text-[13px] font-semibold text-ink"
+              className="cursor-pointer rounded-lg border border-border bg-card px-3 py-1.5 text-[14.5px] font-semibold text-ink"
             >
               Keep
             </button>

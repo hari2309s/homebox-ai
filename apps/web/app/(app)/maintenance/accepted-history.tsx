@@ -36,7 +36,7 @@ function dayOf(iso: string): string {
 function StatusChip({ entry }: { entry: AcceptedSuggestion }) {
   if (entry.status === "done") {
     return (
-      <span className="flex-none whitespace-nowrap rounded-full bg-selected px-2 py-[3px] font-mono text-[10px] text-moss-ink">
+      <span className="flex-none whitespace-nowrap rounded-full bg-selected px-2 py-[3px] font-mono text-[11.5px] text-moss-ink">
         DONE{entry.completedAt ? ` · ${dayOf(entry.completedAt).toUpperCase()}` : ""}
       </span>
     );
@@ -44,7 +44,7 @@ function StatusChip({ entry }: { entry: AcceptedSuggestion }) {
   const overdue = entry.dueDate < toDateKey(new Date());
   return (
     <span
-      className={`flex-none whitespace-nowrap rounded-full px-2 py-[3px] font-mono text-[10px] ${overdue ? "bg-danger-soft text-danger-ink" : "bg-surface-soft text-body"}`}
+      className={`flex-none whitespace-nowrap rounded-full px-2 py-[3px] font-mono text-[11.5px] ${overdue ? "bg-danger-soft text-danger-ink" : "bg-surface-soft text-body"}`}
     >
       {overdue ? "OVERDUE" : "DUE"} · {shortDate(entry.dueDate).toUpperCase()}
     </span>
@@ -62,13 +62,13 @@ export function AcceptedHistory({
   title?: string;
 }) {
   return (
-    <section aria-label="Accepted suggestions" className="rounded-[14px] border border-border bg-card">
-      <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[10px] text-muted">
+    <section aria-label="Accepted suggestions" className="panel rounded-[22px] ">
+      <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[11.5px] text-muted">
         <span>{title}</span>
         <span>{entries.length}</span>
       </div>
       {entries.length === 0 ? (
-        <p className="m-0 px-[14px] py-3 text-[13px] text-muted">
+        <p className="m-0 px-[14px] py-3 text-[14.5px] text-muted">
           Suggestions you add as reminders will show up here.
         </p>
       ) : (
@@ -80,18 +80,18 @@ export function AcceptedHistory({
             >
               <span
                 title={assigneeLabel(entry.assignedToUserId, householdUsers)}
-                className="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[11px] font-bold text-white"
+                className="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[12.5px] font-bold text-white"
                 style={{ background: colorForAssignee(entry.assignedToUserId) }}
               >
                 {assigneeInitial(entry.assignedToUserId, householdUsers)}
               </span>
               <span className="min-w-0 flex-1">
                 <span
-                  className={`block truncate text-[14px] font-medium ${entry.status === "done" ? "text-muted line-through" : "text-ink"}`}
+                  className={`block truncate text-[15px] font-medium ${entry.status === "done" ? "text-muted line-through" : "text-ink"}`}
                 >
                   {entry.title}
                 </span>
-                <span className="mt-px block text-[12px] leading-snug text-muted">
+                <span className="mt-px block text-[13.5px] leading-snug text-muted">
                   {entry.itemId && entry.itemName ? (
                     <Link href={`/items/${entry.itemId}`} className="text-body no-underline hover:underline">
                       {entry.itemName}

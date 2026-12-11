@@ -60,28 +60,31 @@ const ItemRow = memo(function ItemRow({
       onClick={(event) => onSelect(item.id, event)}
       aria-current={selected ? "true" : undefined}
       data-item-id={item.id}
-      className={`flex items-center gap-3 border-b border-border/40 py-[10px] no-underline last:border-b-0 lg:px-3 lg:py-[9px] lg:hover:bg-selected-soft ${
+      className={`flex items-center gap-3 border-b border-border/40 py-[10px] no-underline last:border-b-0 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] lg:gap-4 lg:px-4 lg:py-2.5 lg:hover:bg-selected-soft ${
         selected ? "lg:bg-selected-soft lg:shadow-[inset_3px_0_0_var(--color-accent)]" : ""
       } ${navigating ? "opacity-60" : ""}`}
     >
       <div
-        className="h-[44px] w-[44px] shrink-0 rounded-[10px] lg:h-10 lg:w-10 lg:rounded-[9px]"
+        className="h-[44px] w-[44px] shrink-0 rounded-[10px] lg:hidden"
         style={{ backgroundImage: stripeFor(group.zoneIndex) }}
       />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-[15px] font-medium text-ink lg:text-[14px]">
+      <div className="flex min-w-0 flex-1 flex-col lg:flex-row lg:items-center lg:gap-2.5">
+        <span className="hidden h-2 w-2 shrink-0 rounded-full lg:inline-block" style={{ background: group.color }} />
+        <span className="truncate text-[15px] font-medium text-ink lg:font-normal">
           {item.name}
-          {item.archived && <span className="ml-2 text-[11px] font-semibold text-muted">archived</span>}
+          {item.archived && <span className="ml-2 text-[12.5px] font-semibold text-muted">archived</span>}
         </span>
-        <span className="flex items-center gap-[6px] text-xs text-muted">
-          <span className="hidden h-[7px] w-[7px] rounded-[2px] lg:inline-block" style={{ background: group.color }} />
+        <span className="truncate text-[13.5px] text-muted lg:hidden">
           {locationName ?? (group.zoneId ? "" : "No location")}
         </span>
       </div>
+      <span className="hidden truncate text-[15px] text-body lg:block">
+        {locationName ?? (group.zoneId ? group.zoneName : "No location")}
+      </span>
       {navigating ? (
         <WalkingDots size={5} className="shrink-0" />
       ) : (
-        price && <span className="shrink-0 font-mono text-xs text-body">{price}</span>
+        <span className="shrink-0 font-mono text-[13.5px] text-muted lg:text-right">{price ?? ""}</span>
       )}
     </Link>
   );
@@ -192,17 +195,22 @@ export function ItemList({ groups, locationNameById, selectedId, onSelect }: Ite
   }
 
   return (
-    <div className="flex flex-col gap-[6px] pb-4 lg:gap-0 lg:overflow-hidden lg:rounded-[14px] lg:border lg:border-border lg:bg-card lg:py-[2px]">
+    <div className="flex flex-col gap-[6px] pb-4 lg:gap-0 lg:overflow-hidden lg:panel lg:rounded-[22px]">
+      <div className="hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] gap-4 border-b border-border px-4 py-3 font-mono text-[11.5px] tracking-[0.08em] text-muted uppercase lg:grid">
+        <span>Thing</span>
+        <span>Where</span>
+        <span className="text-right">Price</span>
+      </div>
       {groups.map((group) => (
         <div key={group.zoneId ?? "unassigned"} className="flex flex-col gap-[6px] lg:gap-0">
           <div className="flex items-center gap-2 px-1 lg:hidden">
             <span className="h-[10px] w-[10px] rounded-[3px]" style={{ background: group.color }} />
             <span className="flex-1 text-sm font-semibold text-ink">{group.zoneName}</span>
-            <span className="font-mono text-[11px] text-muted">{group.items.length}</span>
+            <span className="font-mono text-[12.5px] text-muted">{group.items.length}</span>
           </div>
 
           {/* Desktop: simple rows in a card */}
-          <div className="hidden rounded-[14px] border border-border bg-card px-3 lg:block lg:rounded-none lg:border-0 lg:border-b lg:border-border/40 lg:bg-transparent lg:px-0 lg:last:border-b-0">
+          <div className="hidden lg:block lg:border-b lg:border-border/40 lg:last:border-b-0">
             {group.items.map((item) => (
               <ItemRow
                 key={item.id}
@@ -216,7 +224,7 @@ export function ItemList({ groups, locationNameById, selectedId, onSelect }: Ite
           </div>
 
           {/* Mobile: swipeable rows */}
-          <div className="overflow-hidden rounded-[14px] border border-border bg-card lg:hidden">
+          <div className="panel rounded-[22px] overflow-hidden lg:hidden">
             {group.items.map((item) => (
               <SwipeableItemRow
                 key={item.id}
@@ -237,12 +245,12 @@ export function ItemList({ groups, locationNameById, selectedId, onSelect }: Ite
       {/* Undo snackbar */}
       {undoItem && (
         <div className="flex items-center gap-[10px] rounded-[14px] bg-inverse px-[14px] py-[14px] lg:hidden">
-          <span className="flex-1 text-[14px] text-inverse-ink">
+          <span className="flex-1 text-[15px] text-inverse-ink">
             &ldquo;{undoItem.name}&rdquo; archived
           </span>
           <button
             type="button"
-            className="cursor-pointer border-none bg-transparent text-[14px] font-semibold text-accent"
+            className="cursor-pointer border-none bg-transparent text-[15px] font-semibold text-accent"
             onClick={async () => {
               const id = undoItem.id;
               setUndoItem(null);

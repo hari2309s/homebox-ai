@@ -22,7 +22,7 @@ export function PendingInviteBanner({
   return (
     <div
       role="status"
-      className="fixed inset-x-3 top-3 z-[90] mx-auto flex max-w-[560px] items-center gap-3 rounded-[14px] border border-border bg-card p-3 shadow-[8px_12px_24px_-10px_rgba(31,38,34,.35)] lg:left-[232px]"
+      className="panel rounded-[22px] fixed inset-x-3 top-3 z-[90] mx-auto flex max-w-[560px] items-center gap-3 p-3 shadow-[8px_12px_24px_-10px_rgba(31,38,34,.35)] lg:left-[232px]"
     >
       <span
         aria-hidden
@@ -30,13 +30,13 @@ export function PendingInviteBanner({
       >
         diversity_3
       </span>
-      <span className="min-w-0 flex-1 text-[13px] leading-snug text-body">
+      <span className="min-w-0 flex-1 text-[14.5px] leading-snug text-body">
         <b className="text-ink">You&apos;re invited to join {from}&apos;s household</b>
         {relationship ? ` as their ${relationship.toLowerCase()}` : ""}.
       </span>
       <Link
         href={href}
-        className="flex-none rounded-[9px] bg-accent px-3 py-[7px] text-[12px] font-semibold text-on-accent no-underline"
+        className="flex-none rounded-[9px] bg-accent px-3 py-[7px] text-[13.5px] font-semibold text-on-accent no-underline"
       >
         Review invite
       </Link>

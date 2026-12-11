@@ -15,7 +15,7 @@ export interface TaggedThing {
   stripe: string;
 }
 
-const BAR = "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] px-3 text-[13px] font-semibold";
+const BAR = "flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[9px] px-3 text-[14.5px] font-semibold";
 
 export function LabelPane({
   id,
@@ -109,7 +109,7 @@ export function LabelPane({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-accent">{summary}</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-accent">{summary}</span>
         <button
           type="button"
           onClick={() => setConfirming((c) => !c)}
@@ -135,21 +135,21 @@ export function LabelPane({
 
       {confirming && (
         <div className="flex items-center gap-3 rounded-[12px] bg-danger-faint px-[14px] py-3">
-          <p className="m-0 flex-1 text-[13px] text-danger">
+          <p className="m-0 flex-1 text-[14.5px] text-danger">
             <b>Delete &ldquo;{initialName}&rdquo;?</b> It comes off {things.length}{" "}
             {things.length === 1 ? "thing" : "things"}; the things stay.
           </p>
           <button
             type="button"
             onClick={remove}
-            className="cursor-pointer rounded-lg border-none bg-[#b0643f] px-3 py-1.5 text-[13px] font-semibold text-white"
+            className="cursor-pointer rounded-lg border-none bg-[#b0643f] px-3 py-1.5 text-[14.5px] font-semibold text-white"
           >
             Delete
           </button>
           <button
             type="button"
             onClick={() => setConfirming(false)}
-            className="cursor-pointer rounded-lg border border-border bg-card px-3 py-1.5 text-[13px] font-semibold text-ink"
+            className="cursor-pointer rounded-lg border border-border bg-card px-3 py-1.5 text-[14.5px] font-semibold text-ink"
           >
             Keep
           </button>
@@ -168,19 +168,19 @@ export function LabelPane({
             event.preventDefault();
             void save();
           }}
-          className="flex flex-col gap-3 rounded-[14px] border border-border bg-card px-4 pb-4 pt-1"
+          className="panel rounded-[22px] flex flex-col gap-3 px-4 pb-4 pt-1"
         >
           <h2 className="m-0 pt-[10px] font-serif text-[18px] font-normal text-ink">Edit label</h2>
           <label className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-body">Name</span>
+            <span className="text-[13.5px] font-semibold text-body">Name</span>
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="rounded-[10px] border border-border bg-card px-3 py-2 text-[14px] text-ink outline-none focus:border-2 focus:border-accent focus:shadow-[0_0_0_3px_var(--color-selected)]"
+              className="rounded-[10px] border border-border bg-card px-3 py-2 text-[15px] text-ink outline-none focus:border-2 focus:border-accent focus:shadow-[0_0_0_3px_var(--color-selected)]"
             />
           </label>
           <fieldset className="m-0 flex flex-col gap-[6px] border-none p-0">
-            <legend className="mb-[6px] p-0 text-[12px] font-semibold text-body">Colour</legend>
+            <legend className="mb-[6px] p-0 text-[13.5px] font-semibold text-body">Colour</legend>
             <div className="grid grid-cols-6 gap-2" role="radiogroup" aria-label="Colour">
               {LABEL_SWATCHES.map((swatch) => {
                 const active = swatch.bg.toLowerCase() === color.toLowerCase();
@@ -204,15 +204,15 @@ export function LabelPane({
               })}
             </div>
             {isCustom && (
-              <span className="text-[11px] text-muted">
+              <span className="text-[12.5px] text-muted">
                 This label uses an older custom colour. Pick a tint to switch.
               </span>
             )}
           </fieldset>
           <div className="flex items-center gap-[10px]">
-            <span className="text-[12px] font-semibold text-body">Preview</span>
+            <span className="text-[13.5px] font-semibold text-body">Preview</span>
             <span
-              className="rounded-full px-3 py-[5px] text-[13px] font-semibold"
+              className="rounded-full px-3 py-[5px] text-[14.5px] font-semibold"
               style={{ background: chip.bg, color: chip.ink }}
             >
               {name.trim() || "Label"}
@@ -220,25 +220,25 @@ export function LabelPane({
           </div>
         </form>
 
-        <div className="rounded-[14px] border border-border bg-card px-[14px] pt-1">
+        <div className="panel rounded-[22px] px-[14px] pt-1">
           <h2 className="m-0 pb-1 pt-[10px] font-serif text-[18px] font-normal text-ink">Tagged things</h2>
           {removed && (
             <div
               role="status"
-              className="mb-1 flex items-center gap-2 rounded-[10px] bg-inverse px-3 py-2 text-[12px] text-inverse-ink"
+              className="mb-1 flex items-center gap-2 rounded-[10px] bg-inverse px-3 py-2 text-[13.5px] text-inverse-ink"
             >
               <span className="min-w-0 flex-1 truncate">Removed from {removed.name}</span>
               <button
                 type="button"
                 onClick={undo}
-                className="cursor-pointer border-none bg-transparent p-0 text-[12px] font-semibold text-[#9cc68f]"
+                className="cursor-pointer border-none bg-transparent p-0 text-[13.5px] font-semibold text-[#9cc68f]"
               >
                 Undo
               </button>
             </div>
           )}
           {things.length === 0 ? (
-            <p className="m-0 pb-3 pt-1 text-[13px] text-muted">
+            <p className="m-0 pb-3 pt-1 text-[14.5px] text-muted">
               Nothing has this label yet. Add it from a thing&apos;s details.
             </p>
           ) : (
@@ -249,8 +249,8 @@ export function LabelPane({
               >
                 <span className="h-8 w-8 flex-none rounded-lg" style={{ backgroundImage: thing.stripe }} />
                 <Link href={`/items?selected=${thing.id}`} className="min-w-0 flex-1 no-underline">
-                  <span className="block truncate text-[13px] font-medium text-ink">{thing.name}</span>
-                  <span className="block truncate text-[11px] text-muted">{thing.place}</span>
+                  <span className="block truncate text-[14.5px] font-medium text-ink">{thing.name}</span>
+                  <span className="block truncate text-[12.5px] text-muted">{thing.place}</span>
                 </Link>
                 <button
                   type="button"

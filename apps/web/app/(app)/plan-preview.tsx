@@ -72,7 +72,7 @@ export function PlanPreview({
             >
               <PlaceShape kind={place.kind} shape={place.shape} w={place.rect.w} h={place.rect.h} radius={14} />
               <span
-                className={`absolute left-2 top-[6px] right-2 truncate font-mono text-[10px] ${LABEL_INK[place.kind] ?? "text-body"}`}
+                className={`absolute left-2 top-[6px] right-2 truncate font-mono text-[11.5px] ${LABEL_INK[place.kind] ?? "text-body"}`}
               >
                 {place.name.toUpperCase()}
               </span>
@@ -90,7 +90,7 @@ export function PlanPreview({
       </div>
       <Link
         href="/"
-        className="absolute bottom-3 right-3 z-40 flex items-center gap-1 rounded-[9px] border border-border bg-card px-[10px] py-[6px] text-[12px] font-semibold text-ink no-underline"
+        className="absolute bottom-3 right-3 z-40 flex items-center gap-1 rounded-[9px] border border-border bg-card px-[10px] py-[6px] text-[13.5px] font-semibold text-ink no-underline"
       >
         <span aria-hidden className="material-symbols-rounded text-[16px]">
           map

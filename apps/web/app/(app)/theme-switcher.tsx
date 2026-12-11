@@ -156,7 +156,7 @@ export function ThemeSwitcher({ variant = "full" }: { variant?: "compact" | "ful
             title={compact ? `${option.label} theme` : undefined}
             onClick={(event) => choose(option.value, event)}
             className={`relative flex cursor-pointer items-center justify-center gap-[6px] rounded-[8px] border-none bg-transparent font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent ${
-              compact ? "h-8 text-[12px]" : "h-10 text-[13px]"
+              compact ? "h-8 text-[13.5px]" : "h-10 text-[14.5px]"
             } ${active ? "text-ink" : "text-muted hover:text-ink"}`}
           >
             {active && (

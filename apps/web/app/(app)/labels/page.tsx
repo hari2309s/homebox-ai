@@ -54,8 +54,8 @@ export default async function LabelsPage({ searchParams }: { searchParams: Promi
       <div data-full-bleed className="hidden h-full lg:flex">
         <div className="flex w-[clamp(440px,34vw,560px)] flex-none flex-col gap-3 border-r border-border px-5 pt-6">
           <div>
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Labels</h1>
-            <div className="mt-1 font-mono text-[10px] text-muted">
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Labels</h1>
+            <div className="mt-1 font-mono text-[11.5px] text-muted">
               {labels.length} {labels.length === 1 ? "LABEL" : "LABELS"} · CUT ACROSS PLACES
             </div>
           </div>
@@ -72,14 +72,14 @@ export default async function LabelsPage({ searchParams }: { searchParams: Promi
               required
               placeholder="New label…"
               aria-label="New label name"
-              className="h-10 min-w-0 flex-1 border-none bg-transparent text-[14px] text-ink outline-none placeholder:text-muted"
+              className="h-10 min-w-0 flex-1 border-none bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
             />
           </form>
           <div className="min-h-0 flex-1 overflow-y-auto pb-6">
             {sortedLabels.length === 0 ? (
-              <p className="m-0 px-1 text-[13px] text-muted">No labels yet. Type a name above and press Enter.</p>
+              <p className="m-0 px-1 text-[14.5px] text-muted">No labels yet. Type a name above and press Enter.</p>
             ) : (
-              <div className="overflow-hidden rounded-[14px] border border-border bg-card py-[2px]">
+              <div className="panel rounded-[22px] overflow-hidden py-[2px]">
                 {sortedLabels.map((label) => {
                   const chip = labelChip(label.color);
                   const isActive = label.id === active?.id;
@@ -97,13 +97,13 @@ export default async function LabelsPage({ searchParams }: { searchParams: Promi
                       }`}
                     >
                       <span
-                        className="truncate rounded-full px-[10px] py-1 text-[12px] font-semibold"
+                        className="truncate rounded-full px-[10px] py-1 text-[13.5px] font-semibold"
                         style={{ background: chip.bg, color: chip.ink }}
                       >
                         {label.name}
                       </span>
                       <span className="flex-1" />
-                      <span className="font-mono text-[12px] text-body">{countByLabel.get(label.id) ?? 0}</span>
+                      <span className="font-mono text-[13.5px] text-body">{countByLabel.get(label.id) ?? 0}</span>
                     </Link>
                   );
                 })}
@@ -129,7 +129,7 @@ export default async function LabelsPage({ searchParams }: { searchParams: Promi
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
               <div className="font-serif text-[24px] text-ink">No labels yet</div>
-              <p className="m-0 max-w-sm text-[13px] text-muted">
+              <p className="m-0 max-w-sm text-[14.5px] text-muted">
                 Labels cut across places, like Outdoor, Kids or Warranty.
               </p>
             </div>
@@ -139,7 +139,7 @@ export default async function LabelsPage({ searchParams }: { searchParams: Promi
 
       <div data-scroll-container className="flex h-full flex-col overflow-y-auto lg:hidden">
         <div className="flex flex-col gap-3 p-4">
-          <div className="px-1 font-mono text-[11px] tracking-wide text-muted">
+          <div className="px-1 font-mono text-[12.5px] tracking-wide text-muted">
             {labels.length} LABEL{labels.length === 1 ? "" : "S"} · TAP TO EDIT
           </div>
           <LabelList labels={labels} />

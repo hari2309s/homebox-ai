@@ -35,7 +35,7 @@ export function LabelList({ labels }: { labels: LabelRecord[] }) {
   }
 
   return (
-    <div className="rounded-[14px] border border-border bg-card p-4 shadow-card">
+    <div className="panel rounded-[22px] p-4">
       <div className="flex flex-wrap gap-2">
         {labels.map((label) => (
           <LabelChip key={label.id} label={label} />
@@ -74,7 +74,7 @@ function LabelChip({ label }: { label: LabelRecord }) {
     return (
       <div className="flex w-full flex-col gap-2">
         <div className="rounded-[14px] border-2 border-accent bg-selected-soft p-[10px]">
-          <div className="font-mono text-[10px] text-accent">EDITING</div>
+          <div className="font-mono text-[11.5px] text-accent">EDITING</div>
           <form
             action={async (formData) => {
               setError(null);
@@ -135,7 +135,7 @@ function LabelChip({ label }: { label: LabelRecord }) {
     <button
       type="button"
       onClick={() => setEditing(true)}
-      className="flex cursor-pointer items-center gap-[7px] rounded-full border-none py-[7px] pl-3 pr-2 text-[14px] font-semibold"
+      className="flex cursor-pointer items-center gap-[7px] rounded-full border-none py-[7px] pl-3 pr-2 text-[15px] font-semibold"
       style={{ background: chipBg, color: label.color ? textColor : "#1f2622" }}
     >
       {label.color && (
@@ -149,7 +149,7 @@ function LabelChip({ label }: { label: LabelRecord }) {
           setConfirmOpen(true);
         }}
       >
-        <span className="material-symbols-rounded text-[14px]">close</span>
+        <span className="material-symbols-rounded text-[15px]">close</span>
       </span>
       <ConfirmDialog
         open={confirmOpen}

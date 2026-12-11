@@ -446,6 +446,15 @@ body {
   backdrop-filter: blur(14px) saturate(1.15);
 }
 
+/* App cards: the landing's frosted look without the blur (app pages sit on a plain surface). */
+@utility panel {
+  background: color-mix(in srgb, var(--color-card) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-card) 60%, var(--color-border));
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, white 45%, transparent) inset,
+    0 18px 40px -26px rgba(31, 38, 34, 0.3);
+}
+
 @keyframes welcome-caret {
   50% {
     opacity: 0;

@@ -746,7 +746,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
           role="radio"
           aria-checked={planView === value}
           onClick={() => setPlanView(value)}
-          className={`flex cursor-pointer items-center gap-1 rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+          className={`flex cursor-pointer items-center gap-1 rounded-[8px] border-none px-[9px] py-[5px] text-[13.5px] font-semibold ${
             planView === value ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
           }`}
         >
@@ -794,7 +794,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
               style={screen({ x: 0, y: 0, w: PLOT_W, h: PLOT_H })}
             />
             <div
-              className="pointer-events-none absolute flex items-center border-t border-border bg-(--plan-front) px-[18px] font-mono text-[10px] text-muted"
+              className="pointer-events-none absolute flex items-center border-t border-border bg-(--plan-front) px-[18px] font-mono text-[11.5px] text-muted"
               style={screen({ x: 0, y: PLOT_H, w: PLOT_W, h: FRONT_H })}
             >
               FRONT · STREET
@@ -829,7 +829,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                   )}
                   {showLabel && labelAt === "inside" && (
                     <span
-                      className={`pointer-events-none absolute left-[10px] top-2 right-2 font-mono text-[10px] leading-tight ${ink}`}
+                      className={`pointer-events-none absolute left-[10px] top-2 right-2 font-mono text-[11.5px] leading-tight ${ink}`}
                     >
                       <span className="block truncate">{label}</span>
                       {box.height > 48 && box.width > 50 && <b className="font-sans text-[18px] text-ink">{count}</b>}
@@ -837,7 +837,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                   )}
                   {showLabel && labelAt === "center" && (
                     <span
-                      className={`pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center font-mono text-[10px] ${ink} ${
+                      className={`pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center font-mono text-[11.5px] ${ink} ${
                         place.shape === "triangle" ? "pt-[30%]" : ""
                       }`}
                     >
@@ -848,20 +848,20 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                   )}
                   {labelAt === "above" && (
                     <span
-                      className={`pointer-events-none absolute -top-[18px] left-0 max-w-full truncate font-mono text-[10px] ${ink}`}
+                      className={`pointer-events-none absolute -top-[18px] left-0 max-w-full truncate font-mono text-[11.5px] ${ink}`}
                     >
                       {label} · {count}
                     </span>
                   )}
                   {labelAt === "below" && box.width > 24 && (
                     <span
-                      className={`pointer-events-none absolute left-0 top-full mt-[6px] w-max max-w-[160px] truncate font-mono text-[10px] ${ink}`}
+                      className={`pointer-events-none absolute left-0 top-full mt-[6px] w-max max-w-[160px] truncate font-mono text-[11.5px] ${ink}`}
                     >
                       {label} · {count}
                     </span>
                   )}
                   {alertIds.has(place.id) && (
-                    <span className="pointer-events-none absolute -right-[13px] top-1/3 flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#b0643f] font-mono text-[12px] text-white shadow-[0_0_0_3px_var(--color-card)]">
+                    <span className="pointer-events-none absolute -right-[13px] top-1/3 flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#b0643f] font-mono text-[13.5px] text-white shadow-[0_0_0_3px_var(--color-card)]">
                       !
                     </span>
                   )}
@@ -907,7 +907,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                       className={`block h-[18px] w-[18px] cursor-pointer rounded-full bg-accent shadow-[0_0_0_3px_var(--color-card)] ${selected ? "outline outline-2 outline-offset-[5px] outline-accent" : ""}`}
                     />
                     <span
-                      className={`pointer-events-none absolute left-[14px] top-[-22px] w-max max-w-[180px] truncate rounded-md bg-card px-[6px] py-[2px] text-[11px] font-semibold text-ink shadow-[0_1px_3px_rgba(31,38,34,.2)] ${
+                      className={`pointer-events-none absolute left-[14px] top-[-22px] w-max max-w-[180px] truncate rounded-md bg-card px-[6px] py-[2px] text-[12.5px] font-semibold text-ink shadow-[0_1px_3px_rgba(31,38,34,.2)] ${
                         selected || s > 1.4 ? "block" : "hidden group-hover:block"
                       }`}
                     >
@@ -969,7 +969,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                 role="radio"
                 aria-checked={floor === f}
                 onClick={() => setFloor(f)}
-                className={`cursor-pointer rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+                className={`cursor-pointer rounded-[8px] border-none px-[9px] py-[5px] text-[13.5px] font-semibold ${
                   floor === f ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
                 }`}
               >
@@ -984,7 +984,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                 setFloor(next);
               }}
               title="Add a floor, then draw its rooms inside the building"
-              className="flex cursor-pointer items-center gap-[2px] rounded-[8px] border-none bg-transparent px-[8px] py-[5px] text-[12px] font-semibold text-muted hover:text-ink"
+              className="flex cursor-pointer items-center gap-[2px] rounded-[8px] border-none bg-transparent px-[8px] py-[5px] text-[13.5px] font-semibold text-muted hover:text-ink"
             >
               <span aria-hidden className="material-symbols-rounded text-[16px]">
                 add
@@ -1031,7 +1031,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
               }}
               aria-pressed={tool === value}
               title={`${label} (${key})`}
-              className={`flex cursor-pointer items-center gap-1 rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+              className={`flex cursor-pointer items-center gap-1 rounded-[8px] border-none px-[9px] py-[5px] text-[13.5px] font-semibold ${
                 tool === value ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
               }`}
             >
@@ -1079,7 +1079,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
         {unsavedCount > 0 && (
           <div
             data-plan-ui
-            className={`absolute left-3 top-[54px] z-[80] items-center gap-2 sm:left-auto ${tool === "place" ? "hidden sm:flex" : "flex"} sm:right-3 sm:top-3 rounded-[10px] border border-border bg-card py-[5px] pl-3 pr-[5px] text-[12px] text-body shadow-[0_1px_3px_rgba(31,38,34,.12)]`}
+            className={`absolute left-3 top-[54px] z-[80] items-center gap-2 sm:left-auto ${tool === "place" ? "hidden sm:flex" : "flex"} sm:right-3 sm:top-3 rounded-[10px] border border-border bg-card py-[5px] pl-3 pr-[5px] text-[13.5px] text-body shadow-[0_1px_3px_rgba(31,38,34,.12)]`}
           >
             <span className="hidden sm:inline">
               {unsavedCount} {unsavedCount === 1 ? "place" : "places"} in a suggested spot
@@ -1087,7 +1087,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
             <button
               type="button"
               onClick={keepLayout}
-              className="cursor-pointer rounded-[8px] border-none bg-accent px-[10px] py-[5px] text-[12px] font-semibold text-on-accent"
+              className="cursor-pointer rounded-[8px] border-none bg-accent px-[10px] py-[5px] text-[13.5px] font-semibold text-on-accent"
             >
               Keep layout
             </button>
@@ -1097,7 +1097,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
         {(tool !== "select" || places.length === 0) && !draft && (
           <div
             data-plan-ui
-            className="pointer-events-none absolute bottom-3 left-3 z-[80] max-w-[70%] rounded-[10px] bg-inverse px-3 py-2 text-[12px] leading-snug text-inverse-ink"
+            className="pointer-events-none absolute bottom-3 left-3 z-[80] max-w-[70%] rounded-[10px] bg-inverse px-3 py-2 text-[13.5px] leading-snug text-inverse-ink"
           >
             {tool === "place"
               ? "Drag to draw a place. Draw inside a zone to nest it there."
@@ -1111,7 +1111,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
           <div
             data-plan-ui
             role="status"
-            className="pointer-events-none absolute bottom-3 left-3 z-[85] rounded-[10px] bg-inverse px-3 py-2 text-[12px] text-inverse-ink"
+            className="pointer-events-none absolute bottom-3 left-3 z-[85] rounded-[10px] bg-inverse px-3 py-2 text-[13.5px] text-inverse-ink"
           >
             {notice}
           </div>
@@ -1121,7 +1121,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
           <div
             data-plan-ui
             role="alert"
-            className="absolute bottom-3 left-3 z-[90] flex items-center gap-2 rounded-[10px] bg-danger-soft py-2 pl-3 pr-2 text-[12px] text-danger-ink"
+            className="absolute bottom-3 left-3 z-[90] flex items-center gap-2 rounded-[10px] bg-danger-soft py-2 pl-3 pr-2 text-[13.5px] text-danger-ink"
           >
             {error}
             <button
@@ -1175,7 +1175,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
             onKeyDown={(event) => {
               if (event.key === "Escape") setDraft(null);
             }}
-            className="absolute z-[90] flex w-[260px] flex-col gap-[10px] rounded-[14px] border border-border bg-card p-3 shadow-[8px_12px_24px_-10px_rgba(31,38,34,.4)]"
+            className="panel rounded-[22px] absolute z-[90] flex w-[260px] flex-col gap-[10px] p-3 shadow-[8px_12px_24px_-10px_rgba(31,38,34,.4)]"
             style={{
               left: Math.max(8, Math.min(size.w - 268, draftAnchor.left + draftAnchor.width + 12)),
               top: Math.max(8, Math.min(size.h - (draft.type === "place" ? 272 : 150), draftAnchor.top)),
@@ -1185,7 +1185,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
               <div className="font-serif text-[18px] leading-tight text-ink">
                 {draft.type === "place" ? "New place" : "New thing"}
               </div>
-              <div className="truncate font-mono text-[10px] text-accent">
+              <div className="truncate font-mono text-[11.5px] text-accent">
                 {draftParent
                   ? `${draft.type === "place" ? "INSIDE" : "IN"} ${draftParent.name.toUpperCase()}`
                   : draft.type === "place"
@@ -1199,7 +1199,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
               onChange={(event) => setDraftName(event.target.value)}
               placeholder={draft.type === "place" ? "e.g. Greenhouse" : "e.g. Hedge trimmer"}
               aria-label={draft.type === "place" ? "Place name" : "Thing name"}
-              className="h-10 rounded-[10px] border border-border bg-card px-3 text-[14px] text-ink outline-none focus:border-2 focus:border-accent"
+              className="h-10 rounded-[10px] border border-border bg-card px-3 text-[15px] text-ink outline-none focus:border-2 focus:border-accent"
             />
             {draft.type === "place" && (
               <div className="flex flex-wrap gap-[6px]" role="radiogroup" aria-label="Kind of place">
@@ -1215,13 +1215,13 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
                       onClick={() =>
                         setDraft({ ...draft, kind, shape: drawShape ?? defaultShape(kind) })
                       }
-                      className={`flex cursor-pointer items-center gap-1 rounded-full px-[10px] py-1 text-[12px] font-semibold ${
+                      className={`flex cursor-pointer items-center gap-1 rounded-full px-[10px] py-1 text-[13.5px] font-semibold ${
                         active
                           ? "border border-transparent bg-selected text-ink"
                           : "border border-border bg-card text-body"
                       }`}
                     >
-                      <span aria-hidden className="material-symbols-rounded text-[14px]">
+                      <span aria-hidden className="material-symbols-rounded text-[15px]">
                         {meta.icon}
                       </span>
                       {meta.label}
@@ -1256,14 +1256,14 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
               <button
                 type="submit"
                 disabled={busy}
-                className="flex-1 cursor-pointer rounded-[10px] border-none bg-accent py-[9px] text-[13px] font-semibold text-on-accent disabled:opacity-60"
+                className="flex-1 cursor-pointer rounded-[10px] border-none bg-accent py-[9px] text-[14.5px] font-semibold text-on-accent disabled:opacity-60"
               >
                 {busy ? "Adding…" : draft.type === "place" ? "Add place" : "Add to inventory"}
               </button>
               <button
                 type="button"
                 onClick={() => setDraft(null)}
-                className="cursor-pointer rounded-[10px] border border-border bg-card px-3 text-[13px] font-semibold text-ink"
+                className="cursor-pointer rounded-[10px] border border-border bg-card px-3 text-[14.5px] font-semibold text-ink"
               >
                 Cancel
               </button>

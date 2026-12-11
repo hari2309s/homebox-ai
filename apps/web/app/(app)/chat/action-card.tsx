@@ -80,7 +80,7 @@ export function ActionCard({ action, onConfirm, onCancel }: ActionCardProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[14px] border border-border bg-card shadow-[8px_12px_24px_-16px_rgba(0,0,0,.25)]">
+    <div className="panel rounded-[22px] overflow-hidden shadow-[8px_12px_24px_-16px_rgba(0,0,0,.25)]">
       {/* Body */}
       <div className="flex items-center gap-[10px] px-3 py-[10px]">
         <span
@@ -90,19 +90,19 @@ export function ActionCard({ action, onConfirm, onCancel }: ActionCardProps) {
           <span className="material-symbols-rounded text-[20px]">{meta.icon}</span>
         </span>
         <div className="min-w-0 flex-1">
-          <div className="text-[14px] font-semibold text-ink">{action.summary}</div>
-          <div className="font-mono text-[10px] text-muted">{meta.label}</div>
+          <div className="text-[15px] font-semibold text-ink">{action.summary}</div>
+          <div className="font-mono text-[11.5px] text-muted">{meta.label}</div>
         </div>
       </div>
 
       {/* Footer */}
       <div className="flex items-center gap-[6px] border-t border-border/60 bg-surface-soft px-3 py-2">
-        <span className="flex-1 text-[13px] text-muted">Confirm?</span>
+        <span className="flex-1 text-[14.5px] text-muted">Confirm?</span>
         <TapButton
           type="button"
           onClick={onCancel}
           disabled={pending}
-          className="cursor-pointer rounded-lg border border-border bg-card px-[10px] py-[6px] text-[13px] font-semibold text-ink disabled:opacity-60"
+          className="cursor-pointer rounded-lg border border-border bg-card px-[10px] py-[6px] text-[14.5px] font-semibold text-ink disabled:opacity-60"
         >
           Cancel
         </TapButton>
@@ -110,7 +110,7 @@ export function ActionCard({ action, onConfirm, onCancel }: ActionCardProps) {
           type="button"
           onClick={handleConfirm}
           disabled={pending}
-          className="flex cursor-pointer items-center gap-1 rounded-lg border-none bg-accent px-[10px] py-[7px] text-[13px] font-semibold text-on-accent disabled:opacity-60"
+          className="flex cursor-pointer items-center gap-1 rounded-lg border-none bg-accent px-[10px] py-[7px] text-[14.5px] font-semibold text-on-accent disabled:opacity-60"
         >
           {pending ? <WalkingDots size={5} /> : meta.confirmLabel}
         </TapButton>

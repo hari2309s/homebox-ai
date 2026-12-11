@@ -75,7 +75,7 @@ function PhotoPanel({
     <div className="flex w-[400px] flex-none flex-col gap-3 border-r border-border px-5 py-6 box-border">
       <div>
         <div className="font-serif text-[30px] leading-none text-ink">{spaceName || "Room scan"}</div>
-        <div className="mt-1 truncate font-mono text-[10px] font-semibold text-muted">
+        <div className="mt-1 truncate font-mono text-[11.5px] font-semibold text-muted">
           {fileName.toUpperCase()} · ROOM PHOTO
         </div>
       </div>
@@ -108,7 +108,7 @@ function PhotoPanel({
               onMouseLeave={() => onHover(null)}
             >
               <span
-                className="absolute -left-[11px] -top-[11px] flex h-[22px] w-[22px] items-center justify-center rounded-full font-mono text-[10px] text-on-accent shadow-[0_0_0_2px_var(--color-card)]"
+                className="absolute -left-[11px] -top-[11px] flex h-[22px] w-[22px] items-center justify-center rounded-full font-mono text-[11.5px] text-on-accent shadow-[0_0_0_2px_var(--color-card)]"
                 style={{
                   background: row.confidence === "unsure" ? "var(--color-warn)" : row.included ? "var(--color-accent)" : "var(--color-muted)",
                 }}
@@ -116,7 +116,7 @@ function PhotoPanel({
                 {row.index + 1}
               </span>
               {isActive && (
-                <span className="absolute -left-[2px] top-[calc(100%+6px)] whitespace-nowrap rounded-[6px] bg-ink px-2 py-1 font-mono text-[10px] font-semibold text-surface">
+                <span className="absolute -left-[2px] top-[calc(100%+6px)] whitespace-nowrap rounded-[6px] bg-ink px-2 py-1 font-mono text-[11.5px] font-semibold text-surface">
                   {row.name.toUpperCase()} · {(row.suggestedLocation || "ROOM").toUpperCase()}
                 </span>
               )}
@@ -126,7 +126,7 @@ function PhotoPanel({
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-2 font-mono text-[10px] text-muted">
+      <div className="flex items-center gap-2 font-mono text-[11.5px] text-muted">
         <span className="flex items-center gap-1">
           <span className="h-[9px] w-3 rounded-[3px] border-2 border-accent" />FOUND
         </span>
@@ -137,9 +137,9 @@ function PhotoPanel({
         <span>HOVER A ROW OR BOX</span>
       </div>
 
-      <div className="flex items-start gap-[10px] rounded-[14px] border border-border bg-card p-[11px_12px]">
+      <div className="panel rounded-[22px] flex items-start gap-[10px] p-[11px_12px]">
         <span aria-hidden className="material-symbols-rounded text-accent">stacks</span>
-        <span className="flex-1 text-[13px] leading-[1.45] text-body">
+        <span className="flex-1 text-[14.5px] leading-[1.45] text-body">
           Boxes that overlap are stacked with a 4px offset. Click a stack to fan it out.
         </span>
       </div>
@@ -288,8 +288,8 @@ export function RoomScanDesktop({
       <div className="flex h-full min-h-[640px] flex-col gap-4 px-7 py-6">
         <div className="flex items-end gap-[10px]">
           <div className="min-w-0 flex-1">
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Scan a room</h1>
-            <div className="mt-1 font-mono text-[10px] text-muted">STEP 1 OF 4 · ONE PHOTO, MANY THINGS</div>
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Scan a room</h1>
+            <div className="mt-1 font-mono text-[11.5px] text-muted">STEP 1 OF 4 · ONE PHOTO, MANY THINGS</div>
           </div>
           <StepPills steps={["Photo", "Scanning", "Select", "Done"]} current={0} />
         </div>
@@ -306,11 +306,11 @@ export function RoomScanDesktop({
             hint="A wide shot works best. Get the whole space in frame."
             onFile={analyze}
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-[18px] rounded-[20px] border border-border bg-card p-7">
+          <div className="panel rounded-[22px] flex min-w-0 flex-1 flex-col gap-[18px] p-7">
             <div className="max-w-[420px] font-serif text-[22px] leading-[1.25] text-ink">
               We&apos;ll find every item we can see, and you pick which ones to add.
             </div>
-            <div className="max-w-[460px] text-[14px] leading-[1.55] text-muted">
+            <div className="max-w-[460px] text-[15px] leading-[1.55] text-muted">
               Each find gets a numbered pin on your photo and a row here. Untick what you don&apos;t want, fix any names, choose where they live, and add them all at once.
             </div>
             <div className="mt-2 flex flex-col gap-[14px]">
@@ -336,8 +336,8 @@ export function RoomScanDesktop({
       <div className="flex h-full min-h-[640px] flex-col gap-4 px-7 py-6">
         <div className="flex items-end gap-[10px]">
           <div className="min-w-0 flex-1">
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Scan a room</h1>
-            <div className="mt-1 truncate font-mono text-[10px] text-muted">
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Scan a room</h1>
+            <div className="mt-1 truncate font-mono text-[11.5px] text-muted">
               STEP 2 OF 4 · SCANNING {(file?.name ?? "ROOM").toUpperCase()}
             </div>
           </div>
@@ -351,7 +351,7 @@ export function RoomScanDesktop({
             )}
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-surface/70">
               <HoppingSquares label="Scanning your space…" />
-              <span className="text-[13px] text-muted">Finding things in the photo</span>
+              <span className="text-[14.5px] text-muted">Finding things in the photo</span>
             </div>
           </div>
           <div className="flex flex-1 flex-col gap-3">
@@ -360,7 +360,7 @@ export function RoomScanDesktop({
                 <span key={i} className="h-[38px] rounded-[14px] bg-surface-soft" />
               ))}
             </div>
-            <div className="rounded-[14px] border border-border bg-card px-[14px] py-[6px]">
+            <div className="panel rounded-[22px] px-[14px] py-[6px]">
               {[1, 0.85, 0.7, 0.55, 0.4, 0.25].map((op, i) => (
                 <div
                   key={i}
@@ -387,13 +387,13 @@ export function RoomScanDesktop({
       <div className="flex h-full min-h-[640px] flex-col gap-4 px-7 py-6">
         <div className="flex items-end gap-[10px]">
           <div className="min-w-0 flex-1">
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Scan a room</h1>
-            <div className="mt-1 font-mono text-[10px] text-muted">STEP 4 OF 4 · DONE</div>
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Scan a room</h1>
+            <div className="mt-1 font-mono text-[11.5px] text-muted">STEP 4 OF 4 · DONE</div>
           </div>
           <StepPills steps={["Photo", "Scanning", "Select", "Done"]} current={3} />
         </div>
         <div className="flex flex-1 items-center justify-center">
-          <div className="relative grid w-[620px] grid-cols-[200px_minmax(0,1fr)] gap-7 rounded-[20px] border border-border bg-card p-8 shadow-[8px_12px_24px_-12px_rgba(31,38,34,.25)]">
+          <div className="panel rounded-[22px] relative grid w-[620px] grid-cols-[200px_minmax(0,1fr)] gap-7 p-8 shadow-[8px_12px_24px_-12px_rgba(31,38,34,.25)]">
             <div className="relative h-[150px] overflow-hidden rounded-[14px] bg-surface-soft">
               {previewUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -424,7 +424,7 @@ export function RoomScanDesktop({
               <div className="font-serif text-[30px] leading-[1.15] text-ink">
                 Added {importedCount} item{importedCount === 1 ? "" : "s"} to your things
               </div>
-              <div className="font-mono text-[10px] text-muted">
+              <div className="font-mono text-[11.5px] text-muted">
                 {rows.filter((r) => !r.included && r.confidence === "unsure").length > 0 && (
                   <>
                     {rows.filter((r) => !r.included && r.confidence === "unsure").length} UNSURE ITEMS SKIPPED ·{" "}
@@ -472,7 +472,7 @@ export function RoomScanDesktop({
       <div className="flex min-w-0 flex-1 flex-col gap-[14px] overflow-y-auto px-6 py-6">
         {/* Top bar */}
         <div className="flex items-center gap-2">
-          <span className="min-w-0 flex-1 font-mono text-[10px] font-semibold text-accent">
+          <span className="min-w-0 flex-1 font-mono text-[11.5px] font-semibold text-accent">
             {rows.length} ITEMS FOUND · {selectedRows.length} SELECTED
           </span>
           <button type="button" onClick={reset} className={BAR_BUTTON}>
@@ -501,7 +501,7 @@ export function RoomScanDesktop({
         {/* Controls row */}
         <div className="grid grid-cols-[110px_minmax(0,1fr)_minmax(0,1fr)] gap-[10px]">
           <label className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-body">Currency</span>
+            <span className="text-[13.5px] font-semibold text-body">Currency</span>
             <select
               value={currency}
               onChange={(e) => setCurrency(normalizeCurrency(e.target.value))}
@@ -513,7 +513,7 @@ export function RoomScanDesktop({
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-body">Put everything in</span>
+            <span className="text-[13.5px] font-semibold text-body">Put everything in</span>
             <select value={everything} onChange={(e) => setAllLocations(e.target.value)} className={FIELD}>
               <option value="">No location</option>
               {locations.map((l) => (
@@ -522,14 +522,14 @@ export function RoomScanDesktop({
             </select>
           </label>
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-body">Labels for all</span>
-            <div className="flex min-h-[36px] flex-wrap items-center gap-[6px] rounded-[14px] border border-border bg-card px-[6px]">
+            <span className="text-[13.5px] font-semibold text-body">Labels for all</span>
+            <div className="panel rounded-[22px] flex min-h-[36px] flex-wrap items-center gap-[6px] px-[6px]">
               {labels.filter((l) => labelIds.has(l.id)).map((label) => {
                 const chip = labelChip(label.color);
                 return (
                   <span
                     key={label.id}
-                    className="rounded-full px-[10px] py-[3px] text-[12px] font-semibold"
+                    className="rounded-full px-[10px] py-[3px] text-[13.5px] font-semibold"
                     style={{ background: chip.bg, color: chip.ink }}
                   >
                     {label.name}
@@ -552,10 +552,10 @@ export function RoomScanDesktop({
         </div>
 
         {/* Table */}
-        <div role="table" aria-label="Scanned items" className="min-h-0 flex-1 overflow-y-auto rounded-[14px] border border-border bg-card">
+        <div role="table" aria-label="Scanned items" className="panel rounded-[22px] min-h-0 flex-1 overflow-y-auto">
           <div
             role="row"
-            className="grid gap-[10px] border-b border-border/60 px-[14px] py-[9px] font-mono text-[10px] font-semibold text-muted"
+            className="grid gap-[10px] border-b border-border/60 px-[14px] py-[9px] font-mono text-[11.5px] font-semibold text-muted"
             style={{ gridTemplateColumns: COLUMNS }}
           >
             <span role="columnheader" aria-label="Include" />
@@ -609,7 +609,7 @@ export function RoomScanDesktop({
                 </span>
                 <span role="cell" className="flex min-w-0 items-center gap-2" style={{ opacity: row.included ? 1 : unsure ? 0.7 : 0.45 }}>
                   <span
-                    className="flex h-5 w-5 flex-none items-center justify-center rounded-full font-mono text-[9px] text-on-accent"
+                    className="flex h-5 w-5 flex-none items-center justify-center rounded-full font-mono text-[11.5px] text-on-accent"
                     style={{ background: unsure ? "var(--color-warn)" : row.included ? "var(--color-accent)" : "var(--color-muted)" }}
                   >
                     {row.index + 1}
@@ -618,11 +618,11 @@ export function RoomScanDesktop({
                     aria-label="Name"
                     value={row.name}
                     onChange={(e) => update(row.key, { name: e.target.value })}
-                    className={`${CELL} min-w-0 flex-1 text-[14px] font-medium`}
+                    className={`${CELL} min-w-0 flex-1 text-[15px] font-medium`}
                     style={{ textDecoration: !row.included && !unsure ? "line-through" : "none" }}
                   />
                   {unsure && (
-                    <span className="rounded-full px-[7px] py-[2px] font-mono text-[9px] font-semibold" style={{ background: "var(--color-warn-soft)", color: "var(--color-warn)" }}>
+                    <span className="rounded-full px-[7px] py-[2px] font-mono text-[11.5px] font-semibold" style={{ background: "var(--color-warn-soft)", color: "var(--color-warn)" }}>
                       UNSURE
                     </span>
                   )}
@@ -632,7 +632,7 @@ export function RoomScanDesktop({
                     aria-label="Description"
                     value={row.description}
                     onChange={(e) => update(row.key, { description: e.target.value })}
-                    className={`${CELL} w-full text-[13px] text-muted`}
+                    className={`${CELL} w-full text-[14.5px] text-muted`}
                   />
                 </span>
                 <span role="cell" className="min-w-0" style={{ opacity: row.included ? 1 : unsure ? 0.7 : 0.45 }}>
@@ -642,12 +642,12 @@ export function RoomScanDesktop({
                     min={1}
                     value={row.quantity}
                     onChange={(e) => update(row.key, { quantity: Number(e.target.value) || 1 })}
-                    className={`${CELL} w-full font-mono text-[12px] ${
+                    className={`${CELL} w-full font-mono text-[13.5px] ${
                       isFocused ? "border-2 border-accent bg-card" : ""
                     }`}
                   />
                 </span>
-                <span role="cell" className="relative flex min-w-0 items-center gap-[6px] text-[13px] text-body" style={{ opacity: row.included ? 1 : unsure ? 0.7 : 0.45 }}>
+                <span role="cell" className="relative flex min-w-0 items-center gap-[6px] text-[14.5px] text-body" style={{ opacity: row.included ? 1 : unsure ? 0.7 : 0.45 }}>
                   <span
                     className="h-[7px] w-[7px] flex-none rounded-[2px]"
                     style={{ background: row.locationId ? placeColor(row.locationId) : "#c5c9bf" }}
@@ -678,7 +678,7 @@ export function RoomScanDesktop({
         {/* Labels */}
         {labels.length > 0 && (
           <div className="flex flex-wrap items-center gap-[6px]">
-            <span className="mr-1 text-[12px] font-semibold text-body">Labels for all</span>
+            <span className="mr-1 text-[13.5px] font-semibold text-body">Labels for all</span>
             {labels.map((label) => {
               const on = labelIds.has(label.id);
               const chip = labelChip(label.color);
@@ -695,14 +695,14 @@ export function RoomScanDesktop({
                       return next;
                     })
                   }
-                  className="flex cursor-pointer items-center gap-1 rounded-full border px-[11px] py-[5px] text-[12px] font-semibold"
+                  className="flex cursor-pointer items-center gap-1 rounded-full border px-[11px] py-[5px] text-[13.5px] font-semibold"
                   style={
                     on
                       ? { background: chip.bg, color: chip.ink, borderColor: "transparent" }
                       : { background: "var(--color-rail)", color: "var(--color-ink)", borderColor: "var(--color-border)" }
                   }
                 >
-                  <span className="material-symbols-rounded text-[14px]">{on ? "check" : "add"}</span>
+                  <span className="material-symbols-rounded text-[15px]">{on ? "check" : "add"}</span>
                   {label.name}
                 </button>
               );
@@ -710,7 +710,7 @@ export function RoomScanDesktop({
           </div>
         )}
 
-        <p className="m-0 font-mono text-[10px] text-muted">SPACE TOGGLE · TAB NEXT CELL</p>
+        <p className="m-0 font-mono text-[11.5px] text-muted">SPACE TOGGLE · TAB NEXT CELL</p>
       </div>
     </div>
   );
