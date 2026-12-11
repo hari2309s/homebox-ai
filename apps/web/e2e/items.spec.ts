@@ -34,14 +34,16 @@ test("add a thing, see it in the list, open it, then delete it", async ({ page }
 });
 
 test("editing a thing's fields persists after reload", async ({ page }) => {
+  test.slow(); // several server round-trips
   const name = uniqueName("E2E Editable Item");
   const href = await quickAdd(page, name);
 
   await page.goto(`${href}?edit=1`);
   await page.getByLabel("Manufacturer").fill("Acme Corp");
   await page.getByRole("button", { name: "Save changes" }).click();
-  // The save is a Server Action; let its round-trip finish before reloading.
-  await page.waitForLoadState("networkidle");
+  // Once the save has gone through, the form closes and the details show the new value.
+  await expect(page.getByLabel("Manufacturer")).toBeHidden({ timeout: 30_000 });
+  await expect(page.getByText("Acme Corp", { exact: true }).first()).toBeVisible();
 
   await page.goto(`${href}?edit=1`);
   await expect(page.getByLabel("Manufacturer")).toHaveValue("Acme Corp");

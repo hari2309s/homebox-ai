@@ -223,6 +223,8 @@ export function PlaceTree({ places: serverPlaces, selectedId }: { places: TreePl
                   </button>
                   <Link
                     href={`/locations?selected=${place.id}`}
+                    // A row per thing/place: prefetching each would render dozens of dynamic pages on every visit.
+                    prefetch={false}
                     scroll={false}
                     replace
                     draggable={false}

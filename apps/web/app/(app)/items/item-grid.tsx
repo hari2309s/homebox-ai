@@ -36,6 +36,7 @@ const ItemCard = memo(function ItemCard({
   return (
     <Link
       href={`/items/${item.id}`}
+      prefetch={false}
       onClick={(event) => onSelect(item.id, event)}
       aria-current={selected ? "true" : undefined}
       data-item-id={item.id}

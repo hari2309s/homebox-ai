@@ -3,6 +3,9 @@ import { test, expect, type Page } from "@playwright/test";
 // The Places page's desktop layout: a tree with an add bar on the left, the selected place's
 // header (Move to · Rename · Delete) on the right.
 
+// Each test chains several server actions (create, move, delete) against the real database.
+test.slow();
+
 function uniqueName(label: string) {
   return `${label} ${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 }
@@ -38,7 +41,9 @@ async function deletePlace(page: Page, name: string) {
   // The confirm button appears next to the toggle; wait for it before clicking.
   await expect(deletes).toHaveCount(2);
   await deletes.last().click();
-  await expect(treeLink(page, name)).toHaveCount(0);
+  await expect(treeLink(page, name)).toHaveCount(0, { timeout: 30_000 });
+  // Deleting ends with a hop back to /locations; let it land so it can't undo the next click.
+  await expect(page).toHaveURL(/\/locations$/);
 }
 
 test("a place can't be moved inside its own sub-place: the page doesn't offer it", async ({ page }) => {

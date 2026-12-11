@@ -57,6 +57,8 @@ const ItemRow = memo(function ItemRow({
   return (
     <Link
       href={`/items/${item.id}`}
+      // A row per thing/place: prefetching each would render dozens of dynamic pages on every visit.
+      prefetch={false}
       onClick={(event) => onSelect(item.id, event)}
       aria-current={selected ? "true" : undefined}
       data-item-id={item.id}
