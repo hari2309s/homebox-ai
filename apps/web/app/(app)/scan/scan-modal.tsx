@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 import { ScannerPanel } from "./scanner-panel";
 
@@ -13,7 +14,8 @@ export default function ScanModal({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
-  return (
+  // Into <body>, so the frosted sidebar it's opened from can't become its containing box.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -24,6 +26,7 @@ export default function ScanModal({ onClose }: { onClose: () => void }) {
       }}
     >
       <ScannerPanel onClose={onClose} />
-    </div>
+    </div>,
+    document.body,
   );
 }
