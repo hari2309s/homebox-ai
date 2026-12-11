@@ -153,7 +153,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
             </>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-              <div className="font-serif text-[24px] text-ink">No places yet</div>
+              <div className="text-[24px] text-ink font-semibold tracking-[-0.02em]">No places yet</div>
               <p className="m-0 max-w-sm text-[14.5px] text-muted">
                 Add your house, garden or garage on the left, or draw them on the plan.
               </p>

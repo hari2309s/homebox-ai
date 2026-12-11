@@ -126,7 +126,7 @@ export function PlaceHeader({
             autoFocus
             aria-label="Place name"
             onKeyDown={(event) => event.key === "Escape" && setMode("view")}
-            className="min-w-0 flex-1 rounded-[10px] border-2 border-accent bg-card px-3 py-1 font-serif text-[26px] leading-tight text-ink shadow-[0_0_0_3px_var(--color-selected)] outline-none"
+            className="min-w-0 flex-1 rounded-[10px] border-2 border-accent bg-card px-3 py-1 text-[26px] leading-tight text-ink shadow-[0_0_0_3px_var(--color-selected)] outline-none font-semibold tracking-[-0.02em]"
           />
           <button
             type="submit"
@@ -143,7 +143,7 @@ export function PlaceHeader({
           </button>
         </form>
       ) : (
-        <h2 className="m-0 font-serif text-[30px] font-normal leading-[1.1] text-ink">{name}</h2>
+        <h2 className="m-0 text-[30px] font-semibold leading-[1.1] text-ink tracking-[-0.02em]">{name}</h2>
       )}
 
       {mode === "delete" && (

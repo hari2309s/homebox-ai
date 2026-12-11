@@ -80,17 +80,14 @@ export function WeatherCard({ weather }: { weather: MaintainWeather }) {
   const now = current ? describeWeather(current.code) : null;
 
   return (
-    <section
-      aria-label={`Weather for ${placeName}`}
-      className="panel rounded-[22px] flex flex-col"
-    >
+    <section aria-label={`Weather for ${placeName}`} className="panel rounded-[22px] flex flex-col">
       <div className="flex items-center gap-3 border-b border-border/60 px-[14px] py-3">
         {now && current && (
           <span className="flex items-center gap-[6px]">
             <span aria-hidden className="material-symbols-rounded text-[26px] text-accent">
               {now.icon}
             </span>
-            <span className="font-serif text-[24px] leading-none text-ink">{Math.round(current.tempC)}°</span>
+            <span className="text-[24px] leading-none text-ink font-semibold tracking-[-0.02em]">{Math.round(current.tempC)}°</span>
           </span>
         )}
         <span className="min-w-0 flex-1">

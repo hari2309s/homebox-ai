@@ -170,7 +170,7 @@ export function LabelPane({
           }}
           className="panel rounded-[22px] flex flex-col gap-3 px-4 pb-4 pt-1"
         >
-          <h2 className="m-0 pt-[10px] font-serif text-[18px] font-normal text-ink">Edit label</h2>
+          <h2 className="m-0 pt-[10px] text-[18px] font-semibold text-ink tracking-[-0.02em]">Edit label</h2>
           <label className="flex flex-col gap-1">
             <span className="text-[13.5px] font-semibold text-body">Name</span>
             <input
@@ -221,7 +221,7 @@ export function LabelPane({
         </form>
 
         <div className="panel rounded-[22px] px-[14px] pt-1">
-          <h2 className="m-0 pb-1 pt-[10px] font-serif text-[18px] font-normal text-ink">Tagged things</h2>
+          <h2 className="m-0 pb-1 pt-[10px] text-[18px] font-semibold text-ink tracking-[-0.02em]">Tagged things</h2>
           {removed && (
             <div
               role="status"

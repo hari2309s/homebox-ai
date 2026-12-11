@@ -46,7 +46,7 @@ function ErrorCard({
       <div className="font-mono text-[11.5px]" style={{ color: tagColor }}>
         {tag}
       </div>
-      <div className="font-serif text-[24px] leading-tight text-ink">{title}</div>
+      <div className="text-[24px] leading-tight text-ink font-semibold tracking-[-0.02em]">{title}</div>
       <div className="text-[15px] leading-relaxed text-muted">{description}</div>
       <Link
         href={href}

@@ -145,7 +145,7 @@ function PlacePanel({
               value={name}
               onChange={(event) => setName(event.target.value)}
               aria-label="Rename place"
-              className="min-w-0 flex-1 rounded-[8px] border border-transparent bg-transparent px-1 font-serif text-[22px] leading-tight text-ink outline-none hover:border-border focus:border-accent"
+              className="min-w-0 flex-1 rounded-[8px] border border-transparent bg-transparent px-1 text-[22px] leading-tight text-ink outline-none hover:border-border focus:border-accent font-semibold tracking-[-0.02em]"
             />
           </div>
           <div className="flex flex-wrap gap-[5px]" role="radiogroup" aria-label="Kind of place">
@@ -364,7 +364,7 @@ function ThingPanel({ thing, places, onClose, onUnpin, onSelectPlace }: PlanPane
   return (
     <div className={`${CARD} flex flex-col gap-3 p-4 shadow-[8px_12px_24px_-14px_rgba(31,38,34,.25)]`}>
       <PanelHeader eyebrow={pathLabel(places, thing.locationId)} onClose={onClose} />
-      <div className="font-serif text-[22px] leading-tight text-ink">{thing.name}</div>
+      <div className="text-[22px] leading-tight text-ink font-semibold tracking-[-0.02em]">{thing.name}</div>
       <p className="m-0 text-[14.5px] leading-snug text-muted">
         Drag the pin into another place to move it there. Your inventory updates when you drop it.
       </p>

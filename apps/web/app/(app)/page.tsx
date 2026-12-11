@@ -136,7 +136,7 @@ export default async function DashboardPage() {
             {dateLine} · {totalItems} {totalItems === 1 ? "THING" : "THINGS"} · {zones.length}{" "}
             {zones.length === 1 ? "ZONE" : "ZONES"}
           </div>
-          <div className="font-serif text-[36px] leading-[1.1] text-ink">
+          <div className="text-[36px] leading-[1.1] text-ink font-semibold tracking-[-0.02em]">
             {getGreeting()}
             {displayName ? `, ${displayName}` : ""}
           </div>

@@ -128,7 +128,7 @@ export default async function LabelsPage({ searchParams }: { searchParams: Promi
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              <div className="font-serif text-[24px] text-ink">No labels yet</div>
+              <div className="text-[24px] text-ink font-semibold tracking-[-0.02em]">No labels yet</div>
               <p className="m-0 max-w-sm text-[14.5px] text-muted">
                 Labels cut across places, like Outdoor, Kids or Warranty.
               </p>

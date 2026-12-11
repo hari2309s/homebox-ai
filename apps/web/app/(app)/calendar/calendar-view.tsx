@@ -126,7 +126,7 @@ export function CalendarView({
       <div className="flex items-center gap-2">
         <div className="flex-1">
           <div className="font-mono text-[11.5px] text-muted">{seasonLabel(visibleMonth.getMonth())}</div>
-          <div className="font-serif text-[28px] leading-none text-ink">{monthLabel}</div>
+          <div className="text-[28px] leading-none text-ink font-semibold tracking-[-0.02em]">{monthLabel}</div>
         </div>
         <TapButton
           type="button"
