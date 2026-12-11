@@ -3,6 +3,8 @@ name: Langfuse eval gate
 on:
   push:
     branches: [main]
+  # Run by hand to check a branch before it merges.
+  workflow_dispatch:
 
 permissions:
   contents: read
