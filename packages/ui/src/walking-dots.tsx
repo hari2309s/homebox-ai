@@ -50,7 +50,7 @@ export function PageLoader({ label }: { label?: string } = {}) {
     <div className="flex h-full min-h-[50vh] flex-col items-center justify-center gap-3">
       <WalkingDots size={12} />
       {label && (
-        <span className="font-mono text-[10px] tracking-wide text-muted">{label}</span>
+        <span className="font-mono text-[11.5px] tracking-[0.08em] text-muted">{label}</span>
       )}
     </div>
   );

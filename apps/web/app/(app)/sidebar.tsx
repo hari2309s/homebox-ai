@@ -79,6 +79,7 @@ export function Sidebar({ dueCount, unreadChatCount }: SidebarProps) {
           aria-label={link.label}
           aria-current={active ? "page" : undefined}
           onClick={link.href === "/scan" ? onScanClick : undefined}
+          data-nav-manual={link.href === "/scan" ? "" : undefined}
           className={`group relative flex h-11 w-11 items-center justify-center rounded-[14px] no-underline [@media(max-height:820px)]:h-9 transition-colors ${
             active ? "text-ink" : "text-muted hover:text-ink"
           }`}

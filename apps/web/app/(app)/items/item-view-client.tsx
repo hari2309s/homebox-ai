@@ -9,6 +9,7 @@ import { createSupabaseBrowserClient } from "@homebox-ai/supabase/client";
 
 import { ItemGrid } from "./item-grid";
 import { ItemList, type ZoneGroup } from "./item-list";
+import { startNavProgress } from "../nav-progress";
 
 type View = "list" | "grid";
 const STORAGE_KEY = "items-view";
@@ -122,6 +123,7 @@ export function ItemViewClient({
       params.delete("locationId");
       params.delete("location");
     }
+    startNavProgress();
     router.push(`/items?${params.toString()}`);
   }
 
@@ -129,6 +131,7 @@ export function ItemViewClient({
     (itemId: string) => {
       const params = new URLSearchParams(searchParams.toString());
       params.set("selected", itemId);
+      if (params.toString() !== searchParams.toString()) startNavProgress();
       router.replace(`/items?${params.toString()}`, { scroll: false });
       document.querySelector(`[data-item-id="${itemId}"]`)?.scrollIntoView({ block: "nearest" });
     },
@@ -168,6 +171,7 @@ export function ItemViewClient({
             : Math.max(0, current === -1 ? 0 : current - 1);
         selectItem(orderedIds[next]!);
       } else if (event.key === "Enter" && selectedId && target?.tagName !== "A" && target?.tagName !== "BUTTON") {
+        startNavProgress();
         router.push(`/items/${selectedId}`);
       }
     }

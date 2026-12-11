@@ -10,6 +10,7 @@ import { formatCurrency } from "../../../lib/currency";
 import { toastItemArchived } from "../notifications/use-notifications";
 import { archiveItemAction, unarchiveItemAction } from "./actions";
 import { stripeFor } from "./item-summary";
+import { startNavProgress } from "../nav-progress";
 
 interface Item {
   id: string;
@@ -60,6 +61,7 @@ const ItemRow = memo(function ItemRow({
       onClick={(event) => onSelect(item.id, event)}
       aria-current={selected ? "true" : undefined}
       data-item-id={item.id}
+      data-nav-manual
       className={`flex items-center gap-3 border-b border-border/40 py-[10px] no-underline last:border-b-0 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] lg:gap-4 lg:px-4 lg:py-2.5 lg:hover:bg-selected-soft ${
         selected ? "lg:bg-selected-soft lg:shadow-[inset_3px_0_0_var(--color-accent)]" : ""
       } ${navigating ? "opacity-60" : ""}`}
@@ -182,6 +184,7 @@ export function ItemList({ groups, locationNameById, selectedId, onSelect }: Ite
       // On desktop, onSelect prevents default — don't show loader
       if (event.defaultPrevented) return;
       event.preventDefault();
+      startNavProgress();
       setNavigatingId(itemId);
       startTransition(() => {
         router.push(`/items/${itemId}`);
