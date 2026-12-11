@@ -1,103 +1,80 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-// Skipped: written for the pre-redesign UI (buttons like "+ Add item" no longer exist). Rewrite against the current pages.
-test.skip(true, "Stale after the UI redesign; needs rewriting");
+// The Places page's desktop layout: a tree with an add bar on the left, the selected place's
+// header (Move to · Rename · Delete) on the right.
 
-// Unique per run so repeated/parallel runs against the shared e2e account
-// never collide with each other's leftover data.
 function uniqueName(label: string) {
   return `${label} ${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 }
 
-async function createLocation(page: import("@playwright/test").Page, name: string, parentNameSubstring?: string) {
-  // The add-location form is docked, collapsed by default behind a toggle,
-  // and collapses again after each successful add — so this needs reopening
-  // before every call, not just the first.
-  await page.getByRole("button", { name: "+ Add location" }).click();
-  await page.getByPlaceholder("New location name").fill(name);
-  if (parentNameSubstring) {
-    // The dropdown shows full paths ("Grandparent / Parent"), not bare
-    // names, so resolve the actual option text rather than assuming it
-    // equals parentNameSubstring — a plain string match against a
-    // substring silently selects the wrong (or no) option otherwise.
-    const select = page.locator('select[name="parentId"]').first();
-    const options = await select.locator("option").allTextContents();
-    const match = options.find((o) => o.includes(parentNameSubstring));
-    expect(match, `expected "${parentNameSubstring}" among the parent dropdown's options`).toBeDefined();
-    await select.selectOption({ label: match });
+const treeLink = (page: Page, name: string) =>
+  page.getByRole("tree", { name: "Places" }).locator("a", { hasText: name }).first();
+
+async function createPlace(page: Page, name: string, insidePath?: string) {
+  await page.getByLabel("New place name").fill(name);
+  const inside = page.getByLabel("Inside");
+  if (insidePath) {
+    const options = await inside.locator("option").allTextContents();
+    const match = options.find((o) => o.endsWith(insidePath));
+    expect(match, `"${insidePath}" should be offered as a parent`).toBeDefined();
+    await inside.selectOption({ label: match! });
+  } else {
+    await inside.selectOption({ label: "On the plot" });
   }
-  await page.getByRole("button", { name: "Add" }).click();
-  await expect(page.getByTestId(`location-row-${name}`)).toBeVisible();
+  await page.getByRole("button", { name: "Add place" }).click();
+  await expect(treeLink(page, name)).toBeVisible();
 }
 
-async function deleteLocation(page: import("@playwright/test").Page, name: string) {
-  const row = page.getByTestId(`location-row-${name}`);
-  await row.getByRole("button", { name: "Delete" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
-  await expect(page.getByTestId(`location-row-${name}`)).toHaveCount(0);
+async function select(page: Page, name: string) {
+  await treeLink(page, name).click();
+  await expect(page).toHaveURL(/selected=/);
+  await expect(page.getByLabel(`Move ${name} to`)).toBeAttached();
 }
 
-// Regression test for a bug where the location edit form's parent dropdown
-// only excluded a location from being its own parent (not its own
-// descendant), letting the nesting chain become circular — which crashed
-// the whole /locations page (unguarded recursive path-building) on every
-// future load. See packages/db/src/cycle.ts and its unit tests for the fix
-// at the data layer; this exercises the same fix end-to-end through the UI.
-test("rejects re-parenting a location under its own sub-location, without crashing the page", async ({ page }) => {
+async function deletePlace(page: Page, name: string) {
+  await select(page, name);
+  const deletes = page.getByRole("button", { name: "Delete", exact: true });
+  await deletes.first().click();
+  // The confirm button appears next to the toggle; wait for it before clicking.
+  await expect(deletes).toHaveCount(2);
+  await deletes.last().click();
+  await expect(treeLink(page, name)).toHaveCount(0);
+}
+
+test("a place can't be moved inside its own sub-place: the page doesn't offer it", async ({ page }) => {
   const parent = uniqueName("E2E Parent");
   const child = uniqueName("E2E Child");
 
   await page.goto("/locations");
-  await createLocation(page, parent);
-  await createLocation(page, child, parent);
+  await createPlace(page, parent);
+  await createPlace(page, child, parent);
 
-  // Attempt to re-parent "parent" under its own child "child" -> should be rejected.
-  const parentRow = page.getByTestId(`location-row-${parent}`);
-  await parentRow.getByRole("button", { name: "Edit" }).click();
-  const select = parentRow.getByRole("combobox");
-  const options = await select.locator("option").allTextContents();
-  const childOption = options.find((o) => o.includes(child));
-  expect(childOption, `expected "${child}" among the parent dropdown's options`).toBeDefined();
-  await select.selectOption({ label: childOption });
-  await parentRow.getByRole("button", { name: "Save" }).click();
+  await select(page, parent);
+  const options = await page.getByLabel(`Move ${parent} to`).locator("option").allTextContents();
+  expect(options.some((o) => o.includes(child))).toBe(false);
 
-  await expect(parentRow.getByRole("alert")).toHaveText(
-    "Can't move a location inside itself or one of its own sub-locations.",
-  );
-  // The page itself must still be intact — not replaced by Next's uncaught-error page.
-  // (The add-location form is collapsed by default, so the toggle proves this, not its input.)
-  await expect(page.getByRole("button", { name: "+ Add location" })).toBeVisible();
-
-  await parentRow.getByRole("button", { name: "Cancel" }).click();
-  await deleteLocation(page, child);
-  await deleteLocation(page, parent);
+  await deletePlace(page, child);
+  await deletePlace(page, parent);
 });
 
-test("allows a legitimate (non-circular) re-parent", async ({ page }) => {
-  const grandparent = uniqueName("E2E Grandparent");
-  const parent = uniqueName("E2E Middle");
+test("a place can be moved under another place", async ({ page }) => {
+  const outer = uniqueName("E2E Outer");
   const mover = uniqueName("E2E Mover");
 
   await page.goto("/locations");
-  await createLocation(page, grandparent);
-  await createLocation(page, parent, grandparent);
-  await createLocation(page, mover); // top-level, unrelated to the chain above
+  await createPlace(page, outer);
+  await createPlace(page, mover);
 
-  const moverRow = page.getByTestId(`location-row-${mover}`);
-  await moverRow.getByRole("button", { name: "Edit" }).click();
-  const select = moverRow.getByRole("combobox");
-  const options = await select.locator("option").allTextContents();
-  const parentOption = options.find((o) => o.includes(parent));
-  expect(parentOption, `expected "${parent}" among the parent dropdown's options`).toBeDefined();
-  await select.selectOption({ label: parentOption });
-  await moverRow.getByRole("button", { name: "Save" }).click();
+  await select(page, mover);
+  const move = page.getByLabel(`Move ${mover} to`);
+  const options = await move.locator("option").allTextContents();
+  const target = options.find((o) => o.endsWith(outer));
+  expect(target).toBeDefined();
+  await move.selectOption({ label: target! });
 
-  // Re-parented successfully: the row now shows its full nested path. Scoped
-  // to the row itself (by its stable data-testid, not the path text) since
-  // that same path text also appears as an <option> elsewhere on the page.
-  await expect(page.getByTestId(`location-row-${mover}`)).toContainText(`${grandparent} / ${parent} / ${mover}`);
+  // The breadcrumb above the header shows the new path.
+  await expect(page.getByText(`${outer} › ${mover}`.toUpperCase()).filter({ visible: true })).toBeVisible();
 
-  await deleteLocation(page, mover);
-  await deleteLocation(page, parent);
-  await deleteLocation(page, grandparent);
+  await deletePlace(page, mover);
+  await deletePlace(page, outer);
 });

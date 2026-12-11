@@ -89,6 +89,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
           {selectedPlace ? (
             <>
               <PlaceHeader
+                key={selectedPlace.id}
                 id={selectedPlace.id}
                 name={selectedPlace.name}
                 parentId={selectedPlace.parentId}
