@@ -40,6 +40,32 @@ function persistReadIds() {
   } catch { /* quota / SSR */ }
 }
 
+// ── Ids already shown as a pop-up (localStorage) ────────────────────────
+// A notice pops up once. Closing the pop-up or letting it time out doesn't mark it read (it stays
+// unread in the bell), but it shouldn't pop up again on every page load either.
+
+const SHOWN_KEY = "homebox-shown-notifications";
+
+function readShownIds(): string[] {
+  try {
+    const json = localStorage.getItem(SHOWN_KEY);
+    return json ? (JSON.parse(json) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function wasShown(id: string): boolean {
+  return readShownIds().includes(id);
+}
+
+export function markShown(id: string) {
+  try {
+    const ids = readShownIds().filter((existing) => existing !== id);
+    localStorage.setItem(SHOWN_KEY, JSON.stringify([...ids, id].slice(-200)));
+  } catch { /* quota / private mode */ }
+}
+
 // ── Store ───────────────────────────────────────────────────────────────
 
 function emit() {

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { notificationId, type AppNotification, type NotificationKind } from "../../../lib/notifications";
 import type { WeatherAlert } from "../../../lib/weather";
-import { addNotification } from "./notification-store";
+import { addNotification, markShown, wasShown } from "./notification-store";
 import { notify } from "./toast";
 
 // ---------------------------------------------------------------------------
@@ -62,6 +62,8 @@ function warrantyLabel(dateKey: string | null): string {
 // Seed hook — runs once per mount
 // ---------------------------------------------------------------------------
 
+const MAX_TOASTS_PER_LOAD = 3;
+
 export function useNotifications({ dueReminders, weatherAlerts, invite, expiringWarranties }: NotificationSeedProps) {
   const seeded = useRef(false);
 
@@ -72,10 +74,17 @@ export function useNotifications({ dueReminders, weatherAlerts, invite, expiring
     const today = now.slice(0, 10);
     let toastDelay = 0;
 
-    // Helper: add to store and only toast if genuinely new + unread.
+    let toasts = 0;
+
+    // Helper: add to the bell, and pop up only if it's unread, has never popped up before, and
+    // this load hasn't already shown a handful (the rest wait in the bell).
     function seed(n: AppNotification, duration = 5000) {
       const isNew = addNotification(n);
-      if (isNew) {
+      if (!isNew || wasShown(n.id)) return;
+      // Counted as shown even past the cap, so the overflow doesn't trickle out on later loads.
+      markShown(n.id);
+      if (toasts < MAX_TOASTS_PER_LOAD) {
+        toasts += 1;
         setTimeout(() => notify({ title: n.title, body: n.body, kind: n.kind, href: n.href, duration }), toastDelay);
         toastDelay += 350;
       }
