@@ -460,3 +460,32 @@ body {
     opacity: 0;
   }
 }
+
+/* Navigation progress (app/(app)/nav-progress.tsx): a bar that creeps towards the end while the
+   next screen loads, then fills and fades; the page dims once it takes more than a moment. */
+.nav-progress span {
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.3s ease-out,
+    opacity 0.4s ease 0.2s;
+}
+.nav-progress[data-active] span {
+  width: 85%;
+  opacity: 1;
+  transition:
+    width 8s cubic-bezier(0.1, 0.7, 0.2, 1),
+    opacity 0.1s;
+}
+.app-content {
+  transition: opacity 0.25s ease;
+}
+html[data-navigating] .app-content {
+  opacity: 0.55;
+  transition-delay: 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress[data-active] span {
+    transition: opacity 0.1s;
+  }
+}

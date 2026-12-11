@@ -3,7 +3,7 @@ export const maxDuration = 60;
 import { chatQueries, homeQueries, itemQueries, reminderQueries, sharingQueries } from "@homebox-ai/db";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import { getSessionUser } from "@homebox-ai/supabase/server";
 
@@ -15,6 +15,7 @@ import { needsOnboarding } from "../../lib/onboarding";
 import { JOIN_PATH } from "../../lib/pending-join";
 import { getForecast, weatherAlerts } from "../../lib/weather";
 import { MobileHeader } from "./mobile-header";
+import { NavProgress } from "./nav-progress";
 import { NotificationProvider } from "./notifications/notification-provider";
 import { PendingInviteBanner } from "./pending-invite-banner";
 import { Sidebar } from "./sidebar";
@@ -121,6 +122,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
         <BottomNav unreadChatCount={unreadChatCount} userName={userName} householdLabel={householdLabel} members={members} />
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         <NotificationProvider dueReminders={dueReminders} weatherAlerts={alerts} invite={inviteSeed} expiringWarranties={expiringWarranties} />
         <InstallPrompt />
         {showInvite && pendingJoin && (
