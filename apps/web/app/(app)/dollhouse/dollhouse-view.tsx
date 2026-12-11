@@ -23,14 +23,14 @@ function Note({ icon, text, children }: { icon: string; text: string; children?:
       <span aria-hidden className="material-symbols-rounded text-[32px] text-muted">
         {icon}
       </span>
-      <p className="m-0 max-w-xs text-[14px] text-body">{text}</p>
+      <p className="m-0 max-w-xs text-[15px] text-body">{text}</p>
       {children}
     </div>
   );
 }
 
 const BUTTON =
-  "cursor-pointer rounded-[10px] border-none bg-accent px-4 py-[10px] text-[13px] font-semibold text-on-accent";
+  "cursor-pointer rounded-[10px] border-none bg-accent px-4 py-[10px] text-[14.5px] font-semibold text-on-accent";
 
 type Gate = "checking" | "ask" | "no-webgl" | "ready";
 
@@ -173,7 +173,7 @@ export function DollhouseView({
             type="button"
             aria-expanded={listOpen}
             onClick={() => setListOpen(!listOpen)}
-            className="flex cursor-pointer items-center gap-1 self-start rounded-[10px] border border-border bg-card px-[10px] py-[7px] text-[12px] font-semibold text-ink shadow-[0_1px_3px_rgba(31,38,34,.12)]"
+            className="flex cursor-pointer items-center gap-1 self-start rounded-[10px] border border-border bg-card px-[10px] py-[7px] text-[13.5px] font-semibold text-ink shadow-[0_1px_3px_rgba(31,38,34,.12)]"
           >
             <span aria-hidden className="material-symbols-rounded text-[18px]">
               list
@@ -192,7 +192,7 @@ export function DollhouseView({
                     aria-current={selectedPlaceId === p.id}
                     onClick={() => onSelect({ type: "place", id: p.id })}
                     style={{ paddingLeft: 10 + p.depth * 14 }}
-                    className={`w-full cursor-pointer truncate rounded-[8px] border-none py-[7px] pr-2 text-left text-[13px] ${
+                    className={`w-full cursor-pointer truncate rounded-[8px] border-none py-[7px] pr-2 text-left text-[14.5px] ${
                       selectedPlaceId === p.id ? "bg-selected font-semibold text-ink" : "bg-transparent text-body hover:bg-surface-soft"
                     }`}
                   >
@@ -224,7 +224,7 @@ export function DollhouseView({
               role="radio"
               aria-checked={floor === f}
               onClick={() => setFloor(f)}
-              className={`cursor-pointer rounded-[8px] border-none px-[9px] py-[5px] text-[12px] font-semibold ${
+              className={`cursor-pointer rounded-[8px] border-none px-[9px] py-[5px] text-[13.5px] font-semibold ${
                 floor === f ? "bg-selected text-ink" : "bg-transparent text-muted hover:text-ink"
               }`}
             >

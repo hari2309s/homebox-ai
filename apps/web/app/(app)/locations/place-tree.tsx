@@ -157,13 +157,13 @@ export function PlaceTree({ places: serverPlaces, selectedId }: { places: TreePl
           onChange={(event) => setFilter(event.target.value)}
           placeholder="Filter places"
           aria-label="Filter places"
-          className="h-10 min-w-0 flex-1 border-none bg-transparent text-[14px] text-ink outline-none placeholder:text-muted"
+          className="h-10 min-w-0 flex-1 border-none bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
         />
       </label>
 
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-[14px] border border-border bg-card py-[2px]">
+      <div className="panel rounded-[22px] min-h-0 flex-1 overflow-y-auto py-[2px]">
         {rows.length === 0 ? (
-          <p className="m-0 px-4 py-3 text-[13px] text-muted">
+          <p className="m-0 px-4 py-3 text-[14.5px] text-muted">
             {query ? "No places match." : "No places yet. Add the first one below."}
           </p>
         ) : (
@@ -230,11 +230,11 @@ export function PlaceTree({ places: serverPlaces, selectedId }: { places: TreePl
                   >
                     <span className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: place.color }} />
                     <span
-                      className={`min-w-0 flex-1 truncate text-[14px] text-ink ${depth === 0 || selected ? "font-semibold" : "font-normal"}`}
+                      className={`min-w-0 flex-1 truncate text-[15px] text-ink ${depth === 0 || selected ? "font-semibold" : "font-normal"}`}
                     >
                       {place.name}
                     </span>
-                    <span className="font-mono text-[11px] text-muted">{place.count}</span>
+                    <span className="font-mono text-[12.5px] text-muted">{place.count}</span>
                   </Link>
                 </li>
               );
@@ -251,7 +251,7 @@ export function PlaceTree({ places: serverPlaces, selectedId }: { places: TreePl
               event.preventDefault();
               commit({ id: null, mode: "root" });
             }}
-            className={`m-2 rounded-[10px] border-2 border-dashed px-3 py-3 text-center text-[12px] font-semibold ${
+            className={`m-2 rounded-[10px] border-2 border-dashed px-3 py-3 text-center text-[13.5px] font-semibold ${
               drop?.mode === "root" ? "border-accent bg-selected text-ink" : "border-border text-muted"
             }`}
           >
@@ -260,7 +260,7 @@ export function PlaceTree({ places: serverPlaces, selectedId }: { places: TreePl
         )}
       </div>
       {!dragId && rows.length > 1 && (
-        <p className="m-0 -mt-1 px-1 text-[11px] text-muted">
+        <p className="m-0 -mt-1 px-1 text-[12.5px] text-muted">
           Drag a place onto another to nest it, or between rows to move it alongside.
         </p>
       )}

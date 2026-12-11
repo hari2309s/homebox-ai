@@ -50,7 +50,7 @@ function Shell({
           <button
             type="button"
             onClick={onSkip}
-            className="cursor-pointer border-none bg-transparent p-0 text-[13px] font-semibold text-muted hover:text-ink"
+            className="cursor-pointer border-none bg-transparent p-0 text-[14.5px] font-semibold text-muted hover:text-ink"
           >
             Skip setup
           </button>
@@ -63,11 +63,11 @@ function Shell({
 }
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <div className="font-mono text-[10px] uppercase text-accent">{children}</div>;
+  return <div className="font-mono text-[11.5px] uppercase text-accent">{children}</div>;
 }
 
 function Title({ children }: { children: ReactNode }) {
-  return <h1 className="m-0 mt-[6px] font-serif text-[30px] font-normal leading-[1.1] text-ink">{children}</h1>;
+  return <h1 className="m-0 mt-[6px] text-[30px] font-semibold tracking-[-0.025em] leading-[1.1] text-ink">{children}</h1>;
 }
 
 function ErrorNote({ error }: { error: string | null }) {
@@ -128,7 +128,7 @@ function MiniPlan({
               <PlaceShape kind={place.kind} shape={place.shape} w={place.rect.w} h={place.rect.h} radius={28} />
             )}
             <span
-              className={`absolute left-[5px] top-[4px] right-1 truncate font-mono text-[9px] ${isPreview ? "text-(--plan-ink)" : (LABEL_INK[place.kind] ?? "text-body")}`}
+              className={`absolute left-[5px] top-[4px] right-1 truncate font-mono text-[11.5px] ${isPreview ? "text-(--plan-ink)" : (LABEL_INK[place.kind] ?? "text-body")}`}
             >
               {isPreview ? `+ ${place.name.toUpperCase()}?` : place.name.toUpperCase()}
             </span>
@@ -253,7 +253,7 @@ export function OnboardingFlow({
                       {busy ? "Saving…" : "Continue"}
                     </button>
                     {pendingJoin ? (
-                      <span className="text-[14px] text-muted">
+                      <span className="text-[15px] text-muted">
                         Joining someone else&apos;s home?{" "}
                         <a href={pendingJoin} className="font-semibold text-accent no-underline">
                           Open your invite
@@ -263,7 +263,7 @@ export function OnboardingFlow({
                       <button
                         type="button"
                         onClick={() => setShowInviteField((v) => !v)}
-                        className="cursor-pointer border-none bg-transparent p-0 text-[14px] text-muted"
+                        className="cursor-pointer border-none bg-transparent p-0 text-[15px] text-muted"
                       >
                         Joining someone else&apos;s home? <span className="font-semibold text-accent">Use an invite</span>
                       </button>
@@ -276,7 +276,7 @@ export function OnboardingFlow({
                   <Title>What do you call home?</Title>
                 </div>
                 <label className="flex flex-col gap-[5px]">
-                  <span className="text-[12px] font-semibold text-body">Name of the place</span>
+                  <span className="text-[13.5px] font-semibold text-body">Name of the place</span>
                   <input
                     autoFocus
                     value={placeName}
@@ -284,14 +284,14 @@ export function OnboardingFlow({
                     onChange={(e) => setPlaceName(e.target.value)}
                     placeholder="e.g. Willow Cottage"
                     aria-describedby="place-hint"
-                    className="rounded-xl border border-border bg-card px-3 py-[11px] text-[15px] text-ink outline-none focus:border-2 focus:border-accent focus:px-[11px] focus:py-[10px] focus:shadow-[0_0_0_4px_var(--color-selected)]"
+                    className="panel rounded-[22px] px-3 py-[11px] text-[15px] text-ink outline-none focus:border-2 focus:border-accent focus:px-[11px] focus:py-[10px] focus:shadow-[0_0_0_4px_var(--color-selected)]"
                   />
-                  <span id="place-hint" className="text-[12px] text-muted">
+                  <span id="place-hint" className="text-[13.5px] text-muted">
                     A house name or street works best, e.g. &ldquo;Willow Cottage&rdquo;
                   </span>
                 </label>
                 <fieldset className="m-0 flex flex-col gap-2 border-none p-0">
-                  <legend className="mb-2 p-0 text-[12px] font-semibold text-body">Roughly how big is the plot?</legend>
+                  <legend className="mb-2 p-0 text-[13.5px] font-semibold text-body">Roughly how big is the plot?</legend>
                   <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Plot size">
                     {PLOT_SIZES.map((p) => {
                       const active = plot === p.id;
@@ -312,16 +312,16 @@ export function OnboardingFlow({
                           >
                             <span className="absolute left-[20%] top-[30%] h-[40%] w-[34%] rounded-[2px] border-[1.5px] border-(--plan-house-line) bg-(--plan-house)" />
                           </span>
-                          <span className="text-[13px] font-semibold text-ink">{p.label}</span>
-                          <span className="font-mono text-[9px] text-muted">{p.detail}</span>
+                          <span className="text-[14.5px] font-semibold text-ink">{p.label}</span>
+                          <span className="font-mono text-[11.5px] text-muted">{p.detail}</span>
                         </button>
                       );
                     })}
                   </div>
                 </fieldset>
                 {showInviteField && !pendingJoin && (
-                  <div className="flex flex-col gap-2 rounded-[14px] border border-border bg-card p-3">
-                    <label className="text-[12px] font-semibold text-body" htmlFor="invite-link">
+                  <div className="panel rounded-[22px] flex flex-col gap-2 p-3">
+                    <label className="text-[13.5px] font-semibold text-body" htmlFor="invite-link">
                       Paste the invite link you were sent
                     </label>
                     <div className="flex gap-2">
@@ -330,12 +330,12 @@ export function OnboardingFlow({
                         value={inviteLink ?? ""}
                         onChange={(e) => setInviteLink(e.target.value)}
                         placeholder="https://…/join/…"
-                        className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-3 py-[9px] font-mono text-[13px] text-ink outline-none focus:border-accent"
+                        className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-3 py-[9px] font-mono text-[14.5px] text-ink outline-none focus:border-accent"
                       />
                       <button
                         type="button"
                         onClick={openInviteLink}
-                        className="cursor-pointer rounded-[10px] border-none bg-accent px-4 text-[13px] font-semibold text-on-accent"
+                        className="cursor-pointer rounded-[10px] border-none bg-accent px-4 text-[14.5px] font-semibold text-on-accent"
                       >
                         Open
                       </button>
@@ -402,7 +402,7 @@ export function OnboardingFlow({
                         }`}
                       >
                         <span className="h-3 w-3 flex-none rounded-[3px]" style={{ background: zone.color }} />
-                        <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink">{zone.name}</span>
+                        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-ink">{zone.name}</span>
                         <span
                           aria-hidden
                           className={`material-symbols-rounded text-[20px] ${on ? "text-accent" : "text-faint"}`}
@@ -418,7 +418,7 @@ export function OnboardingFlow({
                   <button
                     type="button"
                     onClick={() => setCustomDraft("")}
-                    className="flex cursor-pointer items-center gap-1 self-start border-none bg-transparent p-0 text-[13px] font-semibold text-accent"
+                    className="flex cursor-pointer items-center gap-1 self-start border-none bg-transparent p-0 text-[14.5px] font-semibold text-accent"
                   >
                     <span aria-hidden className="material-symbols-rounded text-[18px]">
                       add
@@ -441,17 +441,17 @@ export function OnboardingFlow({
                       onKeyDown={(e) => e.key === "Escape" && setCustomDraft(null)}
                       placeholder="e.g. Chicken run"
                       aria-label="Name of your own zone"
-                      className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-3 py-[9px] text-[14px] text-ink outline-none focus:border-accent"
+                      className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-3 py-[9px] text-[15px] text-ink outline-none focus:border-accent"
                     />
                     <button
                       type="submit"
-                      className="cursor-pointer rounded-[10px] border-none bg-accent px-4 text-[13px] font-semibold text-on-accent"
+                      className="cursor-pointer rounded-[10px] border-none bg-accent px-4 text-[14.5px] font-semibold text-on-accent"
                     >
                       Add
                     </button>
                   </form>
                 )}
-                <p className="m-0 text-[12px] text-muted">You can move and resize everything later on the Plan.</p>
+                <p className="m-0 text-[13.5px] text-muted">You can move and resize everything later on the Plan.</p>
                 <ErrorNote error={error} />
               </Shell>
             </StepTransition>
@@ -470,7 +470,7 @@ export function OnboardingFlow({
                       type="button"
                       disabled={busy}
                       onClick={() => finish("/")}
-                      className="cursor-pointer border-none bg-transparent p-0 text-[14px] font-semibold text-muted"
+                      className="cursor-pointer border-none bg-transparent p-0 text-[15px] font-semibold text-muted"
                     >
                       Skip for now
                     </button>
@@ -479,11 +479,11 @@ export function OnboardingFlow({
               >
                 <div>
                   <Eyebrow>Step 3 of 3 · almost home</Eyebrow>
-                  <h1 className="m-0 mt-[6px] font-serif text-[28px] font-normal leading-[1.1] text-ink">
+                  <h1 className="m-0 mt-[6px] text-[28px] font-semibold tracking-[-0.025em] leading-[1.1] text-ink">
                     Who else looks after {shortName}?
                   </h1>
                 </div>
-                <div className="flex flex-col gap-[10px] rounded-[14px] border border-border bg-card p-3">
+                <div className="panel rounded-[22px] flex flex-col gap-[10px] p-3">
                   <div className="flex gap-[6px]">
                     <input
                       list="onboarding-relationships"
@@ -492,7 +492,7 @@ export function OnboardingFlow({
                       onChange={(e) => setRelationship(e.target.value)}
                       placeholder="Who are they? e.g. Partner"
                       aria-label="Their relationship to you"
-                      className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-[10px] py-[10px] text-[14px] text-ink outline-none focus:border-accent"
+                      className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-[10px] py-[10px] text-[15px] text-ink outline-none focus:border-accent"
                     />
                     <datalist id="onboarding-relationships">
                       {RELATIONSHIPS.map((r) => (
@@ -503,17 +503,17 @@ export function OnboardingFlow({
                       type="button"
                       disabled={busy}
                       onClick={createInvite}
-                      className="cursor-pointer rounded-[10px] border-none bg-accent px-[14px] text-[13px] font-semibold text-on-accent disabled:opacity-45"
+                      className="cursor-pointer rounded-[10px] border-none bg-accent px-[14px] text-[14.5px] font-semibold text-on-accent disabled:opacity-45"
                     >
                       Invite
                     </button>
                   </div>
                   {invited.map((invite) => (
                     <div key={invite.token} className="flex items-center gap-[10px]">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#5b7fa6] text-[12px] font-bold text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#5b7fa6] text-[13.5px] font-bold text-white">
                         {(invite.relationship || "?").charAt(0).toUpperCase()}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-[14px] text-ink">
+                      <span className="min-w-0 flex-1 truncate text-[15px] text-ink">
                         {invite.relationship || "Family member"}
                       </span>
                       <button
@@ -522,16 +522,16 @@ export function OnboardingFlow({
                           await navigator.clipboard.writeText(`${window.location.origin}/join/${invite.token}`).catch(() => {});
                           setCopied(invite.token);
                         }}
-                        className="cursor-pointer border-none bg-transparent p-0 text-[12px] font-semibold text-accent"
+                        className="cursor-pointer border-none bg-transparent p-0 text-[13.5px] font-semibold text-accent"
                       >
                         {copied === invite.token ? "Link copied ✓" : "Copy link"}
                       </button>
-                      <span className="rounded-[5px] bg-warn-soft px-[6px] py-[3px] font-mono text-[10px] text-warn-ink">
+                      <span className="rounded-[5px] bg-warn-soft px-[6px] py-[3px] font-mono text-[11.5px] text-warn-ink">
                         INVITED
                       </span>
                     </div>
                   ))}
-                  <span className="text-[12px] text-muted">
+                  <span className="text-[13.5px] text-muted">
                     {invited.length
                       ? "Send them the link; it works once and lasts 7 days."
                       : "Or share a link later from Settings › Household."}
@@ -549,7 +549,7 @@ export function OnboardingFlow({
                       type="button"
                       disabled={busy}
                       onClick={() => finish(first.href)}
-                      className="flex cursor-pointer flex-col items-center gap-2 rounded-[14px] border border-border bg-card px-[6px] py-[14px]"
+                      className="panel rounded-[22px] flex cursor-pointer flex-col items-center gap-2 px-[6px] py-[14px]"
                     >
                       <span
                         aria-hidden
@@ -558,7 +558,7 @@ export function OnboardingFlow({
                       >
                         {first.icon}
                       </span>
-                      <span className="text-[13px] font-semibold text-ink">{first.label}</span>
+                      <span className="text-[14.5px] font-semibold text-ink">{first.label}</span>
                     </button>
                   ))}
                 </div>

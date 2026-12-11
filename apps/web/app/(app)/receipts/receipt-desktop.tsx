@@ -156,8 +156,8 @@ export function ReceiptDesktop({
       <div className="flex h-full min-h-[640px] flex-col gap-4 px-7 py-6">
         <div className="flex items-end gap-[10px]">
           <div className="min-w-0 flex-1">
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Receipt</h1>
-            <div className="mt-1 font-mono text-[10px] text-muted">STEP 1 OF 3 · ADD THE RECEIPT</div>
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Receipt</h1>
+            <div className="mt-1 font-mono text-[11.5px] text-muted">STEP 1 OF 3 · ADD THE RECEIPT</div>
           </div>
           <StepPills steps={["Receipt", "Read", "Choose"]} current={0} />
         </div>
@@ -182,19 +182,19 @@ export function ReceiptDesktop({
     <div className="flex h-full min-h-[640px]">
       <div className="flex w-[340px] flex-none flex-col gap-3 border-r border-border px-5 py-6">
         <div>
-          <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Receipt</h1>
-          <div className="mt-1 truncate font-mono text-[10px] text-muted">
+          <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Receipt</h1>
+          <div className="mt-1 truncate font-mono text-[11.5px] text-muted">
             {(file?.name ?? "RECEIPT").toUpperCase()} · 1 PAGE
           </div>
         </div>
-        <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-[4px] border border-border bg-rail px-[18px] py-5 font-mono text-[11px] text-body shadow-[8px_12px_24px_-12px_rgba(31,38,34,.25)]">
+        <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-[4px] border border-border bg-rail px-[18px] py-5 font-mono text-[12.5px] text-body shadow-[8px_12px_24px_-12px_rgba(31,38,34,.25)]">
           {showPhoto || !rows ? (
             // eslint-disable-next-line @next/next/no-img-element -- locally-selected blob URL
             <img src={previewUrl} alt="The receipt you added" className="w-full rounded-[3px] object-contain" />
           ) : (
             <>
               <div className="text-center font-medium text-ink">{(merchant ?? "RECEIPT").toUpperCase()}</div>
-              {purchaseDate && <div className="text-center text-[10px] text-muted">{purchaseDate}</div>}
+              {purchaseDate && <div className="text-center text-[11.5px] text-muted">{purchaseDate}</div>}
               <div className="my-1 border-t border-dashed border-border-strong" />
               {rows.map((row) => (
                 <div
@@ -257,7 +257,7 @@ export function ReceiptDesktop({
 
       <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-7 py-6">
         <div className="flex items-center gap-2">
-          <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-accent">
+          <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-accent">
             {rows
               ? `${rows.length} ${rows.length === 1 ? "LINE" : "LINES"} FOUND · ${selectedRows.length} SELECTED · ${money(selectedTotal)} OF ${money(total)}`
               : "READING THE RECEIPT"}
@@ -298,7 +298,7 @@ export function ReceiptDesktop({
             </h2>
             <div className="grid grid-cols-[130px_160px_minmax(0,1fr)] gap-[10px]">
               <label className="flex flex-col gap-1">
-                <span className="text-[12px] font-semibold text-body">Currency</span>
+                <span className="text-[13.5px] font-semibold text-body">Currency</span>
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(normalizeCurrency(e.target.value))}
@@ -312,7 +312,7 @@ export function ReceiptDesktop({
                 </select>
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[12px] font-semibold text-body">Date</span>
+                <span className="text-[13.5px] font-semibold text-body">Date</span>
                 <input
                   type="date"
                   value={purchaseDate}
@@ -321,7 +321,7 @@ export function ReceiptDesktop({
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[12px] font-semibold text-body">Put everything in</span>
+                <span className="text-[13.5px] font-semibold text-body">Put everything in</span>
                 <select value={everything} onChange={(e) => setAllLocations(e.target.value)} className={FIELD}>
                   <option value="">No location</option>
                   {locations.map((l) => (
@@ -336,11 +336,11 @@ export function ReceiptDesktop({
             <div
               role="table"
               aria-label="Receipt lines"
-              className="overflow-hidden rounded-[14px] border border-border bg-card"
+              className="panel rounded-[22px] overflow-hidden"
             >
               <div
                 role="row"
-                className="grid gap-[10px] border-b border-border/60 px-[14px] py-[10px] font-mono text-[10px] text-muted"
+                className="grid gap-[10px] border-b border-border/60 px-[14px] py-[10px] font-mono text-[11.5px] text-muted"
                 style={{ gridTemplateColumns: COLUMNS }}
               >
                 <span role="columnheader" aria-label="Import" />
@@ -393,7 +393,7 @@ export function ReceiptDesktop({
                         aria-label="Name"
                         value={row.name}
                         onChange={(e) => update(row.key, { name: e.target.value })}
-                        className={`${CELL} w-full text-[14px] font-medium`}
+                        className={`${CELL} w-full text-[15px] font-medium`}
                       />
                     </span>
                     <span role="cell" className="min-w-0">
@@ -403,7 +403,7 @@ export function ReceiptDesktop({
                         min={1}
                         value={row.quantity}
                         onChange={(e) => update(row.key, { quantity: Number(e.target.value) || 1 })}
-                        className={`${CELL} w-full font-mono text-[12px]`}
+                        className={`${CELL} w-full font-mono text-[13.5px]`}
                       />
                     </span>
                     <span role="cell" className="min-w-0">
@@ -413,10 +413,10 @@ export function ReceiptDesktop({
                         value={row.price}
                         placeholder="0.00"
                         onChange={(e) => update(row.key, { price: e.target.value })}
-                        className={`${CELL} w-full font-mono text-[12px]`}
+                        className={`${CELL} w-full font-mono text-[13.5px]`}
                       />
                     </span>
-                    <span role="cell" className="relative flex min-w-0 items-center gap-[6px] text-[13px] text-body">
+                    <span role="cell" className="relative flex min-w-0 items-center gap-[6px] text-[14.5px] text-body">
                       <span
                         className="h-[7px] w-[7px] flex-none rounded-[2px]"
                         style={{ background: row.locationId ? placeColor(row.locationId) : "#c5c9bf" }}
@@ -448,7 +448,7 @@ export function ReceiptDesktop({
 
             {labels.length > 0 && (
               <div className="flex flex-wrap items-center gap-[6px]">
-                <span className="mr-1 text-[12px] font-semibold text-body">Labels for all</span>
+                <span className="mr-1 text-[13.5px] font-semibold text-body">Labels for all</span>
                 {labels.map((label) => {
                   const on = labelIds.has(label.id);
                   const chip = labelChip(label.color);
@@ -465,7 +465,7 @@ export function ReceiptDesktop({
                           return next;
                         })
                       }
-                      className="flex cursor-pointer items-center gap-1 rounded-full border px-[11px] py-[5px] text-[12px] font-semibold"
+                      className="flex cursor-pointer items-center gap-1 rounded-full border px-[11px] py-[5px] text-[13.5px] font-semibold"
                       style={
                         on
                           ? { background: chip.bg, color: chip.ink, borderColor: "transparent" }
@@ -476,7 +476,7 @@ export function ReceiptDesktop({
                             }
                       }
                     >
-                      <span aria-hidden className="material-symbols-rounded text-[14px]">
+                      <span aria-hidden className="material-symbols-rounded text-[15px]">
                         {on ? "check" : "add"}
                       </span>
                       {label.name}
@@ -485,7 +485,7 @@ export function ReceiptDesktop({
                 })}
               </div>
             )}
-            <p className="m-0 font-mono text-[10px] text-muted">TAB MOVES BETWEEN CELLS · SPACE TICKS A FOCUSED ROW</p>
+            <p className="m-0 font-mono text-[11.5px] text-muted">TAB MOVES BETWEEN CELLS · SPACE TICKS A FOCUSED ROW</p>
           </>
         ) : (
           <div className="flex flex-col gap-3">

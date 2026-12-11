@@ -101,7 +101,7 @@ export function summaryStats(item: SummaryItem, lastCareDate: string | null, com
 export function StatStrip({ stats, size = "md" }: { stats: Stat[]; size?: "sm" | "md" }) {
   return (
     <div
-      className={`grid rounded-xl border border-border bg-card px-1 text-center ${size === "sm" ? "py-[10px]" : "py-3"}`}
+      className={`panel rounded-[22px] grid px-1 text-center ${size ==="sm" ? "py-[10px]" : "py-3"}`}
       style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
     >
       {stats.map((stat, i) => (
@@ -109,7 +109,7 @@ export function StatStrip({ stats, size = "md" }: { stats: Stat[]; size?: "sm" |
           <div className={`truncate px-1 font-mono ${size === "sm" ? "text-[15px]" : "text-[16px]"} ${STAT_TONE[stat.tone]}`}>
             {stat.value}
           </div>
-          <div className="text-[11px] text-muted">{stat.label}</div>
+          <div className="text-[12.5px] text-muted">{stat.label}</div>
         </div>
       ))}
     </div>
@@ -150,11 +150,11 @@ export function detailRows(item: DetailItem, locationLabel: string, labelNames: 
 }
 
 export function DetailGrid({ rows, columns = 1 }: { rows: { k: string; v: string }[]; columns?: 1 | 2 }) {
-  if (rows.length === 0) return <p className="m-0 py-3 text-[13px] text-muted">No details yet.</p>;
+  if (rows.length === 0) return <p className="m-0 py-3 text-[14.5px] text-muted">No details yet.</p>;
   return (
     <dl className={`m-0 grid ${columns === 2 ? "lg:grid-cols-2 lg:gap-x-6" : ""}`}>
       {rows.map((row) => (
-        <div key={row.k} className="grid grid-cols-[110px_minmax(0,1fr)] gap-[10px] border-b border-border/40 py-2 text-[13px]">
+        <div key={row.k} className="grid grid-cols-[110px_minmax(0,1fr)] gap-[10px] border-b border-border/40 py-2 text-[14.5px]">
           <dt className="text-muted">{row.k}</dt>
           <dd className="m-0 truncate text-ink" title={row.v}>
             {row.v}
@@ -183,7 +183,7 @@ export function MiniPlan({ zoneIndex, label, className = "" }: { zoneIndex: numb
       <div className={`absolute left-6 top-6 h-24 w-40 rounded-[3px] border-[1.5px] ${building}`} />
       <div className="absolute left-[30px] top-9 h-[70px] w-[5px] bg-(--plan-shed-line)" />
       <span className="absolute left-6 top-10 h-5 w-5 rounded-full bg-accent shadow-[0_0_0_3px_var(--color-card)]" />
-      <span className="absolute bottom-[10px] left-[14px] right-[14px] truncate font-mono text-[10px] text-(--plan-ink)">{label}</span>
+      <span className="absolute bottom-[10px] left-[14px] right-[14px] truncate font-mono text-[11.5px] text-(--plan-ink)">{label}</span>
     </div>
   );
 }

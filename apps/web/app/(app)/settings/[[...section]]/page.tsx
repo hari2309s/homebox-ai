@@ -102,7 +102,7 @@ function SettingsSection({
       className="flex scroll-mt-4 flex-col gap-2 lg:gap-[18px]"
     >
       <div>
-        <div className={`font-mono text-[10px] ${danger ? "text-danger" : "text-muted"}`}>
+        <div className={`font-mono text-[11.5px] ${danger ? "text-danger" : "text-muted"}`}>
           {meta.eyebrow}
         </div>
         <h2 id={`${slug}-title`} className="m-0 font-serif text-[28px] font-normal text-ink">
@@ -114,9 +114,9 @@ function SettingsSection({
         {aside ? (
           <div className="flex flex-col gap-[14px]">{aside}</div>
         ) : "note" in meta ? (
-          <div className="hidden flex-col gap-2 rounded-[14px] border border-border bg-card p-4 lg:flex">
-            <span className="text-[14px] font-semibold text-ink">{meta.noteTitle}</span>
-            <span className="text-[13px] leading-normal text-muted">{meta.note}</span>
+          <div className="panel rounded-[22px] hidden flex-col gap-2 p-4 lg:flex">
+            <span className="text-[15px] font-semibold text-ink">{meta.noteTitle}</span>
+            <span className="text-[14.5px] leading-normal text-muted">{meta.note}</span>
           </div>
         ) : null}
       </div>
@@ -158,13 +158,13 @@ export default async function SettingsPage({ params }: { params: Promise<{ secti
   const passwordContent = <PasswordForm />;
   const appearanceContent = (
     <>
-      <span className="text-[12px] font-semibold text-body">Theme</span>
+      <span className="text-[13.5px] font-semibold text-body">Theme</span>
       <ThemeSwitcher />
     </>
   );
   const dataContent = (
     <>
-      <div className="text-[14px] font-semibold text-ink">Export</div>
+      <div className="text-[15px] font-semibold text-ink">Export</div>
       <div className="grid grid-cols-3 gap-[6px]">
         {[
           { href: "/api/export", icon: "data_object", format: "JSON", note: "Full inventory data" },
@@ -181,11 +181,11 @@ export default async function SettingsPage({ params }: { params: Promise<{ secti
               {x.icon}
             </span>
             <span className="font-mono text-xs text-ink">{x.format}</span>
-            <span className="text-[11px] leading-snug text-muted">{x.note}</span>
+            <span className="text-[12.5px] leading-snug text-muted">{x.note}</span>
           </a>
         ))}
       </div>
-      <div className="border-t border-border pt-3 text-[14px] font-semibold text-ink">Import</div>
+      <div className="border-t border-border pt-3 text-[15px] font-semibold text-ink">Import</div>
       <CsvImportForm />
       <ZipImportForm />
     </>
@@ -250,9 +250,9 @@ export default async function SettingsPage({ params }: { params: Promise<{ secti
       <SettingsSection
         slug="household"
         aside={
-          <div className="hidden flex-col gap-2 rounded-[14px] border border-border bg-card p-4 lg:flex">
-            <span className="text-[14px] font-semibold text-ink">Roles</span>
-            <span className="text-[13px] leading-normal text-muted">
+          <div className="panel rounded-[22px] hidden flex-col gap-2 p-4 lg:flex">
+            <span className="text-[15px] font-semibold text-ink">Roles</span>
+            <span className="text-[14.5px] leading-normal text-muted">
               The owner can invite and remove members. Members can add, edit and move anything in the household, and
               can leave it at any time.
             </span>

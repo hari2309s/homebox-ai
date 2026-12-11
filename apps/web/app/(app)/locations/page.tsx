@@ -76,8 +76,8 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
       <div data-full-bleed className="hidden h-full lg:flex">
         <div className="flex w-[clamp(440px,34vw,560px)] flex-none flex-col gap-3 border-r border-border px-5 py-6">
           <div>
-            <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Places</h1>
-            <div className="mt-1 font-mono text-[10px] text-muted">
+            <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Places</h1>
+            <div className="mt-1 font-mono text-[11.5px] text-muted">
               {topLocations.length} {topLocations.length === 1 ? "ZONE" : "ZONES"} · {totalSpots}{" "}
               {totalSpots === 1 ? "SPOT" : "SPOTS"}
             </div>
@@ -114,13 +114,13 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
                         key={child.id}
                         href={`/locations?selected=${child.id}`}
                         scroll={false}
-                        className="flex flex-col gap-1 rounded-[14px] border border-border bg-card px-[14px] py-3 no-underline hover:border-accent"
+                        className="panel rounded-[22px] flex flex-col gap-1 px-[14px] py-3 no-underline hover:border-accent"
                       >
                         <span className="flex justify-between gap-2">
-                          <span className="truncate text-[14px] font-semibold text-ink">{child.name}</span>
-                          <span className="font-mono text-[11px] text-muted">{countsById[child.id] ?? 0}</span>
+                          <span className="truncate text-[15px] font-semibold text-ink">{child.name}</span>
+                          <span className="font-mono text-[12.5px] text-muted">{countsById[child.id] ?? 0}</span>
                         </span>
-                        <span className="truncate text-[12px] text-muted">
+                        <span className="truncate text-[13.5px] text-muted">
                           {inside.length ? inside.slice(0, 3).join(", ") : "Nothing here yet"}
                         </span>
                       </Link>
@@ -128,13 +128,13 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
                   })}
                 </div>
               ) : null}
-              <div className="rounded-[14px] border border-border bg-card">
-                <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[10px] text-muted">
+              <div className="panel rounded-[22px] ">
+                <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[11.5px] text-muted">
                   <span>THINGS IN {selectedPlace.name.toUpperCase()}</span>
                   <span>{directThings.length}</span>
                 </div>
                 {directThings.length === 0 ? (
-                  <p className="m-0 px-[14px] py-3 text-[13px] text-muted">Nothing logged directly here.</p>
+                  <p className="m-0 px-[14px] py-3 text-[14.5px] text-muted">Nothing logged directly here.</p>
                 ) : (
                   directThings.map((thing) => (
                     <Link
@@ -142,7 +142,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
                       href={`/items?selected=${thing.id}`}
                       className="flex items-center gap-[10px] border-b border-border/40 px-[14px] py-[10px] no-underline last:border-b-0 hover:bg-selected-soft"
                     >
-                      <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{thing.name}</span>
+                      <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{thing.name}</span>
                       <span aria-hidden className="material-symbols-rounded text-[18px] text-muted">
                         chevron_right
                       </span>
@@ -154,7 +154,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
               <div className="font-serif text-[24px] text-ink">No places yet</div>
-              <p className="m-0 max-w-sm text-[13px] text-muted">
+              <p className="m-0 max-w-sm text-[14.5px] text-muted">
                 Add your house, garden or garage on the left, or draw them on the plan.
               </p>
             </div>
@@ -164,7 +164,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
 
       <div data-scroll-container className="flex h-full flex-col overflow-y-auto lg:hidden">
         <div className="flex flex-col gap-3 p-4">
-          <div className="px-1 font-mono text-[11px] tracking-wide text-muted">
+          <div className="px-1 font-mono text-[12.5px] tracking-wide text-muted">
             {topLocations.length} ZONES · {totalSpots} SPOTS
           </div>
           <LocationList locations={locations} pathById={pathById} countsById={countsById} />
@@ -172,7 +172,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
 
         <div className="sticky bottom-0 mt-auto border-t border-border/70 bg-surface/80 p-4 backdrop-blur-lg">
           <form action={createLocationAction} className="flex flex-col gap-2">
-            <div className="font-mono text-[10px] text-muted">NEW PLACE</div>
+            <div className="font-mono text-[11.5px] text-muted">NEW PLACE</div>
             <div className="grid grid-cols-[1fr_1fr_44px] gap-[6px]">
               <Input name="name" placeholder="e.g. Greenhouse" required />
               <Select name="parentId" defaultValue="">

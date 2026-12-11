@@ -38,7 +38,7 @@ export function MobileSettingsAccordion({ displayName, email, avatarUrl, profile
   return (
     <div className="flex flex-col gap-2 p-4 lg:hidden">
       {/* User card — expands profile section (avatar + name) */}
-      <div className="overflow-hidden rounded-[14px] border border-border bg-card">
+      <div className="panel rounded-[22px] overflow-hidden">
         <button
           type="button"
           onClick={() => toggle("profile")}
@@ -54,9 +54,9 @@ export function MobileSettingsAccordion({ displayName, email, avatarUrl, profile
           </span>
           <div className="min-w-0 flex-1 text-left">
             <div className="truncate text-[15px] font-semibold text-ink">{displayName || email}</div>
-            {displayName && <div className="truncate text-[12px] text-muted">{email}</div>}
+            {displayName && <div className="truncate text-[13.5px] text-muted">{email}</div>}
           </div>
-          <span className="text-[13px] font-semibold text-accent">{profileOpen ? "Close" : "Edit"}</span>
+          <span className="text-[14.5px] font-semibold text-accent">{profileOpen ? "Close" : "Edit"}</span>
         </button>
         <AnimatePresence initial={false}>
           {profileOpen && (
@@ -96,10 +96,10 @@ export function MobileSettingsAccordion({ displayName, email, avatarUrl, profile
                 </span>
               </span>
               <div className="min-w-0 flex-1 text-left">
-                <div className="text-[14px] font-semibold" style={{ color: row.tc ?? "#1f2622" }}>
+                <div className="text-[15px] font-semibold" style={{ color: row.tc ?? "#1f2622" }}>
                   {row.title}
                 </div>
-                <div className="truncate text-[12px] text-muted">{row.sub}</div>
+                <div className="truncate text-[13.5px] text-muted">{row.sub}</div>
               </div>
               <motion.span
                 animate={{ rotate: isOpen ? 180 : 0 }}
@@ -128,7 +128,7 @@ export function MobileSettingsAccordion({ displayName, email, avatarUrl, profile
 
       <LogoutButton variant="row" />
 
-      <div className="pb-4 text-center font-mono text-[10px] text-muted">HOMEBOX &middot; SETTINGS</div>
+      <div className="pb-4 text-center font-mono text-[11.5px] text-muted">HOMEBOX &middot; SETTINGS</div>
     </div>
   );
 }

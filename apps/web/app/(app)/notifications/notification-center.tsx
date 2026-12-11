@@ -48,12 +48,12 @@ function NotificationRow({ n, onClose }: { n: AppNotification; onClose: () => vo
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
-          <span className={`text-[13px] leading-snug ${n.read ? "text-body" : "font-semibold text-ink"}`}>
+          <span className={`text-[14.5px] leading-snug ${n.read ? "text-body" : "font-semibold text-ink"}`}>
             {n.title}
           </span>
-          <span className="flex-none font-mono text-[10px] text-muted">{timeAgo(n.timestamp)}</span>
+          <span className="flex-none font-mono text-[11.5px] text-muted">{timeAgo(n.timestamp)}</span>
         </span>
-        {n.body && <span className="mt-[1px] block text-[12px] leading-snug text-muted">{n.body}</span>}
+        {n.body && <span className="mt-[1px] block text-[13.5px] leading-snug text-muted">{n.body}</span>}
       </span>
       {!n.read && <span className="mt-[6px] h-2 w-2 flex-none rounded-full bg-accent" />}
     </motion.div>
@@ -119,7 +119,7 @@ export function NotificationBell({ placement = "up" }: { placement?: "up" | "dow
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 500, damping: 20 }}
-            className="absolute -right-[2px] -top-[2px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-danger px-[4px] font-mono text-[10px] font-bold text-white"
+            className="absolute -right-[2px] -top-[2px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-danger px-[4px] font-mono text-[11.5px] font-bold text-white"
           >
             {unread > 9 ? "9+" : unread}
           </motion.span>
@@ -136,13 +136,13 @@ export function NotificationBell({ placement = "up" }: { placement?: "up" | "dow
             className={`absolute z-[95] w-[340px] ${placement === "down" ? "top-full right-0 mt-2" : "bottom-full left-0 mb-2"} overflow-hidden rounded-[14px] border border-border bg-card shadow-[8px_12px_24px_-10px_rgba(31,38,34,.35)]`}
           >
             <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
-              <span className="text-[14px] font-semibold text-ink">Notifications</span>
+              <span className="text-[15px] font-semibold text-ink">Notifications</span>
               <span className="flex gap-1">
                 {unread > 0 && (
                   <button
                     type="button"
                     onClick={markAllRead}
-                    className="cursor-pointer border-none bg-transparent font-mono text-[10px] text-accent hover:underline"
+                    className="cursor-pointer border-none bg-transparent font-mono text-[11.5px] text-accent hover:underline"
                   >
                     MARK ALL READ
                   </button>
@@ -151,7 +151,7 @@ export function NotificationBell({ placement = "up" }: { placement?: "up" | "dow
                   <button
                     type="button"
                     onClick={clearAll}
-                    className="cursor-pointer border-none bg-transparent font-mono text-[10px] text-muted hover:text-ink"
+                    className="cursor-pointer border-none bg-transparent font-mono text-[11.5px] text-muted hover:text-ink"
                   >
                     CLEAR
                   </button>
@@ -165,7 +165,7 @@ export function NotificationBell({ placement = "up" }: { placement?: "up" | "dow
                   <span aria-hidden className="material-symbols-rounded text-[32px] text-muted">
                     notifications_off
                   </span>
-                  <span className="text-[13px] text-muted">Nothing here yet</span>
+                  <span className="text-[14.5px] text-muted">Nothing here yet</span>
                 </div>
               ) : (
                 <AnimatePresence mode="popLayout">
@@ -214,7 +214,7 @@ export function FloatingNotificationBell() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 500, damping: 20 }}
-            className="absolute -right-[2px] -top-[2px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-danger px-[4px] font-mono text-[10px] font-bold text-white"
+            className="absolute -right-[2px] -top-[2px] flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-danger px-[4px] font-mono text-[11.5px] font-bold text-white"
           >
             {unread > 9 ? "9+" : unread}
           </motion.span>

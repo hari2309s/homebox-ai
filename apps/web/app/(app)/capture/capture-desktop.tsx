@@ -86,8 +86,8 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
     <div className="flex h-full min-h-[640px] flex-col gap-4 px-7 py-6">
       <div className="flex items-end gap-[10px]">
         <div className="min-w-0 flex-1">
-          <h1 className="m-0 font-serif text-[30px] font-normal leading-none text-ink">Add a thing</h1>
-          <div className="mt-1 font-mono text-[10px] text-muted">
+          <h1 className="m-0 text-[30px] font-semibold tracking-[-0.025em] leading-none text-ink">Add a thing</h1>
+          <div className="mt-1 font-mono text-[11.5px] text-muted">
             STEP {step + 1} OF 3 · {STEP_LABELS[step]}
           </div>
         </div>
@@ -138,7 +138,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
                 </div>
               )}
               {draft && (
-                <span className="absolute left-3 top-3 max-w-[85%] truncate rounded-[5px] bg-accent px-[7px] py-[3px] font-mono text-[10px] text-on-accent">
+                <span className="absolute left-3 top-3 max-w-[85%] truncate rounded-[5px] bg-accent px-[7px] py-[3px] font-mono text-[11.5px] text-on-accent">
                   {draft.name.toUpperCase()}
                 </span>
               )}
@@ -173,7 +173,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
                 <span aria-hidden className="material-symbols-rounded text-warn">
                   help
                 </span>
-                <span className="flex-1 text-[13px] leading-[1.45] text-warn-ink">
+                <span className="flex-1 text-[14.5px] leading-[1.45] text-warn-ink">
                   <b>Check before saving.</b> Fields marked AI are my guesses from the photo, especially the price and
                   date.
                 </span>
@@ -191,7 +191,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
                   event.currentTarget.requestSubmit();
                 }
               }}
-              className="flex min-h-0 flex-col gap-[10px] overflow-y-auto rounded-[14px] border border-border bg-card px-4 pb-4 pt-1"
+              className="panel rounded-[22px] flex min-h-0 flex-col gap-[10px] overflow-y-auto px-4 pb-4 pt-1"
             >
               <h2 className="m-0 pt-[10px] font-serif text-[18px] font-normal text-ink">Details</h2>
               <div className="grid grid-cols-2 gap-x-3 gap-y-[10px]">
@@ -253,7 +253,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
               </div>
               {labels.length > 0 && (
                 <fieldset className="m-0 flex flex-col gap-[6px] border-none p-0">
-                  <legend className="mb-[6px] p-0 text-[12px] font-semibold text-body">Labels</legend>
+                  <legend className="mb-[6px] p-0 text-[13.5px] font-semibold text-body">Labels</legend>
                   <div className="flex flex-wrap gap-[6px]">
                     {labels.map((label) => {
                       const on = selectedLabels.has(label.id);
@@ -271,7 +271,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
                               return next;
                             })
                           }
-                          className="flex cursor-pointer items-center gap-1 rounded-full border px-[11px] py-[5px] text-[12px] font-semibold"
+                          className="flex cursor-pointer items-center gap-1 rounded-full border px-[11px] py-[5px] text-[13.5px] font-semibold"
                           style={
                             on
                               ? { background: chip.bg, color: chip.ink, borderColor: "transparent" }
@@ -282,7 +282,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
                                 }
                           }
                         >
-                          <span aria-hidden className="material-symbols-rounded text-[14px]">
+                          <span aria-hidden className="material-symbols-rounded text-[15px]">
                             {on ? "check" : "add"}
                           </span>
                           {label.name}
@@ -292,10 +292,10 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
                   </div>
                 </fieldset>
               )}
-              <span className="mt-auto pt-2 font-mono text-[10px] text-muted">⌘↵ SAVES</span>
+              <span className="mt-auto pt-2 font-mono text-[11.5px] text-muted">⌘↵ SAVES</span>
             </form>
           ) : (
-            <div className="flex flex-col gap-3 rounded-[14px] border border-border bg-card p-4">
+            <div className="panel rounded-[22px] flex flex-col gap-3 p-4">
               {[0, 1, 2, 3].map((i) => (
                 <span key={i} className="h-10 rounded-[10px] bg-surface-soft" />
               ))}

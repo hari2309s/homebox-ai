@@ -77,7 +77,7 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
   return (
     <div data-scroll-container className="flex h-full flex-col overflow-y-auto">
       <div className="flex flex-col gap-3 p-4">
-        <div className="px-1 font-mono text-[11px] tracking-wide text-muted">
+        <div className="px-1 font-mono text-[12.5px] tracking-wide text-muted">
           PICK A THING · I&apos;LL SUGGEST A ROUTINE
         </div>
 
@@ -85,13 +85,13 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
 
         {/* Item picker + suggest button */}
         <div className="flex gap-2">
-          <div className="relative flex flex-1 items-center gap-[10px] rounded-xl border border-border bg-card px-[10px] py-2">
+          <div className="panel rounded-[22px] relative flex flex-1 items-center gap-[10px] px-[10px] py-2">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[repeating-linear-gradient(135deg,#dfe8d6_0_4px,#eef3e9_4px_8px)]" />
             <div className="min-w-0 flex-1">
               {selectedItem ? (
-                <div className="truncate text-[14px] font-semibold text-ink">{selectedItem.name}</div>
+                <div className="truncate text-[15px] font-semibold text-ink">{selectedItem.name}</div>
               ) : (
-                <div className="text-[14px] text-muted">Choose an item…</div>
+                <div className="text-[15px] text-muted">Choose an item…</div>
               )}
             </div>
             <select
@@ -111,7 +111,7 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
             type="button"
             onClick={handleGetSuggestions}
             disabled={!itemId || loading}
-            className="flex cursor-pointer items-center gap-[6px] rounded-xl border-none bg-accent px-[14px] text-[14px] font-semibold text-on-accent disabled:opacity-50"
+            className="flex cursor-pointer items-center gap-[6px] rounded-xl border-none bg-accent px-[14px] text-[15px] font-semibold text-on-accent disabled:opacity-50"
           >
             <span className="material-symbols-rounded text-[18px]">auto_awesome</span>
             {loading ? "…" : "Suggest"}
@@ -131,7 +131,7 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
         {suggestions?.warrantyExpiringSoon && (
           <div className="flex items-start gap-[10px] rounded-xl bg-danger-soft px-3 py-[11px]">
             <span className="material-symbols-rounded text-danger">gpp_maybe</span>
-            <p className="flex-1 text-[13px] leading-snug text-danger-ink">
+            <p className="flex-1 text-[14.5px] leading-snug text-danger-ink">
               <b>Warranty is expiring soon.</b> If something&apos;s wrong, claim it now while the receipt is on file.
             </p>
           </div>
@@ -150,7 +150,7 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
                 return (
                   <div
                     key={`${suggestion.name}-${index}`}
-                    className="flex flex-col gap-[10px] rounded-[14px] border border-border bg-card p-3 shadow-card"
+                    className="panel rounded-[22px] flex flex-col gap-[10px] p-3"
                   >
                     <div className="flex items-start gap-[10px]">
                       <span
@@ -161,7 +161,7 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
                       </span>
                       <div className="flex-1">
                         <div className="text-[15px] font-semibold text-ink">{suggestion.name}</div>
-                        <div className="mt-0.5 text-[13px] leading-snug text-muted">{suggestion.reason}</div>
+                        <div className="mt-0.5 text-[14.5px] leading-snug text-muted">{suggestion.reason}</div>
                         {suggestion.weather && (
                           <div className="mt-2">
                             <WeatherNote note={suggestion.weather} />
@@ -170,14 +170,14 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
                       </div>
                     </div>
                     <div className="flex items-center gap-[6px]">
-                      <span className="rounded-lg bg-surface-soft px-[9px] py-[7px] font-mono text-[11px] text-ink">
+                      <span className="rounded-lg bg-surface-soft px-[9px] py-[7px] font-mono text-[12.5px] text-ink">
                         {formatDate(suggestion.recommendedDate)}
                       </span>
                       <Select
                         value={assignees[index] ?? currentUserId}
                         onChange={(e) => setAssignees((prev) => ({ ...prev, [index]: e.target.value }))}
                         disabled={accepted || pending}
-                        className="flex-1 !rounded-lg !py-[5px] !text-[13px]"
+                        className="flex-1 !rounded-lg !py-[5px] !text-[14.5px]"
                       >
                         {householdUsers.map((person) => (
                           <option key={person.userId} value={person.userId}>
@@ -189,7 +189,7 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
                         type="button"
                         onClick={() => handleAccept(suggestion, index)}
                         disabled={accepted || pending}
-                        className={`flex cursor-pointer items-center gap-1 rounded-lg border px-[10px] py-[6px] text-[13px] font-semibold ${
+                        className={`flex cursor-pointer items-center gap-1 rounded-lg border px-[10px] py-[6px] text-[14.5px] font-semibold ${
                           accepted
                             ? "border-border bg-selected text-moss-ink"
                             : "border-none bg-accent text-on-accent"

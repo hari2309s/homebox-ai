@@ -35,7 +35,7 @@ export default async function MaintenancePage() {
       <div data-scroll-container className="flex h-full flex-col overflow-y-auto">
         <div className="p-4">
           <div className="font-serif text-[30px] leading-none text-ink">Care &amp; upkeep</div>
-          <div className="mt-1 font-mono text-[11px] tracking-wide text-muted">ADD SOME THINGS FIRST</div>
+          <div className="mt-1 font-mono text-[12.5px] tracking-wide text-muted">ADD SOME THINGS FIRST</div>
         </div>
         <div className="flex-1 p-4">
           <EmptyState>Add some items first, then come back here for maintenance and warranty suggestions.</EmptyState>

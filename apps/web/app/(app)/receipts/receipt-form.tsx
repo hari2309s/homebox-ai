@@ -25,7 +25,7 @@ interface DraftRow {
 function StepHeader({ step, total, label }: { step: number; total: number; label: string }) {
   return (
     <div className="flex flex-col gap-3 px-4 pb-3 pt-1">
-      <div className="text-center font-mono text-[10px] text-muted">
+      <div className="text-center font-mono text-[11.5px] text-muted">
         STEP {step} OF {total} · {label.toUpperCase()}
       </div>
       <div className="grid grid-cols-3 gap-1">
@@ -157,12 +157,12 @@ export function ReceiptForm({ locations, labels }: ReceiptFormProps) {
 
       <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4">
         {merchant && (
-          <p className="font-mono text-[11px] text-muted">{merchant.toUpperCase()}</p>
+          <p className="font-mono text-[12.5px] text-muted">{merchant.toUpperCase()}</p>
         )}
 
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {rows.map((row) => (
-            <li key={row.key} className="flex items-center gap-2 rounded-[14px] border border-border bg-card p-3">
+            <li key={row.key} className="panel rounded-[22px] flex items-center gap-2 p-3">
               <input
                 type="checkbox"
                 checked={row.included}
@@ -223,7 +223,7 @@ export function ReceiptForm({ locations, labels }: ReceiptFormProps) {
             {labels.map((label) => (
               <label
                 key={label.id}
-                className="flex items-center gap-2 rounded-[10px] border border-border bg-card px-[10px] py-[7px] text-[13px] font-medium text-ink"
+                className="flex items-center gap-2 rounded-[10px] border border-border bg-card px-[10px] py-[7px] text-[14.5px] font-medium text-ink"
               >
                 <input type="checkbox" name="labelIds" value={label.id} className="accent-accent" />
                 {label.name}

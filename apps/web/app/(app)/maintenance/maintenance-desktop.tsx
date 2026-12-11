@@ -124,7 +124,7 @@ function ItemCombobox({
             setOpen(true);
           }}
           onKeyDown={onKeyDown}
-          className="min-w-0 flex-1 border-none bg-transparent text-[14px] font-semibold text-ink outline-none placeholder:font-normal placeholder:text-muted"
+          className="min-w-0 flex-1 border-none bg-transparent text-[15px] font-semibold text-ink outline-none placeholder:font-normal placeholder:text-muted"
         />
         <span aria-hidden className="material-symbols-rounded text-muted">
           expand_more
@@ -137,7 +137,7 @@ function ItemCombobox({
           className="absolute left-[-10px] right-[-150px] top-[calc(100%+12px)] z-30 m-0 max-h-[320px] list-none overflow-y-auto rounded-[12px] border border-border bg-card p-1 shadow-[8px_12px_24px_-10px_rgba(31,38,34,.35)]"
         >
           {results.length === 0 ? (
-            <li className="px-3 py-2 text-[13px] text-muted">No things match.</li>
+            <li className="px-3 py-2 text-[14.5px] text-muted">No things match.</li>
           ) : (
             results.map((item, i) => (
               <li
@@ -154,8 +154,8 @@ function ItemCombobox({
               >
                 <span className="h-7 w-7 flex-none rounded-[7px]" style={{ backgroundImage: item.stripe }} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-medium text-ink">{item.name}</span>
-                  <span className="block truncate font-mono text-[9px] text-muted">
+                  <span className="block truncate text-[14.5px] font-medium text-ink">{item.name}</span>
+                  <span className="block truncate font-mono text-[11.5px] text-muted">
                     {item.place.toUpperCase() || "NOT PLACED"}
                   </span>
                 </span>
@@ -287,10 +287,10 @@ export function MaintenanceDesktop({
     <div className="flex flex-col gap-[18px] px-8 py-7">
       <div className="flex items-end gap-4">
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[11px] text-muted">SEASONS · CARE PLANS</div>
-          <h1 className="m-0 font-serif text-[36px] font-normal leading-[1.1] text-ink">Look after something</h1>
+          <div className="font-mono text-[12.5px] text-muted">SEASONS · CARE PLANS</div>
+          <h1 className="m-0 text-[36px] font-semibold tracking-[-0.025em] leading-[1.1] text-ink">Look after something</h1>
         </div>
-        <div className="flex w-[420px] items-center gap-[10px] rounded-xl border border-border bg-card py-[6px] pl-[10px] pr-[6px] focus-within:border-accent">
+        <div className="panel rounded-[22px] flex w-[420px] items-center gap-[10px] py-[6px] pl-[10px] pr-[6px] focus-within:border-accent">
           <ItemCombobox
             items={items}
             value={item}
@@ -304,7 +304,7 @@ export function MaintenanceDesktop({
             type="button"
             onClick={suggest}
             disabled={!item || loading}
-            className="flex h-9 flex-none cursor-pointer items-center gap-[6px] rounded-[9px] border-none bg-accent px-3 text-[13px] font-semibold text-on-accent disabled:opacity-50"
+            className="flex h-9 flex-none cursor-pointer items-center gap-[6px] rounded-[9px] border-none bg-accent px-3 text-[14.5px] font-semibold text-on-accent disabled:opacity-50"
           >
             <span aria-hidden className="material-symbols-rounded text-[18px]">
               auto_awesome
@@ -330,7 +330,7 @@ export function MaintenanceDesktop({
           <span aria-hidden className="material-symbols-rounded text-danger">
             gpp_maybe
           </span>
-          <span className="flex-1 text-[13px] leading-[1.45] text-danger-ink">
+          <span className="flex-1 text-[14.5px] leading-[1.45] text-danger-ink">
             <b>
               {warrantyDays !== null && warrantyDays >= 0
                 ? `Warranty ends in ${warrantyDays} ${warrantyDays === 1 ? "day" : "days"} (${monthDay(item.warrantyExpires!)}).`
@@ -340,7 +340,7 @@ export function MaintenanceDesktop({
           </span>
           <Link
             href={`/items/${item.id}#attachments`}
-            className="text-[13px] font-semibold text-danger no-underline hover:underline"
+            className="text-[14.5px] font-semibold text-danger no-underline hover:underline"
           >
             Open receipt
           </Link>
@@ -350,7 +350,7 @@ export function MaintenanceDesktop({
       {loading ? (
         <div className="grid grid-cols-3 gap-4" aria-busy="true" aria-label="Getting suggestions">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex h-[220px] flex-col gap-3 rounded-[14px] border border-border bg-card p-4">
+            <div key={i} className="panel rounded-[22px] flex h-[220px] flex-col gap-3 p-4">
               <HoppingSquares />
               <span className="h-5 w-3/4 rounded bg-surface-soft" />
               <span className="h-3 w-full rounded bg-surface-soft" />
@@ -360,7 +360,7 @@ export function MaintenanceDesktop({
         </div>
       ) : suggestions ? (
         suggestions.suggestions.length === 0 ? (
-          <p className="m-0 text-[14px] text-muted">Nothing to do for this one right now.</p>
+          <p className="m-0 text-[15px] text-muted">Nothing to do for this one right now.</p>
         ) : (
           <div className="grid grid-cols-3 gap-4">
             {suggestions.suggestions.map((suggestion, index) => {
@@ -370,7 +370,7 @@ export function MaintenanceDesktop({
               return (
                 <div
                   key={`${suggestion.name}-${index}`}
-                  className="flex flex-col gap-[10px] rounded-[14px] border border-border bg-card p-4 shadow-[8px_12px_24px_-14px_rgba(31,38,34,.25)]"
+                  className="panel rounded-[22px] flex flex-col gap-[10px] p-4 shadow-[8px_12px_24px_-14px_rgba(31,38,34,.25)]"
                 >
                   <div className="flex items-center gap-[10px]">
                     <span
@@ -380,16 +380,16 @@ export function MaintenanceDesktop({
                     >
                       {style.icon}
                     </span>
-                    <span className="flex-1 font-mono text-[10px] text-accent">SUGGESTED</span>
-                    <span className="font-mono text-[10px] text-muted">{monthDay(suggestion.recommendedDate)}</span>
+                    <span className="flex-1 font-mono text-[11.5px] text-accent">SUGGESTED</span>
+                    <span className="font-mono text-[11.5px] text-muted">{monthDay(suggestion.recommendedDate)}</span>
                   </div>
                   <div className="font-serif text-[19px] leading-[1.2] text-ink">{suggestion.name}</div>
-                  <p className="m-0 flex-1 text-[14px] leading-normal text-body">{suggestion.reason}</p>
+                  <p className="m-0 flex-1 text-[15px] leading-normal text-body">{suggestion.reason}</p>
                   {suggestion.weather && <WeatherNote note={suggestion.weather} />}
                   <div className="flex items-center gap-[6px]">
-                    <label className="relative flex min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-border px-[10px] py-[6px] text-[13px] text-ink">
+                    <label className="relative flex min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-border px-[10px] py-[6px] text-[14.5px] text-ink">
                       <span
-                        className="flex h-5 w-5 flex-none items-center justify-center rounded-full text-[10px] font-bold text-white"
+                        className="flex h-5 w-5 flex-none items-center justify-center rounded-full text-[11.5px] font-bold text-white"
                         style={{ background: colorForAssignee(assignee || null) }}
                       >
                         {assigneeInitial(assignee || null, householdUsers)}
@@ -417,7 +417,7 @@ export function MaintenanceDesktop({
                       type="button"
                       onClick={() => accept(index, suggestion)}
                       disabled={isAdded || pending.has(index)}
-                      className={`flex h-[34px] flex-none cursor-pointer items-center rounded-[9px] px-3 text-[13px] font-semibold ${
+                      className={`flex h-[34px] flex-none cursor-pointer items-center rounded-[9px] px-3 text-[14.5px] font-semibold ${
                         isAdded
                           ? "border border-accent bg-card text-accent"
                           : "border-none bg-accent text-on-accent disabled:opacity-60"
@@ -436,7 +436,7 @@ export function MaintenanceDesktop({
           <span aria-hidden className="material-symbols-rounded text-[28px] text-accent">
             yard
           </span>
-          <p className="m-0 max-w-md text-[14px] text-muted">
+          <p className="m-0 max-w-md text-[15px] text-muted">
             {item
               ? `Ask for a care plan for ${item.name}. I'll suggest what to do and when.`
               : "Pick a thing above and I'll suggest a care routine for it."}
@@ -445,13 +445,13 @@ export function MaintenanceDesktop({
       )}
 
       {item && (
-        <div className="rounded-[14px] border border-border bg-card">
-          <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[10px] text-muted">
+        <div className="panel rounded-[22px] ">
+          <div className="flex justify-between border-b border-border/60 px-[14px] py-3 font-mono text-[11.5px] text-muted">
             <span>ALREADY SCHEDULED FOR {item.name.toUpperCase()}</span>
             <span>{scheduled.length}</span>
           </div>
           {scheduled.length === 0 ? (
-            <p className="m-0 px-[14px] py-3 text-[13px] text-muted">Nothing scheduled yet.</p>
+            <p className="m-0 px-[14px] py-3 text-[14.5px] text-muted">Nothing scheduled yet.</p>
           ) : (
             scheduled.map((r) => (
               <Link
@@ -460,8 +460,8 @@ export function MaintenanceDesktop({
                 className="flex items-center gap-[10px] border-b border-border/40 px-[14px] py-[11px] no-underline last:border-b-0 hover:bg-selected-soft"
               >
                 <span className="h-2 w-2 rounded-[2px]" style={{ background: colorForAssignee(r.assignedToUserId) }} />
-                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{r.title}</span>
-                <span className="font-mono text-[10px] text-muted">
+                <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{r.title}</span>
+                <span className="font-mono text-[11.5px] text-muted">
                   {monthDay(r.dueDate)} · {nameFor(r.assignedToUserId).toUpperCase()}
                 </span>
               </Link>

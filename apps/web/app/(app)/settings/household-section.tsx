@@ -30,7 +30,7 @@ const RELATIONSHIPS = [
   "Friend",
 ];
 const AVATAR_COLORS = ["#5b7fa6", "#b0643f", "#8a7a4f", "#3f8a8a"];
-const SMALL = "cursor-pointer rounded-[9px] px-3 py-[7px] text-[12px] font-semibold disabled:opacity-50";
+const SMALL = "cursor-pointer rounded-[9px] px-3 py-[7px] text-[13.5px] font-semibold disabled:opacity-50";
 
 function initialOf(text: string | null | undefined) {
   return (text ?? "?").trim().charAt(0).toUpperCase() || "?";
@@ -48,7 +48,7 @@ function RoleChip({ role }: { role: "owner" | "member" | "pending" }) {
       : role === "pending"
         ? "bg-warn-soft text-warn-ink"
         : "bg-surface-soft text-body";
-  return <span className={`rounded-[6px] px-[7px] py-1 font-mono text-[10px] ${style}`}>{role.toUpperCase()}</span>;
+  return <span className={`rounded-[6px] px-[7px] py-1 font-mono text-[11.5px] ${style}`}>{role.toUpperCase()}</span>;
 }
 
 function RelationshipInput({
@@ -94,7 +94,7 @@ function RelationshipInput({
             event.currentTarget.blur();
           }
         }}
-        className="w-[124px] rounded-[8px] border border-border bg-card px-2 py-[5px] text-[12px] text-ink outline-none placeholder:text-muted focus:border-accent"
+        className="w-[124px] rounded-[8px] border border-border bg-card px-2 py-[5px] text-[13.5px] text-ink outline-none placeholder:text-muted focus:border-accent"
       />
       <datalist id={listId}>
         {RELATIONSHIPS.map((r) => (
@@ -175,7 +175,7 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
   if (status.role === "member") {
     return (
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[14px] leading-normal text-body">
+        <p className="m-0 text-[15px] leading-normal text-body">
           You&apos;re sharing <b className="text-ink">{status.ownerName ?? status.ownerEmail ?? "another account"}</b>
           &apos;s household
           {status.relationship ? ` as their ${status.relationship.toLowerCase()}` : ""}. You can see, add and move
@@ -223,8 +223,8 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
             {initialOf(selfName || selfEmail)}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[14px] font-semibold text-ink">{selfName || selfEmail} (you)</span>
-            {selfName && <span className="block truncate text-[12px] text-muted">{selfEmail}</span>}
+            <span className="block truncate text-[15px] font-semibold text-ink">{selfName || selfEmail} (you)</span>
+            {selfName && <span className="block truncate text-[13.5px] text-muted">{selfEmail}</span>}
           </span>
           <RoleChip role="owner" />
         </li>
@@ -240,8 +240,8 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
                 {initialOf(label)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-semibold text-ink">{label}</span>
-                <span className="block truncate text-[12px] text-muted">
+                <span className="block truncate text-[15px] font-semibold text-ink">{label}</span>
+                <span className="block truncate text-[13.5px] text-muted">
                   {member.name && member.email ? member.email : (member.relationship ?? "Member")}
                 </span>
               </span>
@@ -280,10 +280,10 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
               </span>
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[14px] font-semibold text-ink">
+              <span className="block truncate text-[15px] font-semibold text-ink">
                 Invite{invite.relationship ? ` for your ${invite.relationship.toLowerCase()}` : ""}
               </span>
-              <span className="block truncate text-[12px] text-muted">{daysLeft(invite.expiresAt)}</span>
+              <span className="block truncate text-[13.5px] text-muted">{daysLeft(invite.expiresAt)}</span>
             </span>
             <RoleChip role="pending" />
             <button
@@ -315,7 +315,7 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
       </ul>
 
       <div className="flex flex-col gap-2 pt-1">
-        <span className="text-[14px] font-semibold text-ink">Invite a family member</span>
+        <span className="text-[15px] font-semibold text-ink">Invite a family member</span>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-1">
             <input
@@ -325,7 +325,7 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
               onChange={(event) => setRelationship(event.target.value)}
               placeholder="Who are they? e.g. Partner"
               aria-label="Their relationship to you"
-              className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-3 py-[9px] text-[14px] text-ink outline-none placeholder:text-muted focus:border-accent"
+              className="min-w-0 flex-1 rounded-[10px] border border-border bg-card px-3 py-[9px] text-[15px] text-ink outline-none placeholder:text-muted focus:border-accent"
             />
             <datalist id={inviteListId}>
               {RELATIONSHIPS.map((r) => (
@@ -337,7 +337,7 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
             type="button"
             onClick={handleInvite}
             disabled={creating}
-            className="flex shrink-0 cursor-pointer items-center justify-center gap-[6px] rounded-[10px] border-none bg-accent px-4 py-[10px] text-[13px] font-semibold text-on-accent disabled:opacity-60"
+            className="flex shrink-0 cursor-pointer items-center justify-center gap-[6px] rounded-[10px] border-none bg-accent px-4 py-[10px] text-[14.5px] font-semibold text-on-accent disabled:opacity-60"
           >
             <span aria-hidden className="material-symbols-rounded text-[16px]">
               link
@@ -345,7 +345,7 @@ export function HouseholdSection({ selfEmail, selfName }: { selfEmail: string; s
             {creating ? "Creating…" : "Create invite link"}
           </button>
         </div>
-        <span className="text-[12px] text-muted">
+        <span className="text-[13.5px] text-muted">
           The link is copied for you to send. It works once and lasts 7 days. They can sign in or create an account from
           it.
         </span>

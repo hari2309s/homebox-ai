@@ -64,11 +64,11 @@ export function TopBar({ householdLabel, itemCount, placeCount, members }: TopBa
         </p>
       </div>
 
-      <p className="ml-auto hidden font-mono text-[12px] whitespace-nowrap text-muted xl:block">{clock}</p>
+      <p className="ml-auto hidden font-mono text-[13.5px] whitespace-nowrap text-muted xl:block">{clock}</p>
 
       <div className="ml-auto flex items-center gap-2 xl:ml-4">
         <form action="/items" method="GET" role="search">
-          <label className="glass flex h-11 w-[240px] items-center gap-2 rounded-full px-4 text-[14px] text-muted focus-within:ring-2 focus-within:ring-accent/40">
+          <label className="glass flex h-11 w-[240px] items-center gap-2 rounded-full px-4 text-[15px] text-muted focus-within:ring-2 focus-within:ring-accent/40">
             <span className="material-symbols-rounded text-[19px]">search</span>
             <input
               ref={searchRef}
@@ -76,9 +76,9 @@ export function TopBar({ householdLabel, itemCount, placeCount, members }: TopBa
               type="search"
               placeholder="Search"
               aria-label="Search things"
-              className="min-w-0 flex-1 border-none bg-transparent text-[14px] text-ink outline-none placeholder:text-muted"
+              className="min-w-0 flex-1 border-none bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
             />
-            <kbd className="rounded-[6px] bg-surface-soft px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd>
+            <kbd className="rounded-[6px] bg-surface-soft px-1.5 py-0.5 font-mono text-[12.5px]">⌘K</kbd>
           </label>
         </form>
 
@@ -93,13 +93,13 @@ export function TopBar({ householdLabel, itemCount, placeCount, members }: TopBa
         <Link
           href="/settings/household"
           aria-label={members.length > 1 ? `Household: ${names}` : "Invite someone to your household"}
-          className="glass flex h-11 items-center gap-2 rounded-full pr-4 pl-1.5 text-[14px] text-ink no-underline"
+          className="glass flex h-11 items-center gap-2 rounded-full pr-4 pl-1.5 text-[15px] text-ink no-underline"
         >
           <span className="flex">
             {members.slice(0, 3).map((member, i) => (
               <span
                 key={member.userId}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-bold text-white ring-2 ring-card"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[13.5px] font-bold text-white ring-2 ring-card"
                 style={{ background: member.color, marginLeft: i === 0 ? 0 : -8 }}
               >
                 {member.initial}

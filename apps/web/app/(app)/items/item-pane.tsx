@@ -39,7 +39,7 @@ export function EmptyPane({ locations }: { locations: LocationRow[] }) {
     <div className="flex h-full flex-col items-center justify-center gap-4 p-10 text-center">
       <MiniPlan zoneIndex={locations.length ? 0 : -1} label="YOUR PROPERTY" className="h-[150px] w-[260px]" />
       <div className="font-serif text-[22px] text-ink">Pick a thing to see it here</div>
-      <p className="m-0 max-w-xs text-[13px] text-muted">Use ↑ and ↓ to move through the list. Enter opens the full page.</p>
+      <p className="m-0 max-w-xs text-[14.5px] text-muted">Use ↑ and ↓ to move through the list. Enter opens the full page.</p>
     </div>
   );
 }
@@ -80,17 +80,17 @@ export async function ItemPane({
   return (
     <div className="flex flex-col gap-4 px-7 py-6">
       <div className="flex items-center gap-2">
-        <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-accent">{breadcrumb(path)}</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-accent">{breadcrumb(path)}</span>
         <Link
           href={`/items/${item.id}?edit=1#details`}
-          className="flex h-[34px] items-center gap-[6px] rounded-[9px] border border-border bg-card px-3 text-[13px] font-semibold text-ink no-underline"
+          className="flex h-[34px] items-center gap-[6px] rounded-[9px] border border-border bg-card px-3 text-[14.5px] font-semibold text-ink no-underline"
         >
           <span className="material-symbols-rounded text-[16px]">edit</span>
           Edit
         </Link>
         <Link
           href={`/items/${item.id}#care`}
-          className="flex h-[34px] items-center gap-[6px] rounded-[9px] bg-accent px-3 text-[13px] font-semibold text-on-accent no-underline"
+          className="flex h-[34px] items-center gap-[6px] rounded-[9px] bg-accent px-3 text-[14.5px] font-semibold text-on-accent no-underline"
         >
           <span className="material-symbols-rounded text-[16px]">build</span>
           Log care
@@ -113,7 +113,7 @@ export async function ItemPane({
             // eslint-disable-next-line @next/next/no-img-element -- signed Storage URL
             <img src={photoUrl} alt={item.name} className="h-full w-full object-cover" />
           ) : (
-            <span className="font-mono text-[10px] text-muted">no photo yet</span>
+            <span className="font-mono text-[11.5px] text-muted">no photo yet</span>
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-[10px]">
@@ -125,7 +125,7 @@ export async function ItemPane({
                 return (
                   <span
                     key={label.id}
-                    className="rounded-full px-[10px] py-1 text-[12px] font-semibold"
+                    className="rounded-full px-[10px] py-1 text-[13.5px] font-semibold"
                     style={{ background: tint.bg, color: tint.fg }}
                   >
                     {label.name}
@@ -141,24 +141,24 @@ export async function ItemPane({
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <section className="rounded-[14px] border border-border bg-card px-[14px] pt-1">
+        <section className="panel rounded-[22px] px-[14px] pt-1">
           <h3 className="m-0 pb-1 pt-[10px] font-serif text-[18px] font-normal text-ink">Details</h3>
           <DetailGrid rows={rows} />
         </section>
         <div className="flex min-w-0 flex-col gap-3">
-          <section className="rounded-[14px] border border-border bg-card px-[14px] pb-2 pt-1">
+          <section className="panel rounded-[22px] px-[14px] pb-2 pt-1">
             <h3 className="m-0 pb-1 pt-[10px] font-serif text-[18px] font-normal text-ink">Care history</h3>
             {recentCare.length === 0 ? (
-              <p className="m-0 py-2 text-[13px] text-muted">No care logged yet.</p>
+              <p className="m-0 py-2 text-[14.5px] text-muted">No care logged yet.</p>
             ) : (
               recentCare.slice(0, 4).map((entry) => (
                 <div
                   key={entry.id}
-                  className="grid grid-cols-[70px_minmax(0,1fr)_auto] items-center gap-[10px] border-b border-border/40 py-2 text-[13px] last:border-b-0"
+                  className="grid grid-cols-[70px_minmax(0,1fr)_auto] items-center gap-[10px] border-b border-border/40 py-2 text-[14.5px] last:border-b-0"
                 >
-                  <span className="font-mono text-[10px] text-muted">{shortDate(entry.date)}</span>
+                  <span className="font-mono text-[11.5px] text-muted">{shortDate(entry.date)}</span>
                   <span className="truncate text-ink">{entry.name}</span>
-                  <span className="font-mono text-[12px] text-body">{formatCurrency(entry.cost, item.currency) ?? ""}</span>
+                  <span className="font-mono text-[13.5px] text-body">{formatCurrency(entry.cost, item.currency) ?? ""}</span>
                 </div>
               ))
             )}
@@ -166,7 +166,7 @@ export async function ItemPane({
           {(warranty.tone === "warn" || warranty.tone === "bad") && (
             <div className="flex items-start gap-[10px] rounded-xl bg-danger-soft px-3 py-[11px]">
               <span className="material-symbols-rounded text-danger">gpp_maybe</span>
-              <span className="flex-1 text-[13px] leading-[1.45] text-danger-ink">
+              <span className="flex-1 text-[14.5px] leading-[1.45] text-danger-ink">
                 {warranty.tone === "bad" ? (
                   <b>Warranty has ended.</b>
                 ) : (

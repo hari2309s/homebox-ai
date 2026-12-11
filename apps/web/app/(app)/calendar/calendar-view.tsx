@@ -125,7 +125,7 @@ export function CalendarView({
       {/* Page header */}
       <div className="flex items-center gap-2">
         <div className="flex-1">
-          <div className="font-mono text-[10px] text-muted">{seasonLabel(visibleMonth.getMonth())}</div>
+          <div className="font-mono text-[11.5px] text-muted">{seasonLabel(visibleMonth.getMonth())}</div>
           <div className="font-serif text-[28px] leading-none text-ink">{monthLabel}</div>
         </div>
         <TapButton
@@ -147,8 +147,8 @@ export function CalendarView({
       </div>
 
       {/* Calendar grid */}
-      <div className="rounded-[14px] border border-border bg-card p-[10px_8px] shadow-card">
-        <div className="grid grid-cols-7 pb-[6px] text-center font-mono text-[10px] text-muted">
+      <div className="panel rounded-[22px] p-[10px_8px]">
+        <div className="grid grid-cols-7 pb-[6px] text-center font-mono text-[11.5px] text-muted">
           {WEEKDAY_LABELS.map((label, i) => (
             <span key={i}>{label}</span>
           ))}
@@ -173,7 +173,7 @@ export function CalendarView({
                 }}
               >
                 <span
-                  className="text-[14px]"
+                  className="text-[15px]"
                   style={{
                     fontWeight: isSelected || isToday ? 700 : 500,
                     color: isSelected ? "var(--color-surface)" : isToday ? "var(--color-accent)" : "var(--color-ink)",
@@ -233,7 +233,7 @@ export function CalendarView({
             })}
             {selectedDateKey === todayKey && " · today"}
           </span>
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-[12.5px] text-muted">
             {selectedReminders.length} REMINDER{selectedReminders.length === 1 ? "" : "S"}
           </span>
         </div>
@@ -241,7 +241,7 @@ export function CalendarView({
         {selectedReminders.length === 0 ? (
           <p className="text-sm text-muted">No reminders for this day.</p>
         ) : (
-          <div className="rounded-[14px] border border-border bg-card px-3 py-[2px]">
+          <div className="panel rounded-[22px] px-3 py-[2px]">
             {selectedReminders.map((reminder) => (
               <ReminderRow
                 key={reminder.id}
@@ -316,17 +316,17 @@ export function ReminderRow({
           type="button"
           onClick={handleToggleStatus}
           disabled={togglingStatus}
-          className={`cursor-pointer border-none bg-transparent p-0 text-left text-[14px] font-medium ${done ? "text-muted line-through" : "text-ink"}`}
+          className={`cursor-pointer border-none bg-transparent p-0 text-left text-[15px] font-medium ${done ? "text-muted line-through" : "text-ink"}`}
         >
           {reminder.title}
         </button>
-        <div className="font-mono text-[10px] text-muted">
+        <div className="font-mono text-[11.5px] text-muted">
           {reminder.itemName ? `${reminder.itemName} · ` : ""}
           {assignee}
         </div>
       </div>
       <span
-        className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+        className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-[11.5px] font-bold text-white"
         style={{ background: assigneeColor }}
       >
         {assigneeInitial}
