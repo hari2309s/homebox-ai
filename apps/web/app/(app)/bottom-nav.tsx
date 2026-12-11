@@ -1,5 +1,7 @@
 "use client";
 
+import { createPortal } from "react-dom";
+
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -98,14 +100,19 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
       <AnimatePresence>
         {expanded && (
           <>
-            <motion.div
-              key="backdrop"
-              className="fixed inset-0 z-40 bg-black/40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setExpanded(false)}
-            />
+            {/* Into <body>: inside this frosted bar a "fixed" backdrop would only cover the bar. It sits
+                just under the bar (z-30), so the sheet above the bar stays on top. */}
+            {createPortal(
+              <motion.div
+                key="backdrop"
+                className="fixed inset-0 z-[29] bg-black/40 lg:hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setExpanded(false)}
+              />,
+              document.body,
+            )}
             <motion.div
               key="more-sheet"
               initial={{ opacity: 0, y: 40 }}
