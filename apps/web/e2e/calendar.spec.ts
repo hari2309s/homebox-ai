@@ -1,62 +1,48 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-// Skipped: written for the pre-redesign UI (buttons like "+ Add item" no longer exist). Rewrite against the current pages.
-test.skip(true, "Stale after the UI redesign; needs rewriting");
+// The calendar's desktop layout: a month grid and a side panel for the selected day (today on load).
 
-// Unique per run so repeated/parallel runs against the shared e2e account
-// never collide with each other's leftover data.
 function uniqueName(label: string) {
   return `${label} ${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 }
 
-test("adding a reminder collapses the form and lists it under today, then it can be completed, reopened, and deleted", async ({
-  page,
-}) => {
-  const title = uniqueName("E2E Reminder");
-
+async function addReminder(page: Page, title: string, assignee?: string) {
   await page.goto("/calendar");
-
-  // The add-reminder form is docked and collapsed by default behind a toggle.
-  await page.getByRole("button", { name: "+ Add reminder" }).click();
+  await page.getByRole("button", { name: "Add reminder" }).click();
   await page.getByPlaceholder("What needs doing").fill(title);
-  await page.getByRole("button", { name: "Add reminder", exact: true }).click();
+  if (assignee) await page.getByLabel("Assignee").selectOption({ label: assignee });
+  await page.locator("form").getByRole("button", { name: "Add reminder" }).click();
+}
 
-  // Regression coverage for the bug where CrudShell-style docked forms never
-  // collapsed back after a successful submit — the toggle should reappear,
-  // not stay expanded with a blank form on top of the newly-added reminder.
-  await expect(page.getByRole("button", { name: "+ Add reminder" })).toBeVisible();
-
-  // Due date defaults to whatever day is selected (today, on first load), so
-  // the new reminder shows up in that day's list without changing months.
-  const row = page.locator("li").filter({ hasText: title });
-  await expect(row).toBeVisible();
-  await expect(row.getByText("Assigned to Myself")).toBeVisible();
-
-  await row.getByRole("button", { name: "Done" }).click();
-  await expect(row.getByRole("button", { name: "Reopen" })).toBeVisible();
-
-  await row.getByRole("button", { name: "Reopen" }).click();
-  await expect(row.getByRole("button", { name: "Done" })).toBeVisible();
-
-  await row.getByRole("button", { name: "Delete" }).click();
+async function deleteReminder(page: Page, title: string) {
+  await page.getByRole("button", { name: `Delete ${title}` }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
-  await expect(page.locator("li").filter({ hasText: title })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: title, exact: true })).toHaveCount(0);
+}
+
+test("a new reminder lists under today, can be ticked off and reopened, then deleted", async ({ page }) => {
+  const title = uniqueName("E2E Reminder");
+  await addReminder(page, title);
+
+  // The form closes after a successful add, so the toggle is back.
+  await expect(page.getByRole("button", { name: "Add reminder" })).toBeVisible();
+
+  const toggle = page.getByRole("button", { name: title, exact: true });
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(toggle).toHaveClass(/line-through/);
+  await toggle.click();
+  await expect(toggle).not.toHaveClass(/line-through/);
+
+  await deleteReminder(page, title);
 });
 
-test("a reminder can be left unassigned instead of defaulting to the current user", async ({ page }) => {
+test("a reminder can be left unassigned", async ({ page }) => {
   const title = uniqueName("E2E Unassigned Reminder");
+  await addReminder(page, title, "Unassigned");
 
-  await page.goto("/calendar");
-  await page.getByRole("button", { name: "+ Add reminder" }).click();
-  await page.getByPlaceholder("What needs doing").fill(title);
-  await page.locator('select[name="assignedToUserId"]').selectOption({ label: "Unassigned" });
-  await page.getByRole("button", { name: "Add reminder", exact: true }).click();
+  const row = page.getByRole("button", { name: title, exact: true }).locator("..");
+  await expect(row.getByText("Unassigned", { exact: true })).toBeVisible();
 
-  const row = page.locator("li").filter({ hasText: title });
-  await expect(row.getByText("Assigned to Unassigned")).toBeVisible();
-
-  // Clean up so this test's data doesn't accumulate on the shared account.
-  await row.getByRole("button", { name: "Delete" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
-  await expect(page.locator("li").filter({ hasText: title })).toHaveCount(0);
+  await deleteReminder(page, title);
 });
