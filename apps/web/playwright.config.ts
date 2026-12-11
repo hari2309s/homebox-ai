@@ -17,7 +17,10 @@ const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: true,
+  // Every authenticated spec signs in as the same shared account, so specs running side by side
+  // change each other's data and race its caches. One at a time keeps them honest.
+  fullyParallel: false,
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "dot" : "list",
