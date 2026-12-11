@@ -21,7 +21,7 @@ import { MaintenanceSection } from "./maintenance-section";
 function Card({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="panel rounded-[22px] scroll-mt-6 px-[14px] pt-1">
-      <h2 className="m-0 py-[10px] font-serif text-[18px] font-normal text-ink">{title}</h2>
+      <h2 className="m-0 py-[10px] text-[18px] font-semibold text-ink tracking-[-0.02em]">{title}</h2>
       {children}
     </section>
   );

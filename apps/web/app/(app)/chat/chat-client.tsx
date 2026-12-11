@@ -77,15 +77,31 @@ function TypingDots() {
 /** Maps raw error strings to a user-friendly title + description per Design J Screen 30. */
 function errorCopy(message: string): { title: string; description: string; icon: string } {
   if (/too many requests/i.test(message)) {
-    return { title: "Whoa, that's a lot of questions!", description: "Give me a sec to catch up — I'm not going anywhere.", icon: "schedule" };
+    return {
+      title: "Whoa, that's a lot of questions!",
+      description: "Give me a sec to catch up — I'm not going anywhere.",
+      icon: "schedule",
+    };
   }
   if (/offline|network|fetch|connection/i.test(message)) {
-    return { title: "I lost the thread there.", description: "The connection dropped before I could answer. Let's try that again!", icon: "cloud_off" };
+    return {
+      title: "I lost the thread there.",
+      description: "The connection dropped before I could answer. Let's try that again!",
+      icon: "cloud_off",
+    };
   }
   if (/unavailable|502|503/i.test(message)) {
-    return { title: "Hmm, my brain's foggy.", description: "I'm having a moment — give me a sec and try again.", icon: "cloud_off" };
+    return {
+      title: "Hmm, my brain's foggy.",
+      description: "I'm having a moment — give me a sec and try again.",
+      icon: "cloud_off",
+    };
   }
-  return { title: "I lost the thread there.", description: "Something tripped me up, sorry about that!", icon: "cloud_off" };
+  return {
+    title: "I lost the thread there.",
+    description: "Something tripped me up, sorry about that!",
+    icon: "cloud_off",
+  };
 }
 
 function ChatErrorCard({
@@ -142,7 +158,15 @@ function ChatErrorCard({
   );
 }
 
-export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCount: number; zoneCount: number; userName?: string }) {
+export function ChatClient({
+  itemCount,
+  zoneCount,
+  userName = "You",
+}: {
+  itemCount: number;
+  zoneCount: number;
+  userName?: string;
+}) {
   const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -196,7 +220,12 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
       const history = await loadChatSessionAction(id);
       setMessages(history);
     } catch {
-      setError({ message: "Couldn't load that conversation", originalMessage: "", attempt: MAX_RETRIES, retrying: false });
+      setError({
+        message: "Couldn't load that conversation",
+        originalMessage: "",
+        attempt: MAX_RETRIES,
+        retrying: false,
+      });
     } finally {
       setLoadingSessionId(null);
       setHistoryOpen(false);
@@ -244,7 +273,9 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
       }
       if (response.status === 429) {
         const retryAfter = response.headers.get("Retry-After");
-        throw new Error(retryAfter ? `Too many requests — try again in ${retryAfter}s.` : "Too many requests — try again shortly.");
+        throw new Error(
+          retryAfter ? `Too many requests — try again in ${retryAfter}s.` : "Too many requests — try again shortly.",
+        );
       }
       if (!response.ok) throw new Error(data.error ?? "Something went wrong");
       if (!data.reply) throw new Error("Something went wrong");
@@ -312,7 +343,10 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
     setMessages((prev) => {
       let lastUserIdx = -1;
       for (let i = prev.length - 1; i >= 0; i--) {
-        if (prev[i]!.role === "user") { lastUserIdx = i; break; }
+        if (prev[i]!.role === "user") {
+          lastUserIdx = i;
+          break;
+        }
       }
       if (lastUserIdx === -1) return prev;
       return prev.slice(0, lastUserIdx);
@@ -372,7 +406,13 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
         } else if (response.status === 429 && sessionIdRef.current === requestSessionId) {
           // Rate-limited continuation — the confirmed action already succeeded,
           // but the follow-up response can't be generated yet. Let the user know.
-          setError({ message: "Your action succeeded, but a follow-up couldn't be generated right now — try sending a message shortly.", originalMessage: "", attempt: MAX_RETRIES, retrying: false });
+          setError({
+            message:
+              "Your action succeeded, but a follow-up couldn't be generated right now — try sending a message shortly.",
+            originalMessage: "",
+            attempt: MAX_RETRIES,
+            retrying: false,
+          });
         }
       } catch {
         /* Other continuation errors are swallowed — primary action already succeeded. */
@@ -381,7 +421,12 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
       }
     } catch (err) {
       if (sessionIdRef.current === requestSessionId) {
-        setError({ message: err instanceof Error ? err.message : "Couldn't complete that action", originalMessage: "", attempt: MAX_RETRIES, retrying: false });
+        setError({
+          message: err instanceof Error ? err.message : "Couldn't complete that action",
+          originalMessage: "",
+          attempt: MAX_RETRIES,
+          retrying: false,
+        });
       }
     }
   }
@@ -482,7 +527,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
         {/* Desktop thread header */}
         <div className="hidden items-center gap-3 border-b border-border px-7 py-[18px] lg:flex">
           <div className="min-w-0 flex-1">
-            <h2 className="m-0 truncate font-serif text-[20px] font-normal text-ink">
+            <h2 className="m-0 truncate text-[20px] font-semibold text-ink tracking-[-0.02em]">
               {activeSession?.title ?? (messages[0]?.role === "user" ? messages[0].content : "New conversation")}
             </h2>
             <div className="font-mono text-[11.5px] text-accent">
@@ -498,7 +543,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
             {messages.length === 0 ? (
               <div className="flex flex-1 flex-col gap-[22px] pt-9 lg:items-center lg:justify-center lg:pt-0 lg:text-center">
                 <div className="flex flex-col gap-2">
-                  <div className="font-serif text-[30px] leading-tight text-ink lg:text-[32px]">
+                  <div className="text-[30px] leading-tight text-ink lg:text-[32px] font-semibold tracking-[-0.02em]">
                     What are you looking for, {userName.split(" ")[0]}?
                   </div>
                   <div className="text-[15px] leading-relaxed text-muted lg:max-w-[400px]">
@@ -531,52 +576,50 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
                   >
                     {message.pendingAction ? (
                       <div className="flex flex-col gap-2">
-                        <div className="rounded-2xl rounded-tl-sm border border-border bg-card px-[15px] py-[11px] text-[15px] leading-relaxed text-body lg:rounded-[16px_16px_16px_4px] lg:px-4 lg:py-3">
-                          <MessageContent content={message.content} />
-                        </div>
+                        <AnswerText content={message.content} />
                         {resolution === "cancelled" ? (
-                          <p className="text-xs text-muted">Cancelled — no changes made.</p>
+                          <p className="pl-9.5 text-[14.5px] text-muted">Cancelled — no changes made.</p>
                         ) : resolution === "confirmed" ? null : (
-                          <ActionCard
-                            action={message.pendingAction}
-                            onConfirm={() => handleConfirmAction(message.id, message.pendingAction!)}
-                            onCancel={() => handleCancelAction(message.id)}
-                          />
+                          <div className="pl-9.5">
+                            <ActionCard
+                              action={message.pendingAction}
+                              onConfirm={() => handleConfirmAction(message.id, message.pendingAction!)}
+                              onCancel={() => handleCancelAction(message.id)}
+                            />
+                          </div>
                         )}
                       </div>
                     ) : isUser ? (
-                      <div className="rounded-2xl rounded-br-sm bg-inverse px-[15px] py-[11px] text-[15px] text-inverse-ink lg:rounded-[16px_16px_4px_16px] lg:px-4 lg:py-3">
+                      <div className="rounded-[16px] rounded-br-[6px] bg-inverse px-3.5 py-2 text-[15px] text-inverse-ink lg:px-4 lg:py-2.5 lg:text-[16px]">
                         {message.content}
                       </div>
                     ) : (
                       <div className="flex flex-col gap-3">
-                        <div className="rounded-2xl rounded-tl-sm border border-border bg-card px-[15px] py-[11px] text-[15px] leading-relaxed text-body lg:rounded-[16px_16px_16px_4px] lg:px-4 lg:py-3 lg:text-[16px] lg:leading-[1.6]">
-                          <MessageContent content={message.content} />
-                        </div>
+                        <AnswerText content={message.content} />
                         {message.referencedItems && message.referencedItems.length > 0 && (
-                          <div className="panel rounded-[22px] overflow-hidden">
+                          <ul
+                            aria-label="Things in this answer"
+                            className="m-0 flex list-none flex-wrap gap-2 p-0 pl-9.5"
+                          >
                             {message.referencedItems.map((item) => (
-                              <Link
-                                key={item.id}
-                                href={`/items/${item.id}`}
-                                className="flex items-center gap-3 px-3 py-[10px] no-underline"
-                              >
-                                {/* eslint-disable-next-line @next/next/no-img-element -- signed Storage URL */}
-                                <img
-                                  src={item.photoUrl}
-                                  alt={item.name}
-                                  className="h-10 w-10 rounded-[10px] object-cover"
-                                />
-                                <div className="flex-1">
-                                  <div className="text-sm font-semibold text-ink">{item.name}</div>
-                                </div>
-                                <span className="material-symbols-rounded text-accent">near_me</span>
-                              </Link>
+                              <li key={item.id}>
+                                <Link
+                                  href={`/items/${item.id}`}
+                                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card py-1 pr-3 pl-1 text-[14.5px] text-ink no-underline hover:border-accent"
+                                >
+                                  {/* eslint-disable-next-line @next/next/no-img-element -- signed Storage URL */}
+                                  <img src={item.photoUrl} alt="" className="h-7 w-7 rounded-full object-cover" />
+                                  {item.name}
+                                </Link>
+                              </li>
                             ))}
-                          </div>
+                          </ul>
                         )}
                         {message.viewHref && (
-                          <Link href={message.viewHref} className="text-xs font-semibold text-accent no-underline">
+                          <Link
+                            href={message.viewHref}
+                            className="pl-9.5 text-[14.5px] font-semibold text-accent no-underline"
+                          >
                             {message.viewHrefLabel ?? "View"} →
                           </Link>
                         )}
@@ -588,7 +631,8 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
             )}
 
             {pending && (
-              <div className="mt-1 flex items-center gap-2 self-start text-sm text-muted">
+              <div className="mt-1 flex items-center gap-2.5 self-start text-[14.5px] text-muted">
+                <HomeAvatar />
                 <TypingDots />
                 <span>
                   <span className="lg:hidden">Thinking…</span>
@@ -597,13 +641,7 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
               </div>
             )}
 
-            {error && (
-              <ChatErrorCard
-                error={error}
-                onRetry={handleRetry}
-                onEditQuestion={handleEditQuestion}
-              />
-            )}
+            {error && <ChatErrorCard error={error} onRetry={handleRetry} onEditQuestion={handleEditQuestion} />}
           </div>
         </div>
 
@@ -654,6 +692,26 @@ export function ChatClient({ itemCount, zoneCount, userName = "You" }: { itemCou
           onSelect={switchToSession}
           onNewChat={startNewChat}
         />
+      </div>
+    </div>
+  );
+}
+
+function HomeAvatar() {
+  return (
+    <span aria-hidden className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-selected">
+      <span className="material-symbols-rounded text-[16px] text-moss-ink">home</span>
+    </span>
+  );
+}
+
+/** An answer reads like the landing's Ask card: the home's avatar, then plain text, no bubble. */
+function AnswerText({ content }: { content: string }) {
+  return (
+    <div className="flex gap-2.5">
+      <HomeAvatar />
+      <div className="min-w-0 text-[15px] leading-relaxed text-body lg:text-[16px] lg:leading-[1.6]">
+        <MessageContent content={content} />
       </div>
     </div>
   );

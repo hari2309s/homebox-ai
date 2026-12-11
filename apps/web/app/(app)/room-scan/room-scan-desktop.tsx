@@ -74,7 +74,7 @@ function PhotoPanel({
   return (
     <div className="flex w-[400px] flex-none flex-col gap-3 border-r border-border px-5 py-6 box-border">
       <div>
-        <div className="font-serif text-[30px] leading-none text-ink">{spaceName || "Room scan"}</div>
+        <div className="text-[30px] leading-none text-ink font-semibold tracking-[-0.02em]">{spaceName || "Room scan"}</div>
         <div className="mt-1 truncate font-mono text-[11.5px] font-semibold text-muted">
           {fileName.toUpperCase()} · ROOM PHOTO
         </div>
@@ -307,7 +307,7 @@ export function RoomScanDesktop({
             onFile={analyze}
           />
           <div className="panel rounded-[22px] flex min-w-0 flex-1 flex-col gap-[18px] p-7">
-            <div className="max-w-[420px] font-serif text-[22px] leading-[1.25] text-ink">
+            <div className="max-w-[420px] text-[22px] leading-[1.25] text-ink font-semibold tracking-[-0.02em]">
               We&apos;ll find every item we can see, and you pick which ones to add.
             </div>
             <div className="max-w-[460px] text-[15px] leading-[1.55] text-muted">
@@ -421,7 +421,7 @@ export function RoomScanDesktop({
               </motion.span>
             </div>
             <div className="flex flex-col gap-3">
-              <div className="font-serif text-[30px] leading-[1.15] text-ink">
+              <div className="text-[30px] leading-[1.15] text-ink font-semibold tracking-[-0.02em]">
                 Added {importedCount} item{importedCount === 1 ? "" : "s"} to your things
               </div>
               <div className="font-mono text-[11.5px] text-muted">

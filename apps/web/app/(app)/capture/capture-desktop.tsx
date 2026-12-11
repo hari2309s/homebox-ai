@@ -193,7 +193,7 @@ export function CaptureDesktop({ locations, labels }: CaptureDesktopProps) {
               }}
               className="panel rounded-[22px] flex min-h-0 flex-col gap-[10px] overflow-y-auto px-4 pb-4 pt-1"
             >
-              <h2 className="m-0 pt-[10px] font-serif text-[18px] font-normal text-ink">Details</h2>
+              <h2 className="m-0 pt-[10px] text-[18px] font-semibold text-ink tracking-[-0.02em]">Details</h2>
               <div className="grid grid-cols-2 gap-x-3 gap-y-[10px]">
                 <FieldLabel label="Name" ai span>
                   <input name="name" defaultValue={draft.name} required className={FIELD} />

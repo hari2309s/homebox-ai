@@ -103,7 +103,7 @@ export function HistorySheet({ open, sessions, activeSessionId, loadingSessionId
 
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between px-4 pb-3 pt-[14px]">
-              <h2 className="m-0 font-serif text-[24px] font-normal text-ink">Conversations</h2>
+              <h2 className="m-0 text-[24px] font-semibold text-ink tracking-[-0.02em]">Conversations</h2>
               <TapButton
                 type="button"
                 onClick={onNewChat}
@@ -121,7 +121,7 @@ export function HistorySheet({ open, sessions, activeSessionId, loadingSessionId
                   <div className="flex h-[84px] w-[84px] items-center justify-center rounded-[20px] border-2 border-dashed border-faint">
                     <span className="material-symbols-rounded text-[36px] text-accent">forum</span>
                   </div>
-                  <div className="font-serif text-[22px] text-ink">No past conversations yet</div>
+                  <div className="text-[22px] text-ink font-semibold tracking-[-0.02em]">No past conversations yet</div>
                   <div className="max-w-[260px] text-[15px] leading-relaxed text-muted">
                     Everything you ask is kept here, so you can come back to &ldquo;where did we put the pump?&rdquo;
                   </div>

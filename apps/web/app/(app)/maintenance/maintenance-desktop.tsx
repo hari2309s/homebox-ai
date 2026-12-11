@@ -11,6 +11,7 @@ import { assigneeInitial, colorForAssignee } from "../calendar/calendar-utils";
 import { toastSuggestionAccepted } from "../notifications/use-notifications";
 import { AcceptedHistory, type AcceptedSuggestion } from "./accepted-history";
 import { WeatherCard, WeatherNote, type MaintainWeather } from "./weather-card";
+import { WarrantyCover, type CoverItem } from "./warranty-cover";
 import { createReminderFromSuggestionAction, getMaintenanceSuggestionsAction } from "./actions";
 
 export interface CareItem {
@@ -189,8 +190,10 @@ export function MaintenanceDesktop({
   currentUserId,
   accepted,
   weather,
+  cover,
 }: {
   items: CareItem[];
+  cover: CoverItem[];
   reminders: CareReminder[];
   householdUsers: HouseholdUser[];
   currentUserId: string;
@@ -288,7 +291,9 @@ export function MaintenanceDesktop({
       <div className="flex items-end gap-4">
         <div className="min-w-0 flex-1">
           <div className="font-mono text-[12.5px] text-muted">SEASONS · CARE PLANS</div>
-          <h1 className="m-0 text-[36px] font-semibold tracking-[-0.025em] leading-[1.1] text-ink">Look after something</h1>
+          <h1 className="m-0 text-[36px] font-semibold tracking-[-0.025em] leading-[1.1] text-ink">
+            Look after something
+          </h1>
         </div>
         <div className="panel rounded-[22px] flex w-[420px] items-center gap-[10px] py-[6px] pl-[10px] pr-[6px] focus-within:border-accent">
           <ItemCombobox
@@ -383,7 +388,7 @@ export function MaintenanceDesktop({
                     <span className="flex-1 font-mono text-[11.5px] text-accent">SUGGESTED</span>
                     <span className="font-mono text-[11.5px] text-muted">{monthDay(suggestion.recommendedDate)}</span>
                   </div>
-                  <div className="font-serif text-[19px] leading-[1.2] text-ink">{suggestion.name}</div>
+                  <div className="text-[19px] leading-[1.2] text-ink font-semibold tracking-[-0.02em]">{suggestion.name}</div>
                   <p className="m-0 flex-1 text-[15px] leading-normal text-body">{suggestion.reason}</p>
                   {suggestion.weather && <WeatherNote note={suggestion.weather} />}
                   <div className="flex items-center gap-[6px]">
@@ -469,6 +474,8 @@ export function MaintenanceDesktop({
           )}
         </div>
       )}
+
+      {!item && <WarrantyCover items={cover} />}
 
       <AcceptedHistory entries={accepted} householdUsers={householdUsers} />
     </div>

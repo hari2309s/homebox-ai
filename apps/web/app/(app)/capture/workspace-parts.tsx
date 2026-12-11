@@ -103,7 +103,7 @@ export function DropZone({
       <span aria-hidden className="flex h-16 w-16 items-center justify-center rounded-2xl bg-selected text-accent">
         <span className="material-symbols-rounded text-[32px] leading-none">add_a_photo</span>
       </span>
-      <div className="font-serif text-[24px] text-ink">{title}</div>
+      <div className="text-[24px] text-ink font-semibold tracking-[-0.02em]">{title}</div>
       <p className="m-0 max-w-md text-[15px] leading-normal text-muted">{hint}</p>
       <button type="button" onClick={() => inputRef.current?.click()} className={BAR_PRIMARY}>
         <span aria-hidden className="material-symbols-rounded text-[16px]">

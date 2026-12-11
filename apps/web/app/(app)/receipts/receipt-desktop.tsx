@@ -292,7 +292,7 @@ export function ReceiptDesktop({
 
         {rows ? (
           <>
-            <h2 className="m-0 font-serif text-[30px] font-normal leading-[1.1] text-ink">
+            <h2 className="m-0 text-[30px] font-semibold leading-[1.1] text-ink tracking-[-0.02em]">
               {merchant ?? "Receipt"}
               {purchaseDate ? `, ${shortDate(purchaseDate)}` : ""}
             </h2>

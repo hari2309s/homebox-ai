@@ -1182,7 +1182,7 @@ export function PlanWorkspace({ locations, things: initialThings, alertPlaceIds,
             }}
           >
             <div>
-              <div className="font-serif text-[18px] leading-tight text-ink">
+              <div className="text-[18px] leading-tight text-ink font-semibold tracking-[-0.02em]">
                 {draft.type === "place" ? "New place" : "New thing"}
               </div>
               <div className="truncate font-mono text-[11.5px] text-accent">

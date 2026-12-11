@@ -38,7 +38,7 @@ export function EmptyPane({ locations }: { locations: LocationRow[] }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 p-10 text-center">
       <MiniPlan zoneIndex={locations.length ? 0 : -1} label="YOUR PROPERTY" className="h-[150px] w-[260px]" />
-      <div className="font-serif text-[22px] text-ink">Pick a thing to see it here</div>
+      <div className="text-[22px] text-ink font-semibold tracking-[-0.02em]">Pick a thing to see it here</div>
       <p className="m-0 max-w-xs text-[14.5px] text-muted">Use ↑ and ↓ to move through the list. Enter opens the full page.</p>
     </div>
   );
@@ -117,7 +117,7 @@ export async function ItemPane({
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-[10px]">
-          <h2 className="m-0 font-serif text-[30px] font-normal leading-[1.1] text-ink">{item.name}</h2>
+          <h2 className="m-0 text-[30px] font-semibold leading-[1.1] text-ink tracking-[-0.02em]">{item.name}</h2>
           {itemLabels.length > 0 && (
             <div className="flex flex-wrap gap-[6px]">
               {itemLabels.map((label) => {
@@ -142,12 +142,12 @@ export async function ItemPane({
 
       <div className="grid grid-cols-2 gap-4">
         <section className="panel rounded-[22px] px-[14px] pt-1">
-          <h3 className="m-0 pb-1 pt-[10px] font-serif text-[18px] font-normal text-ink">Details</h3>
+          <h3 className="m-0 pb-1 pt-[10px] text-[18px] font-semibold text-ink tracking-[-0.02em]">Details</h3>
           <DetailGrid rows={rows} />
         </section>
         <div className="flex min-w-0 flex-col gap-3">
           <section className="panel rounded-[22px] px-[14px] pb-2 pt-1">
-            <h3 className="m-0 pb-1 pt-[10px] font-serif text-[18px] font-normal text-ink">Care history</h3>
+            <h3 className="m-0 pb-1 pt-[10px] text-[18px] font-semibold text-ink tracking-[-0.02em]">Care history</h3>
             {recentCare.length === 0 ? (
               <p className="m-0 py-2 text-[14.5px] text-muted">No care logged yet.</p>
             ) : (

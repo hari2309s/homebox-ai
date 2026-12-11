@@ -49,7 +49,7 @@ export function MobileSettingsAccordion({ displayName, email, avatarUrl, profile
               // eslint-disable-next-line @next/next/no-img-element
               <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
             ) : (
-              <span className="font-serif text-[20px] text-[#2c4d31]">{initial}</span>
+              <span className="text-[20px] text-[#2c4d31] font-semibold tracking-[-0.02em]">{initial}</span>
             )}
           </span>
           <div className="min-w-0 flex-1 text-left">

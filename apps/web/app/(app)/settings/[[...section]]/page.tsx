@@ -105,7 +105,7 @@ function SettingsSection({
         <div className={`font-mono text-[11.5px] ${danger ? "text-danger" : "text-muted"}`}>
           {meta.eyebrow}
         </div>
-        <h2 id={`${slug}-title`} className="m-0 font-serif text-[28px] font-normal text-ink">
+        <h2 id={`${slug}-title`} className="m-0 text-[28px] font-semibold text-ink tracking-[-0.02em]">
           {meta.title}
         </h2>
       </div>

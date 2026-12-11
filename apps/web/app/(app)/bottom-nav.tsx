@@ -122,7 +122,7 @@ export function BottomNav({ unreadChatCount = 0, userName, householdLabel, membe
                   className="panel rounded-[22px] flex items-center gap-3 p-[10px_12px] no-underline"
                 >
                   <span
-                    className="flex h-9 w-9 flex-none items-center justify-center rounded-full font-serif text-[16px] font-normal text-[#2c4d31]"
+                    className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[16px] font-semibold text-[#2c4d31] tracking-[-0.02em]"
                     style={{ background: members[0]?.color ? `${members[0].color}30` : "#dfe8d6" }}
                   >
                     {members[0]?.initial ?? userName.charAt(0).toUpperCase()}

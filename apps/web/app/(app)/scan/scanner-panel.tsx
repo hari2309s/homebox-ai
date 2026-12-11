@@ -73,7 +73,7 @@ export function ScannerPanel({ onClose }: { onClose?: () => void }) {
   return (
     <div className="w-[680px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[18px] bg-[#141916] text-[#f4f3ee] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]">
       <div className="flex items-center gap-[10px] px-4 py-[14px]">
-        <h2 id="scanner-title" className="m-0 flex-1 font-serif text-[20px] font-normal">
+        <h2 id="scanner-title" className="m-0 flex-1 text-[20px] font-semibold tracking-[-0.02em]">
           Scan a barcode
         </h2>
         {devices.length > 0 && (

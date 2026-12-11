@@ -55,7 +55,7 @@ function StepBar({ step }: { step: Step }) {
         <span className="flex h-11 w-11 -ml-[10px] items-center justify-center">
           <span aria-hidden className="material-symbols-rounded text-[24px] text-ink">close</span>
         </span>
-        <span className="flex-1 font-serif text-[22px] text-ink">Scan a room</span>
+        <span className="flex-1 text-[22px] text-ink font-semibold tracking-[-0.02em]">Scan a room</span>
       </div>
       <span className="font-mono text-[12.5px] font-semibold text-muted">
         STEP {idx + 1} OF 4 · {STEP_LABELS[step]}
@@ -388,7 +388,7 @@ function DoneScreen({
           />
         </svg>
       </motion.span>
-      <div className="font-serif text-[28px] leading-[1.15] text-ink">
+      <div className="text-[28px] leading-[1.15] text-ink font-semibold tracking-[-0.02em]">
         Added {count} item{count === 1 ? "" : "s"}
         <br />
         to your things
@@ -590,7 +590,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
           )}
           <div className="flex flex-col items-center gap-[14px] mt-5">
             <HoppingSquares />
-            <div className="font-serif text-[22px] text-ink">Scanning your space…</div>
+            <div className="text-[22px] text-ink font-semibold tracking-[-0.02em]">Scanning your space…</div>
             <div className="text-[15px] text-muted">
               {slowScan ? "Still looking. Big rooms take a moment." : "Finding things in the photo"}
             </div>
@@ -721,7 +721,7 @@ export function RoomScanForm({ locations, labels: _labels }: RoomScanFormProps) 
           <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-selected">
             <span className="material-symbols-rounded text-[34px] text-accent">view_in_ar</span>
           </span>
-          <div className="font-serif text-[22px] leading-[1.2] text-ink">Snap the whole space</div>
+          <div className="text-[22px] leading-[1.2] text-ink font-semibold tracking-[-0.02em]">Snap the whole space</div>
           <div className="max-w-[260px] text-[15px] leading-[1.5] text-body">
             Take a photo of a room, shelf, drawer or any space and we&apos;ll find the things in it.
           </div>

@@ -537,7 +537,7 @@ export function OnboardingFlow({
                       : "Or share a link later from Settings › Household."}
                   </span>
                 </div>
-                <h2 className="m-0 mt-1 font-serif text-[20px] font-normal text-ink">Add your first thing</h2>
+                <h2 className="m-0 mt-1 text-[20px] font-semibold text-ink tracking-[-0.02em]">Add your first thing</h2>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { href: "/capture", icon: "photo_camera", label: "Photo", bg: "#dfe8d6", fg: "#3f6b45" },

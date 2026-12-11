@@ -34,7 +34,7 @@ export default async function MaintenancePage() {
     return (
       <div data-scroll-container className="flex h-full flex-col overflow-y-auto">
         <div className="p-4">
-          <div className="font-serif text-[30px] leading-none text-ink">Care &amp; upkeep</div>
+          <div className="text-[30px] leading-none text-ink font-semibold tracking-[-0.02em]">Care &amp; upkeep</div>
           <div className="mt-1 font-mono text-[12.5px] tracking-wide text-muted">ADD SOME THINGS FIRST</div>
         </div>
         <div className="flex-1 p-4">
@@ -107,6 +107,12 @@ export default async function MaintenancePage() {
           currentUserId={user.id}
           accepted={accepted}
           weather={weather}
+          cover={items.map((item) => ({
+            id: item.id,
+            name: item.name,
+            purchaseDate: item.purchaseDate,
+            warrantyExpires: item.lifetimeWarranty ? null : item.warrantyExpires,
+          }))}
         />
       </div>
     </>

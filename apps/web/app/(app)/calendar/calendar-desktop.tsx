@@ -241,7 +241,7 @@ export function CalendarDesktop({
             {selectedDate.toLocaleDateString(undefined, { weekday: "long" }).toUpperCase()}
             {selectedKey === todayKey ? " · TODAY" : ""}
           </div>
-          <h2 className="m-0 font-serif text-[26px] font-normal text-ink">
+          <h2 className="m-0 text-[26px] font-semibold text-ink tracking-[-0.02em]">
             {selectedDate.toLocaleDateString(undefined, { day: "numeric", month: "long" })}
           </h2>
         </div>
@@ -277,7 +277,7 @@ export function CalendarDesktop({
             action={handleCreate}
             className="panel rounded-[22px] flex flex-col gap-[10px] p-[14px]"
           >
-            <div className="font-serif text-[18px] text-ink">New reminder</div>
+            <div className="text-[18px] text-ink font-semibold tracking-[-0.02em]">New reminder</div>
             <Input name="title" placeholder="What needs doing" aria-label="Title" required autoFocus />
             <Input name="dueDate" type="date" defaultValue={selectedKey} aria-label="Date" required />
             <Select name="assignedToUserId" defaultValue={currentUserId} aria-label="Assignee">

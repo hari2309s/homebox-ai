@@ -54,7 +54,10 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
     formData.set("itemId", itemId);
     formData.set("title", suggestion.name);
     formData.set("dueDate", suggestion.recommendedDate);
-    formData.set("description", suggestion.weather ? `${suggestion.reason}\n\nWeather: ${suggestion.weather}` : suggestion.reason);
+    formData.set(
+      "description",
+      suggestion.weather ? `${suggestion.reason}\n\nWeather: ${suggestion.weather}` : suggestion.reason,
+    );
     formData.set("assignedToUserId", assignees[index] ?? currentUserId);
     setPendingIndexes((prev) => new Set(prev).add(index));
     try {
@@ -102,7 +105,9 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
             >
               <option value="">Choose an item…</option>
               {items.map((item) => (
-                <option key={item.id} value={item.id}>{item.name}</option>
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
               ))}
             </select>
             <span className="material-symbols-rounded text-muted">expand_more</span>
@@ -190,14 +195,10 @@ export function MaintenancePanel({ items, householdUsers, currentUserId, accepte
                         onClick={() => handleAccept(suggestion, index)}
                         disabled={accepted || pending}
                         className={`flex cursor-pointer items-center gap-1 rounded-lg border px-[10px] py-[6px] text-[14.5px] font-semibold ${
-                          accepted
-                            ? "border-border bg-selected text-moss-ink"
-                            : "border-none bg-accent text-on-accent"
+                          accepted ? "border-border bg-selected text-moss-ink" : "border-none bg-accent text-on-accent"
                         }`}
                       >
-                        <span className="material-symbols-rounded text-[16px]">
-                          {accepted ? "check" : "add_alarm"}
-                        </span>
+                        <span className="material-symbols-rounded text-[16px]">{accepted ? "check" : "add_alarm"}</span>
                         {accepted ? "Added" : pending ? "…" : "Add"}
                       </button>
                     </div>

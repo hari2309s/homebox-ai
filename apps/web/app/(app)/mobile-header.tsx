@@ -58,12 +58,12 @@ export function MobileHeader({ userName }: MobileHeaderProps) {
         {isHome ? (
           <>
             <div className="text-[14.5px] text-muted">{getGreeting()},</div>
-            <div className="truncate font-serif text-[18px] leading-tight text-ink">{firstName}</div>
+            <div className="truncate text-[18px] leading-tight text-ink font-semibold tracking-[-0.02em]">{firstName}</div>
           </>
         ) : (
           <>
             <div className="text-[12.5px] font-medium text-muted">{getGreeting()}, {firstName}</div>
-            <div className="truncate font-serif text-[18px] leading-tight text-ink">{title}</div>
+            <div className="truncate text-[18px] leading-tight text-ink font-semibold tracking-[-0.02em]">{title}</div>
           </>
         )}
       </div>

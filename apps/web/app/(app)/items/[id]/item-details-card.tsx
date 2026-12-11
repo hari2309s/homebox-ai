@@ -17,7 +17,7 @@ export function ItemDetailsCard({
   return (
     <section id="details" className="panel rounded-[22px] scroll-mt-6 px-4 pb-3 pt-1">
       <div className="flex items-center justify-between py-[10px]">
-        <h2 className="m-0 font-serif text-[18px] font-normal text-ink">Details</h2>
+        <h2 className="m-0 text-[18px] font-semibold text-ink tracking-[-0.02em]">Details</h2>
         {!editing && (
           <button
             type="button"
